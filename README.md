@@ -1,19 +1,21 @@
 # LogGuard AI — 전체 데이터 프로젝트
 
-> **2026-12-09 ?? ??:** ?????? ??, ?? ?? **329/672??(50.2%)**?? ??. ?? DEDALE ????? ??? ??????. ?? ?????? ???? ?? ? ??? ??? ?????. ?? PDF? ?? 20% ??? ??????. **?? PC??? [HANDOFF.md](HANDOFF.md)? ?? ????.**
+> **2026-12-09 인계 상태:** 추출·정규화 완료, 특징 생성 **329/672시간(50.2%)**에서 중단. 전체 DEDALE 학습·최종 평가는 미완료입니다. 아래 실행·산출물 설명에는 완료 후 생성될 파일도 포함됩니다. 현재 PDF는 이전 20% 파일럿 설명서입니다. **다른 PC에서는 [HANDOFF.md](HANDOFF.md)를 먼저 읽으세요.**
+
+체크포인트는 [GitHub Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/handoff-2026-12-09)의 분할 파일로 별도 제공합니다. 다음 AI에게 전달할 요청문은 [NEXT_AGENT_PROMPT.txt](handoff/NEXT_AGENT_PROMPT.txt)에 있습니다.
 
 ```powershell
 git clone https://github.com/zzengmo/LogGuard-AI.git
 cd LogGuard-AI
-# ????? Release? ?? ??? ??: HANDOFF.md ??
+# 체크포인트 Release와 원본 데이터 복원: HANDOFF.md 참고
 ./setup.ps1
-./resume.ps1  # ?? ??? ??
+./resume.ps1  # 상태 확인만 수행
 ```
 
 Windows 이벤트의 명령줄·텍스트와 시간·프로세스 문맥을 결합하는 연구용 보완 탐지 프로젝트입니다.
 
 - **메인:** [LogGuard_AI.ipynb](LogGuard_AI.ipynb). 핵심 데이터 처리·학습·평가·추론 코드가 셀 안에 직접 들어 있습니다.
-- **설명서:** [프로젝트 설명 PDF](output/pdf/LogGuard_AI_설명서.pdf). 데이터 소개, 선택 근거, 실제 결과, 오류·한계와 실행 방법을 설명합니다. 전수 실행을 마치면 갱신됩니다.
+- **파일럿 설명서(전체 실험 최종본 아님):** [프로젝트 설명 PDF](output/pdf/LogGuard_AI_설명서.pdf). 데이터 소개, 선택 근거, 파일럿 결과, 오류·한계와 실행 방법을 설명합니다. 전수 실행을 마치면 갱신됩니다.
 - **최신 결과:** `outputs/full/`. 예전 표본 결과와 구분합니다.
 - **이전 20% 파일럿:** `work/pilot_archive/`에 보존했습니다.
 

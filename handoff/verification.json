@@ -1,0 +1,10 @@
+{
+  "bundle_round_trip": "PASS",
+  "split_parts": 5,
+  "all_file_sha256": "PASS",
+  "checkpoint_part_number": 328,
+  "checkpoint_offset": 7353161,
+  "data_mtime_preserved": true,
+  "clean_git_tree_restored": true,
+  "experiments_resumed": false
+}

@@ -1,4 +1,4 @@
-param([string]$Python = '')
+﻿param([string]$Python = '')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $env:PYTHONUTF8 = '1'

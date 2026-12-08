@@ -20,7 +20,7 @@ ACME의 `ACME_struct_text`, 보정 오탐 예산 1%에서 테스트 정확도는
 
 ## 새 PC에서 준비할 것
 
-GitHub에는 코드, 노트북, 작은 결과표, 파일럿 PDF, 이 문서를 보관한다. **Git clone만으로 원본 데이터와 실행 중 체크포인트가 생기지는 않는다.** 별도 이전 묶음이 GitHub Release에 등록되어 있으면 같은 계정으로 로그인해 모든 조각과 `state_manifest.json`을 내려받는다. 로컬 묶음 위치는 `transfer/`다.
+GitHub에는 코드, 노트북, 작은 결과표, 파일럿 PDF, 이 문서를 보관한다. **Git clone만으로 원본 데이터와 실행 중 체크포인트가 생기지는 않는다.** [체크포인트 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/handoff-2026-12-09)에서 같은 계정으로 로그인해 모든 조각과 `state_manifest.json`을 내려받는다. 로컬 묶음 위치는 `transfer/`다.
 
 ```powershell
 git clone https://github.com/zzengmo/LogGuard-AI.git
@@ -57,6 +57,8 @@ python tools/project_status.py --verify-data
 
 `-Run`은 특징 생성 → 전체 학습 → 전체 평가 → ACME 캐시 확인 → 검증 → 그림·노트북 전체 실행·PDF 생성 순으로 진행한다. 실패하면 다음 단계로 넘어가지 않는다. 기본 `FORCE_RETRAIN=False`를 유지한다. 기존 단계의 대기용 워커를 여러 개 동시에 띄우지 않는다. 노트북을 메인으로 직접 실행해도 되지만 현재까지 모든 셀이 실행 완료된 노트북이라고 오해하지 않는다.
 
+27GB ZIP을 받는 동안에도 이전 묶음과 실행 환경이 준비되어 있으면 `.venv/Scripts/python.exe tools/full_features.py`로 **현재 특징 생성 단계만** 재개할 수 있다. 이 단계는 복원한 정규화 파일을 사용한다. 전체 재생성과 최종 노트북 실행에는 원본 4개를 모두 준비한다.
+
 남은 완료 조건은 전체 DEDALE 결과와 동일 보정 FPR 예산의 기준 모델/결합 모델 비교, 실제 테스트 FPR·추가/상실 TP·미학습 구간 진단, 저장 모델 추론 검증, 오류 없는 메인 노트북 전체 실행, 실제 결과를 반영한 한국어 PDF 생성 및 페이지 시각 검수다. `outputs/full/completion_manifest.json`만으로 PDF 시각 검수를 생략하지 않는다.
 
 ## 설계와 재현 조건
@@ -75,6 +77,7 @@ python tools/project_status.py --verify-data
 | 파일 | 용도 |
 | --- | --- |
 | `AGENTS.md` | 다음 코딩 에이전트가 먼저 읽을 작업 지침 |
+| `handoff/NEXT_AGENT_PROMPT.txt` | 다음 AI에게 붙여 넣을 실험 재개 요청문 |
 | `handoff/status.json` | 이번 중단 시점의 기계 판독 상태 |
 | `tools/project_status.py` | 실행 없이 파일·단계·데이터 확인 |
 | `tools/transfer_state.py` | 체크포인트 묶음 생성·무결성 검사·복원 |

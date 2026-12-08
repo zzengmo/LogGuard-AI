@@ -1,4 +1,4 @@
-param([switch]$Run, [switch]$Rebuild)
+﻿param([switch]$Run, [switch]$Rebuild)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $env:PYTHONUTF8 = '1'

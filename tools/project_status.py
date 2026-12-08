@@ -22,7 +22,7 @@ def sha256(path):
 
 
 def verify_data(restore_times=False):
-    """内容が同一인 파일에만 캐시용 원본 mtime을 복원한다."""
+    """내용이 동일한 파일에만 캐시용 원본 mtime을 복원한다."""
     ok = True
     for item in read_json(ROOT / 'handoff/data_manifest.json')['files']:
         path = ROOT / item['file']

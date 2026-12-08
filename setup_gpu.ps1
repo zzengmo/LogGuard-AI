@@ -1,4 +1,4 @@
-param([string]$Python = '')
+﻿param([string]$Python = '')
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 if (-not $Python) { $Python = Join-Path $PSScriptRoot '.venv\Scripts\python.exe' }
