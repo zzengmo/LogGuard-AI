@@ -1,0 +1,44 @@
+{
+  "url": "https://github.com/zzengmo/LogGuard-AI/releases/tag/handoff-2026-12-09",
+  "tag": "handoff-2026-12-09",
+  "assets": [
+    {
+      "name": "state_manifest.json",
+      "size": 1581067,
+      "digest": "sha256:39ce63a36969a0ea1fc98a0e87e402f8632b7e3f9f1d42d1b7c0eddcf8a8760a",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/state_manifest.json"
+    },
+    {
+      "name": "LogGuard-AI-state.zip.part001",
+      "size": 1000000000,
+      "digest": "sha256:918a4120f9db52a70bed5af0104bac3400b3d8c134ec7daf353c91b5e53357be",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/LogGuard-AI-state.zip.part001"
+    },
+    {
+      "name": "LogGuard-AI-state.zip.part002",
+      "size": 1000000000,
+      "digest": "sha256:87dd420a49c34d72cac651485e013ae4a77d23dcc7ddb7fdf3694b4ea4ea6d6c",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/LogGuard-AI-state.zip.part002"
+    },
+    {
+      "name": "LogGuard-AI-state.zip.part003",
+      "size": 1000000000,
+      "digest": "sha256:275ae05238242b4db481553a383d4e0fd04b1bb41aa9c47130ec21e68a68edfb",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/LogGuard-AI-state.zip.part003"
+    },
+    {
+      "name": "LogGuard-AI-state.zip.part004",
+      "size": 1000000000,
+      "digest": "sha256:e52968d27cb4b86d1c9ea3b84c707392d9999f4aed49a28e4f12773bd12be725",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/LogGuard-AI-state.zip.part004"
+    },
+    {
+      "name": "LogGuard-AI-state.zip.part005",
+      "size": 139264829,
+      "digest": "sha256:4d70e0be501b035dccf64978a4e1704f983f67a816a57f47ba67b8c905aacb8f",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI/releases/download/handoff-2026-12-09/LogGuard-AI-state.zip.part005"
+    }
+  ],
+  "all_assets_sha256_verified": true,
+  "source_27gb_included": false
+}
