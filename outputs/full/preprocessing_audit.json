@@ -1,0 +1,60 @@
+{
+  "version": "normalized-full-v2-parent-separate",
+  "total_rows": 14640624,
+  "training_docs": 9016736,
+  "counts": [
+    [
+      [
+        5371863,
+        227,
+        28
+      ],
+      [
+        3636818,
+        7828,
+        612
+      ]
+    ],
+    [
+      [
+        207475,
+        195,
+        0
+      ],
+      [
+        439664,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        340448,
+        613,
+        224
+      ],
+      [
+        304728,
+        0,
+        0
+      ]
+    ],
+    [
+      [
+        2730684,
+        703,
+        163
+      ],
+      [
+        1598351,
+        0,
+        0
+      ]
+    ]
+  ],
+  "hash_dimensions": 65536,
+  "projection_dimensions": 64,
+  "parent_hint_rows": 71785,
+  "sampling_probability": 1.0,
+  "fit_training_row_limit": null
+}

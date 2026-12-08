@@ -1,0 +1,2 @@
+# Preserve exact bytes when a cloned result file is compared with the state bundle.
+* -text

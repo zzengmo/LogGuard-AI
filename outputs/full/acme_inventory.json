@@ -1,0 +1,30 @@
+[
+  {
+    "file": "train-process_uber_summary.parquet",
+    "rows": 668337,
+    "positive": 2505,
+    "columns": 135,
+    "unique_rows": 668337,
+    "unique_positive": 2505,
+    "duplicate_rows_removed": 0,
+    "hosts": 11,
+    "first_seen_min": "2024-09-09 07:00:00.135732+00:00",
+    "first_seen_max": "2024-09-22 23:57:33.487951+00:00",
+    "missing_args_fraction": 0.010324132885056491,
+    "sha256": "b5ca33e01d9447522a2ddd274edf6636ba44e0d3603a344983ed5035970be44c"
+  },
+  {
+    "file": "test-process_uber_summary.parquet",
+    "rows": 1092559,
+    "positive": 1189,
+    "columns": 135,
+    "unique_rows": 1092540,
+    "unique_positive": 1188,
+    "duplicate_rows_removed": 19,
+    "hosts": 19,
+    "first_seen_min": "2024-06-24 21:20:21.500000+00:00",
+    "first_seen_max": "2024-09-09 06:59:58.960918+00:00",
+    "missing_args_fraction": 0.010621852000669986,
+    "sha256": "9d001f1ba7d5debda5cf4defd1770587140b223c09db206e76dbd454353e8649"
+  }
+]

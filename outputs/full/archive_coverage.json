@@ -1,0 +1,16 @@
+{
+  "archive_members": 672,
+  "processed_members": 672,
+  "all_hours_processed": true,
+  "first_hour": "2024-12-23T00",
+  "last_hour": "2025-01-19T23",
+  "total_inner_bz2_bytes": 27207358846,
+  "raw_lines": 188115925,
+  "target_host_rows": 14640624,
+  "sampling_probability": 1.0,
+  "labelled_host_scope": [
+    "client1.breach.local",
+    "client2.breach.local"
+  ],
+  "cached_members_reused": 32
+}

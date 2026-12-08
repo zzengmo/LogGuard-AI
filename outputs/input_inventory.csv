@@ -1,0 +1,5 @@
+file,bytes,GB_decimal,archive_members,rows,columns
+system_logs_winlogbeat.zip,27123250952,27.123250952,674.0,,
+system_logs_labels.zip,2669407,0.002669407,8.0,,
+train-process_uber_summary.parquet,114639204,0.114639204,,668337.0,135.0
+test-process_uber_summary.parquet,191913502,0.191913502,,1092559.0,135.0

@@ -1,0 +1,41 @@
+{
+  "date_kst": "2026-12-09",
+  "state": "stopped_for_handoff",
+  "latest_user_request": "Upload existing work to GitHub and leave a reproducible handoff for another computer; do not continue experiments.",
+  "entry_notebook": "LogGuard_AI.ipynb",
+  "features": {
+    "parts_done": 329,
+    "parts_total": 672,
+    "rows": 7353161,
+    "total_rows": 14640624,
+    "elapsed_seconds": 350
+  },
+  "archive": {
+    "archive_members": 672,
+    "processed_members": 672,
+    "all_hours_processed": true,
+    "first_hour": "2024-12-23T00",
+    "last_hour": "2025-01-19T23",
+    "total_inner_bz2_bytes": 27207358846,
+    "raw_lines": 188115925,
+    "target_host_rows": 14640624,
+    "sampling_probability": 1.0,
+    "labelled_host_scope": [
+      "client1.breach.local",
+      "client2.breach.local"
+    ],
+    "cached_members_reused": 32
+  },
+  "acme_complete": true,
+  "dedale_full_training_complete": false,
+  "dedale_full_evaluation_complete": false,
+  "full_notebook_execution_complete": false,
+  "full_report_complete": false,
+  "existing_pdf": "historical 20-percent pilot report",
+  "next_stage": "tools/full_features.py",
+  "checkpoint": "work/full/features/checkpoint.joblib",
+  "active_sessions": {},
+  "restore_instructions": "HANDOFF.md",
+  "state_bundle": "GitHub Release assets or local transfer/; not tracked by Git",
+  "source_27gb_in_bundle": false
+}

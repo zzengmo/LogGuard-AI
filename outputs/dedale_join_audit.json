@@ -1,0 +1,15 @@
+{
+  "duplicates_removed": 0,
+  "matching": {
+    "class1": {
+      "expected": 9552,
+      "matched": 9552,
+      "missing": 0
+    },
+    "class12": {
+      "expected": 10579,
+      "matched": 10579,
+      "missing": 0
+    }
+  }
+}

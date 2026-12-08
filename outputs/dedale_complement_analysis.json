@@ -1,0 +1,57 @@
+{
+  "selected_structured_baseline": "structured_LR",
+  "main_neural_seed": 42,
+  "baseline_TP": 136,
+  "deep_TP": 136,
+  "deep_additional_TP": 8,
+  "deep_lost_TP": 8,
+  "union_additional_TP": 8,
+  "union_lost_TP": 0,
+  "union_net_TP_change": 8,
+  "paired_host_hour_bootstrap_recall_delta_CI95": [
+    -0.10869565217391304,
+    0.16304347826086957
+  ],
+  "test_host_hour_clusters": 16,
+  "test_normalized_text_seen_fraction": 0.4845971563981043,
+  "novel_text_rows": 37410,
+  "novel_text_positive_rows": 102,
+  "novel_text_metrics": {
+    "structured_LR": {
+      "n": 37410,
+      "positive": 102,
+      "TP": 102,
+      "FP": 519,
+      "FN": 0,
+      "TN": 36789,
+      "recall": 1.0,
+      "precision": 0.1642512077294686,
+      "FPR": 0.013911225474429077,
+      "FP_per_10000": 139.11225474429077,
+      "AP": 0.9590700552065485,
+      "ROC_AUC": 0.9993299024337943,
+      "threshold": 1.6980554543194561,
+      "retrospective_recall_at_1pct_FPR": 0.9509803921568627,
+      "FPR_Wilson_low": 0.012771789965142165,
+      "FPR_Wilson_high": 0.015150755675167377
+    },
+    "deep_full": {
+      "n": 37410,
+      "positive": 102,
+      "TP": 99,
+      "FP": 173,
+      "FN": 3,
+      "TN": 37135,
+      "recall": 0.9705882352941176,
+      "precision": 0.3639705882352941,
+      "FPR": 0.004637075158143026,
+      "FP_per_10000": 46.370751581430255,
+      "AP": 0.8273578263970561,
+      "ROC_AUC": 0.9993159749157516,
+      "threshold": -0.0067946799099445334,
+      "retrospective_recall_at_1pct_FPR": 1.0,
+      "FPR_Wilson_low": 0.0039968341189852855,
+      "FPR_Wilson_high": 0.005379320608258198
+    }
+  }
+}

@@ -1,0 +1,482 @@
+[
+  {
+    "event_uid": "43215dd9f1ec0a55cd11ee47c596f07b1942d5871a378fcb00da1a99cec965b8",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:18:55.141000+00:00",
+    "risk_score": 2.053227424621582,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "waasmedicagent.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\system32\\waasmedicagent.exe imageloaded: c:\\windows\\system32\\sechost.dll fileversion: 10.0. number .906 (winbuild. number .0800) description: host for scm/sddl/lsa lookup apis product: microsoft® windows® operating system company: microsoft corporation originalfilename: sechost.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true s",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "721cf288b50d7d0c8e393fc897975a3b5a49fc426d2ed97ce9fc884a3fd44ad7",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:05.891000+00:00",
+    "risk_score": 3.0148110389709473,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe imageloaded: c:\\windows\\system32\\gdi32full.dll fileversion: 10.0. number .928 (winbuild. number .0800) description: gdi client dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: gdi32 hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: micro",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "84f669b19bcd6f30f6c4d7e7a7a42ece3d1dc2bf55ebdb087c1c71085214eaf6",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:06.251000+00:00",
+    "risk_score": 4.3942155838012695,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\cipher\\_salsa20.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "d44df81c6b1be83b62ba8ae054807212dfaa43a2c0705d12341e4e1dce1dec92",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:06.657000+00:00",
+    "risk_score": 0.20119132101535797,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "trustedinstaller.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\servicing\\trustedinstaller.exe imageloaded: c:\\windows\\system32\\user32.dll fileversion: 10.0. number .906 (winbuild. number .0800) description: multi-user windows user api client dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: user32 hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "e5c5ab17a4ace31a2773bf58909dcc8ec5b78af06804f239d0b51686dd315f12",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:06.892000+00:00",
+    "risk_score": 6.937361717224121,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\cipher\\_raw_arc2.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "54c027ffb9b79627c29b46b727a8c57d485df2c2222d8aef7389238c04527531",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:07.469000+00:00",
+    "risk_score": 5.851772308349609,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\cipher\\_raw_des3.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "44b3436505f83eeaf693369af5744a248e9544abac861140afded984a4e128bf",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:07.548000+00:00",
+    "risk_score": 8.744536399841309,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\cipher\\_raw_ecb.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "0e3ef077bd2fc90927a446661a3763ba54e0219dfde5508883f08f7ebc999880",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:07.641000+00:00",
+    "risk_score": 0.0965859442949295,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\system32\\wow64.dll fileversion: 10.0. number .662 (winbuild. number .0800) description: win32 emulation on nt64 product: microsoft® windows® operating system company: microsoft corporation originalfilename: wow64.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows signatu",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "49518404a4adbdcb397f40c8d54639e9028d002e5a9e919479b31c0e35a55cfd",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:07.641000+00:00",
+    "risk_score": 0.9965353608131409,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\system32\\wow64win.dll fileversion: 10.0. number .844 (winbuild. number .0800) description: wow64 console and win32 api logging product: microsoft® windows® operating system company: microsoft corporation originalfilename: wow64lg2.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microso",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "04c5ff22c0425640cecbf250bdab600348c51027bb1254c4cbbc54beb72498fc",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:08.501000+00:00",
+    "risk_score": 2.569420337677002,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\syswow64\\wldp.dll fileversion: 10.0. number .662 (winbuild. number .0800) description: windows lockdown policy product: microsoft® windows® operating system company: microsoft corporation originalfilename: wldp.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows signature",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "a32fde7b5399cf96e3f14c9031c2e22fad8ff6dd4d8f96eb63eef5fd6b218c60",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:08.548000+00:00",
+    "risk_score": 8.18269157409668,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\hash\\_md2.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "a22853a09ef628abfa14fe139eb3065eadb8e026eafd713a5b6c1dd525d8781e",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:09.670000+00:00",
+    "risk_score": 6.473514556884766,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\hash\\_sha1.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "994247c80cc63a65e048ef530a136d288f1bef621ad7a1bf643fe73bf437bee7",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.029000+00:00",
+    "risk_score": 9.44575023651123,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\hash\\_sha384.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "568dc3a8c34a0c572df9d326903792334695b90b4fc88ef82a4fa0bc4f448af7",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.044000+00:00",
+    "risk_score": 4.86265754699707,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\python37\\dlls\\select.pyd fileversion: 3.7.3 description: python core product: python company: python software foundation originalfilename: select.pyd hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: python software foundation signaturestatus: valid",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "afb55563b794bcc74a22744565c669365f1d07328dc220813bc282d9c01ec4f2",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.232000+00:00",
+    "risk_score": 3.0016188621520996,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\syswow64\\gdi32.dll fileversion: 10.0. number .746 (winbuild. number .0800) description: gdi client dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: gdi32 hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows signaturestatus: val",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "4c7a528ceb234f7c759f56ac116cc6caa8090a7541b8503f25141b0a97ab1468",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.248000+00:00",
+    "risk_score": 5.555739879608154,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\syswow64\\shlwapi.dll fileversion: 10.0. number .746 (winbuild. number .0800) description: shell light-weight utility library product: microsoft® windows® operating system company: microsoft corporation originalfilename: shlwapi.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft ",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "eb4984af52ed316ceb63635408e2f2d47e337da9f43ec16c6d75e8c3cc794d42",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.248000+00:00",
+    "risk_score": 5.641844272613525,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\py.exe imageloaded: c:\\windows\\syswow64\\windows.storage.dll fileversion: 10.0. number .906 (winbuild. number .0800) description: microsoft winrt storage api product: microsoft® windows® operating system company: microsoft corporation originalfilename: windows.storage.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: m",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "07e9341702c0b237ca7d8923045ebb0c6a5b285799e810b5128318bcb4768fe0",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.264000+00:00",
+    "risk_score": 4.131520748138428,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\windows\\system32\\powrprof.dll fileversion: 10.0. number .546 (winbuild. number .0800) description: power profile helper dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: powrprof.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft win",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "611b05d323fb2ddcbb608d1f538c74ceb13d24066d4be42641872e52014e095c",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.264000+00:00",
+    "risk_score": 5.069664001464844,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\windows\\system32\\wtsapi32.dll fileversion: 10.0. number .546 (winbuild. number .0800) description: windows remote desktop session host server sdk apis product: microsoft® windows® operating system company: microsoft corporation originalfilename: wtsapi32.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: tr",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "6f8cc8aeb2c5ae14bf4f36226c57a88a4cdb72c7a0ea24b1e337e73ce951c0c3",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.264000+00:00",
+    "risk_score": 4.017993927001953,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\windows\\system32\\msvcp_win.dll fileversion: 10.0. number .789 (winbuild. number .0800) description: microsoft® c runtime library product: microsoft® windows® operating system company: microsoft corporation originalfilename: msvcp_win.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microso",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "8ede2e5046e0bfc70a1e9a4a354ebff18f1277efe35c2def8058d1b237da92fe",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.264000+00:00",
+    "risk_score": 3.8158836364746094,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\windows\\system32\\pdh.dll fileversion: 10.0. number .906 (winbuild. number .0800) description: windows performance data helper dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: pdh.dll hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft wi",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "9b54b16dad6892ac60269c31ef7529f9a08f2fb412241df5b15d8455d9dee11f",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.264000+00:00",
+    "risk_score": 2.4913692474365234,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "py.exe",
+      "normalized_log_excerpt": "process accessed: rulename: - sourceprocessid: 5956 sourceimage: c:\\windows\\py.exe targetprocessid: 3236 targetimage: c:\\python37\\python.exe grantedaccess: 0x1fffff calltrace: c:\\windows\\system32\\ntdll.dll+9e614|c:\\windows\\system32\\wow64.dll+ number |c:\\windows\\system32\\wow64.dll+10f10|c:\\windows\\system32\\wow64.dll+901a|c:\\windows\\system32\\wow64cpu.dll+17c3|c:\\windows\\system32\\wow64cpu.dll+11b9|c:\\windows\\system32\\wo",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "7844ce83f13f6866d7ef090acc951039e2c8273a7a12a4314c07e0d802aea280",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.467000+00:00",
+    "risk_score": 1.888214111328125,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "cmd.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\system32\\cmd.exe imageloaded: c:\\windows\\system32\\cmd.exe fileversion: 10.0. number .746 (winbuild. number .0800) description: windows command processor product: microsoft® windows® operating system company: microsoft corporation originalfilename: cmd.exe hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "60e248bf1a506e5ec6f46d9b8fce975fa6c131d1535a18b9adf10426ad7a6834",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.513000+00:00",
+    "risk_score": 6.591193199157715,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\protocol\\_scrypt.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "1b8e13d4d004556eef13b6d718635ab84532f57719d472ffd4c281d1fe3db8e8",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.591000+00:00",
+    "risk_score": 10.157792091369629,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\crypto\\publickey\\_ec_ws.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "98a6ad13ffd8e1aaef6b39c8eee1ae5803d35fb7a320e93dd1fa423df0b41458",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:10.624000+00:00",
+    "risk_score": 4.153724670410156,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "python.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\python37\\python.exe imageloaded: c:\\windows\\system32\\dnsapi.dll fileversion: 10.0. number .928 (winbuild. number .0800) description: dns client api dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: dnsapi hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows signature",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "137c5bbacb5f79d2b1e5e4ee9aed267251ba8b32e59edc2b4be13c60ebac3c1f",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:11.013000+00:00",
+    "risk_score": 0.6314611434936523,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "cmd.exe",
+      "normalized_log_excerpt": "image loaded: rulename: - image: c:\\windows\\system32\\cmd.exe imageloaded: c:\\windows\\system32\\gdi32.dll fileversion: 10.0. number .746 (winbuild. number .0800) description: gdi client dll product: microsoft® windows® operating system company: microsoft corporation originalfilename: gdi32 hashes: sha1= hashvalue ,md5= hashvalue ,sha256= hashvalue ,imphash= hashvalue signed: true signature: microsoft windows signatures",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "0d8ac728078e57f599abad75633d2cf2cec9010f070ab62c78c658b9257f2da0",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:11.279000+00:00",
+    "risk_score": 3.923372745513916,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\cryptography\\hazmat\\bindings",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "e1dacd61244282e6fb931f9f9e677b8001cb570b87af19bb3c6ba56ca444b40b",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:11.279000+00:00",
+    "risk_score": 3.923372745513916,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\cryptography",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  },
+  {
+    "event_uid": "e4a1427388e56eb27877f83da8501dbf0cd5aa222491eba8956139ec531a9aba",
+    "host": "client1.breach.local",
+    "timestamp": "2025-01-11 08:19:11.279000+00:00",
+    "risk_score": 3.923372745513916,
+    "threshold": -0.0067946799099445334,
+    "title": "평소와 다른 실행 행위가 관측되었습니다",
+    "evidence": {
+      "process": "svcmon.exe",
+      "normalized_log_excerpt": "file created: rulename: - image: c:\\users\\account\\appdata\\local\\temp\\svcmon.exe targetfilename: c:\\users\\account\\appdata\\local\\temp\\_mei69562\\cryptography\\hazmat\\bindings\\_rust.pyd",
+      "past_event_count": 5,
+      "parent_context_available": false
+    },
+    "recommended_action": "실행 주체와 명령의 목적을 확인하고, 의심되면 보안 담당자에게 원본 이벤트를 전달하세요.",
+    "notice": "학습 모델의 위험 점수이며 침해 확정 또는 감염 확률을 뜻하지 않습니다."
+  }
+]

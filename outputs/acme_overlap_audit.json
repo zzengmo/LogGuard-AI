@@ -1,0 +1,40 @@
+{
+  "official_test_rows_removed_for_train_id_overlap": 0,
+  "test_rows_evaluated": 1092559,
+  "read_columns_including_metadata": [
+    "pid_hash",
+    "hostname",
+    "process_name",
+    "args",
+    "parent_pid_hash",
+    "process_started",
+    "first_seen",
+    "os_family",
+    "arch"
+  ],
+  "model_struct_fields": [
+    "process_name",
+    "os_family",
+    "arch",
+    "parent_present"
+  ],
+  "model_text_fields": [
+    "process_name",
+    "args"
+  ],
+  "excluded_by_allowlist": [
+    "red_team",
+    "bad_user",
+    "user_name",
+    "label_*",
+    "*sigma*",
+    "*mitre*",
+    "*lolbas*",
+    "pid_hash",
+    "hostname",
+    "time",
+    "process_stop",
+    "duration",
+    "file/network/registry/DLL lifetime aggregates"
+  ]
+}

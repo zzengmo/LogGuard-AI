@@ -1,0 +1,24 @@
+[
+  {
+    "file": "train-process_uber_summary.parquet",
+    "rows": 668337,
+    "columns": 135,
+    "red_team_rows": 2505,
+    "hosts": 11,
+    "first_seen_min": "2024-09-09 07:00:00.135732+00:00",
+    "first_seen_max": "2024-09-22 23:57:33.487951+00:00",
+    "args_missing_fraction": 0.010324132885056491,
+    "parent_id_missing_fraction": 0.0
+  },
+  {
+    "file": "test-process_uber_summary.parquet",
+    "rows": 1092559,
+    "columns": 135,
+    "red_team_rows": 1189,
+    "hosts": 19,
+    "first_seen_min": "2024-06-24 21:20:21.500000+00:00",
+    "first_seen_max": "2024-09-09 06:59:58.960918+00:00",
+    "args_missing_fraction": 0.010621852000669986,
+    "parent_id_missing_fraction": 0.0
+  }
+]

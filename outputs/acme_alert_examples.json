@@ -1,0 +1,212 @@
+[
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "explorer.exe",
+    "command": "explorer.exe",
+    "score": 1.2039208780895154,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-WPU",
+    "process_name": "mpcmdrun.exe",
+    "command": "mpcmdrun.exe scan -schedulejob -scantrigger 55 -idlescheduledjob",
+    "score": -0.9405571494769149,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-WPU",
+    "process_name": "rundll32.exe",
+    "command": "rundll32.exe c:\\windows\\system32\\windows.staterepositoryclient.dll,staterepositorydomaintenancetasks",
+    "score": -0.049554644209384546,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-UIR",
+    "process_name": "disksnapshot.exe",
+    "command": "disksnapshot.exe -z",
+    "score": -0.23783901893009335,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\default_sensor\\memorymap hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\default_sensor\\kernelapicall hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-ZYQ",
+    "process_name": "rundll32.exe",
+    "command": "rundll32.exe c:\\windows\\system32\\windows.staterepositoryclient.dll,staterepositorydomaintenancetasks",
+    "score": -0.049554644209384546,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=utility --utility-sub-type=data_decoder.mojom.datadecoderservice --lang=en-us --service-sandbox-type=service --field-trial-handle=5476,i, hashvalue , hashvalue , number --variations-seed-version --mojo-platform-channel-handle=5876 /prefetch:8",
+    "score": 2.7860837638650264,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-CWQ",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=utility --utility-sub-type=asset_store.mojom.assetstoreservice --lang=en-us --service-sandbox-type=asset_store_service --field-trial-handle= number ,i, hashvalue , hashvalue , number --variations-seed-version --mojo-platform-channel-handle= number /prefetch:8",
+    "score": 0.7582054410543597,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-UIR",
+    "process_name": "sc.exe",
+    "command": "sc.exe start w32time task_started",
+    "score": 0.48059494561912003,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-WPU",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=utility --utility-sub-type=unzip.mojom.unzipper --lang=en-us --service-sandbox-type=service --field-trial-handle=6196,i, hashvalue , hashvalue , number --variations-seed-version --mojo-platform-channel-handle=5380 /prefetch:8",
+    "score": 3.0011702062209467,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-WPU",
+    "process_name": "rundll32.exe",
+    "command": "rundll32.exe c:\\windows\\system32\\shell32.dll,shcreatelocalserverrundll { guid } -embedding",
+    "score": -0.3090245582656738,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\default_sensor\\microsoftwindowscputrigger hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\default_sensor\\memorymap hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\file_sensor hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\process_sensor hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\process_sensor hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\merged hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "EC2AMAZ-R9HHULK",
+    "process_name": "bash.exe",
+    "command": "bash.exe --norc -c \"export path=/usr/bin:$path; export sysconfdir=/etc; for p in $(export lc_collate=c; echo /etc/post-install/*.post); do test -e \\\"$p\\\" && . \\\"$p\\\"; done\"",
+    "score": 2.976897465301015,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-DXJ",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=renderer --disable-gpu-compositing --video-capture-use-gpu-memory-buffer --lang=en-us --js-flags=--ms-user-locale= --device-scale-factor=1 --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=129 --time-ticks-at-unix-epoch=- hashvalue --launch-time-ticks= number --field-trial-handle=7616,i, hashvalue ,",
+    "score": 2.182476560447811,
+    "red_team_for_offline_review_only": 1
+  },
+  {
+    "hostname": "ACME-HH-DXJ",
+    "process_name": "explorer.exe",
+    "command": "explorer.exe",
+    "score": 1.2039208780895154,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-EUO",
+    "process_name": "reg.exe",
+    "command": "reg.exe add hklm\\software\\classes\\ngpzxc /v guid /t reg_sz /d \"vghlig9wzxjhdglvbibjb21wbgv0zwqgc3vjy2vzc2z1bgx5lg0ncg==\" /f",
+    "score": 5.961794614065578,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-ZAX",
+    "process_name": "taskhostw.exe",
+    "command": "taskhostw.exe localusersyncdataavailable",
+    "score": -0.9212404188282701,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-ZAX",
+    "process_name": "devicecensus.exe",
+    "command": "devicecensus.exe systemcxt",
+    "score": -0.9779574034028364,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=utility --utility-sub-type=data_decoder.mojom.datadecoderservice --lang=en-us --service-sandbox-type=service --field-trial-handle=3104,i, hashvalue , hashvalue , number --variations-seed-version --mojo-platform-channel-handle=584 /prefetch:8",
+    "score": 2.7860837638650264,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "powershell.exe",
+    "command": "powershell.exe \"get-wmiobject -class win32_networkadapter | where-object {$_.adaptertypeid -eq 0 -or $_.adaptertypeid -eq 9} | select-object @{name=\\\"macaddress\\\";expression={$_.macaddress}}, @{name=\\\"description\\\";expression={$_.description}}, @{name=\\\"productname\\\";expression={$_.productname}}| convertto-json\"",
+    "score": -0.41201992869968757,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-WS-PLU",
+    "process_name": "mergehelper.exe",
+    "command": "mergehelper.exe c:\\programdata\\wintap\\parquet\\default_sensor\\memorymap hashvalue",
+    "score": 1.368731231625621,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-TSD",
+    "process_name": "microsoftedgeupdatesetup_x86_1.3.195.19.exe",
+    "command": "microsoftedgeupdatesetup_x86_1.3.195.19.exe /update /sessionid \"{ guid }\"",
+    "score": -0.39479445245877404,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-EUO",
+    "process_name": "msedge.exe",
+    "command": "msedge.exe --type=utility --utility-sub-type=asset_store.mojom.assetstoreservice --lang=en-us --service-sandbox-type=asset_store_service --field-trial-handle=7440,i, hashvalue , hashvalue , number --variations-seed-version --mojo-platform-channel-handle=7696 /prefetch:8",
+    "score": 2.7196147084394453,
+    "red_team_for_offline_review_only": 0
+  },
+  {
+    "hostname": "ACME-HH-UIR",
+    "process_name": "dismhost.exe",
+    "command": "dismhost.exe { guid }",
+    "score": 2.515624297983272,
+    "red_team_for_offline_review_only": 0
+  }
+]

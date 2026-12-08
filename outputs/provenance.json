@@ -1,0 +1,192 @@
+{
+  "created_date_kst": "2026-12-08",
+  "python": "3.12.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "seed": 42,
+  "target_fpr": 0.01,
+  "dedale_days": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "dedale_hours_utc": [
+    8,
+    10,
+    11,
+    15
+  ],
+  "sample_modulus": 5,
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.0.1",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu",
+    "matplotlib": "3.11.2",
+    "nbformat": "5.11.1",
+    "nbclient": "0.11.0",
+    "reportlab": "4.4.9",
+    "pymupdf": "2.2"
+  },
+  "inputs": [
+    {
+      "file": "system_logs_winlogbeat.zip",
+      "bytes": 27123250952,
+      "mtime_ns": 1796734624834985200,
+      "sha256": null
+    },
+    {
+      "file": "system_logs_labels.zip",
+      "bytes": 2669407,
+      "mtime_ns": 1796727639408667100,
+      "sha256": "729ac223a89c70f771861920b6b9ee3ab1bb5569e12ec54c04f380aadf574dc7"
+    },
+    {
+      "file": "train-process_uber_summary.parquet",
+      "bytes": 114639204,
+      "mtime_ns": 1796727627682897500,
+      "sha256": "b5ca33e01d9447522a2ddd274edf6636ba44e0d3603a344983ed5035970be44c"
+    },
+    {
+      "file": "test-process_uber_summary.parquet",
+      "bytes": 191913502,
+      "mtime_ns": 1796727613521049000,
+      "sha256": "9d001f1ba7d5debda5cf4defd1770587140b223c09db206e76dbd454353e8649"
+    }
+  ],
+  "selected_zip_members": [
+    {
+      "name": "daily_winlogbeat/D15_H8_2025-01-06T08_winlogbeat_F345.jsonl.bz2",
+      "crc32": 3563769971
+    },
+    {
+      "name": "daily_winlogbeat/D15_H10_2025-01-06T10_winlogbeat_F347.jsonl.bz2",
+      "crc32": 2885569773
+    },
+    {
+      "name": "daily_winlogbeat/D15_H11_2025-01-06T11_winlogbeat_F348.jsonl.bz2",
+      "crc32": 4038619356
+    },
+    {
+      "name": "daily_winlogbeat/D15_H15_2025-01-06T15_winlogbeat_F352.jsonl.bz2",
+      "crc32": 1494067160
+    },
+    {
+      "name": "daily_winlogbeat/D16_H8_2025-01-07T08_winlogbeat_F369.jsonl.bz2",
+      "crc32": 3310874154
+    },
+    {
+      "name": "daily_winlogbeat/D16_H10_2025-01-07T10_winlogbeat_F371.jsonl.bz2",
+      "crc32": 2772800021
+    },
+    {
+      "name": "daily_winlogbeat/D16_H11_2025-01-07T11_winlogbeat_F372.jsonl.bz2",
+      "crc32": 3268291311
+    },
+    {
+      "name": "daily_winlogbeat/D16_H15_2025-01-07T15_winlogbeat_F376.jsonl.bz2",
+      "crc32": 3621821547
+    },
+    {
+      "name": "daily_winlogbeat/D17_H8_2025-01-08T08_winlogbeat_F393.jsonl.bz2",
+      "crc32": 3471632747
+    },
+    {
+      "name": "daily_winlogbeat/D17_H10_2025-01-08T10_winlogbeat_F395.jsonl.bz2",
+      "crc32": 4176788855
+    },
+    {
+      "name": "daily_winlogbeat/D17_H11_2025-01-08T11_winlogbeat_F396.jsonl.bz2",
+      "crc32": 3569325837
+    },
+    {
+      "name": "daily_winlogbeat/D17_H15_2025-01-08T15_winlogbeat_F400.jsonl.bz2",
+      "crc32": 3040699317
+    },
+    {
+      "name": "daily_winlogbeat/D18_H8_2025-01-09T08_winlogbeat_F417.jsonl.bz2",
+      "crc32": 881050500
+    },
+    {
+      "name": "daily_winlogbeat/D18_H10_2025-01-09T10_winlogbeat_F419.jsonl.bz2",
+      "crc32": 2469276283
+    },
+    {
+      "name": "daily_winlogbeat/D18_H11_2025-01-09T11_winlogbeat_F420.jsonl.bz2",
+      "crc32": 625466215
+    },
+    {
+      "name": "daily_winlogbeat/D18_H15_2025-01-09T15_winlogbeat_F424.jsonl.bz2",
+      "crc32": 543797219
+    },
+    {
+      "name": "daily_winlogbeat/D19_H8_2025-01-10T08_winlogbeat_F441.jsonl.bz2",
+      "crc32": 74536364
+    },
+    {
+      "name": "daily_winlogbeat/D19_H10_2025-01-10T10_winlogbeat_F443.jsonl.bz2",
+      "crc32": 1778054988
+    },
+    {
+      "name": "daily_winlogbeat/D19_H11_2025-01-10T11_winlogbeat_F444.jsonl.bz2",
+      "crc32": 248330723
+    },
+    {
+      "name": "daily_winlogbeat/D19_H15_2025-01-10T15_winlogbeat_F448.jsonl.bz2",
+      "crc32": 625080754
+    },
+    {
+      "name": "daily_winlogbeat/D20_H8_2025-01-11T08_winlogbeat_F465.jsonl.bz2",
+      "crc32": 1568614900
+    },
+    {
+      "name": "daily_winlogbeat/D20_H10_2025-01-11T10_winlogbeat_F467.jsonl.bz2",
+      "crc32": 217225979
+    },
+    {
+      "name": "daily_winlogbeat/D20_H11_2025-01-11T11_winlogbeat_F468.jsonl.bz2",
+      "crc32": 909939195
+    },
+    {
+      "name": "daily_winlogbeat/D20_H15_2025-01-11T15_winlogbeat_F472.jsonl.bz2",
+      "crc32": 1591325966
+    },
+    {
+      "name": "daily_winlogbeat/D21_H8_2025-01-12T08_winlogbeat_F489.jsonl.bz2",
+      "crc32": 1733841793
+    },
+    {
+      "name": "daily_winlogbeat/D21_H10_2025-01-12T10_winlogbeat_F491.jsonl.bz2",
+      "crc32": 4291902625
+    },
+    {
+      "name": "daily_winlogbeat/D21_H11_2025-01-12T11_winlogbeat_F492.jsonl.bz2",
+      "crc32": 2401842498
+    },
+    {
+      "name": "daily_winlogbeat/D21_H15_2025-01-12T15_winlogbeat_F496.jsonl.bz2",
+      "crc32": 2899928541
+    },
+    {
+      "name": "daily_winlogbeat/D22_H8_2025-01-13T08_winlogbeat_F513.jsonl.bz2",
+      "crc32": 431505321
+    },
+    {
+      "name": "daily_winlogbeat/D22_H10_2025-01-13T10_winlogbeat_F515.jsonl.bz2",
+      "crc32": 2636109006
+    },
+    {
+      "name": "daily_winlogbeat/D22_H11_2025-01-13T11_winlogbeat_F516.jsonl.bz2",
+      "crc32": 1918585944
+    },
+    {
+      "name": "daily_winlogbeat/D22_H15_2025-01-13T15_winlogbeat_F520.jsonl.bz2",
+      "crc32": 2448774884
+    }
+  ]
+}

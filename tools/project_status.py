@@ -1,0 +1,64 @@
+"""표준 라이브러리만으로 상태를 확인한다. 실험 코드·모델을 실행하지 않는다."""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import os
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+
+
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(8 * 1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def verify_data(restore_times=False):
+    """内容が同一인 파일에만 캐시용 원본 mtime을 복원한다."""
+    ok = True
+    for item in read_json(ROOT / 'handoff/data_manifest.json')['files']:
+        path = ROOT / item['file']
+        valid = (path.exists() and path.stat().st_size == item['bytes']
+                 and sha256(path) == item['sha256'])
+        print(('OK   ' if valid else 'FAIL '), item['file'], flush=True)
+        ok &= valid
+        if valid and restore_times:
+            os.utime(path, ns=(path.stat().st_atime_ns, item['mtime_ns']))
+    return ok
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--verify-data', action='store_true', help='Hash all four source files, including the 27GB ZIP.')
+    parser.add_argument('--restore-data-times', action='store_true')
+    args = parser.parse_args()
+    if args.restore_data_times and not args.verify_data:
+        parser.error('--restore-data-times requires --verify-data')
+    out = ROOT / 'outputs/full'
+    for name in ['extraction_progress.json', 'preparation_progress.json', 'feature_progress.json']:
+        value = read_json(out / name)
+        print(name, json.dumps(value, ensure_ascii=False) if value else 'not present')
+    for name in ['work/full/prepared_manifest.json', 'work/full/features/checkpoint.joblib',
+                 'work/full/features/manifest.json', 'outputs/full/training_audit.json',
+                 'outputs/full/evaluation_complete.json', 'outputs/full/acme_complete.json',
+                 'outputs/full/validation_checks.json', 'outputs/full/completion_manifest.json']:
+        print(('present ' if (ROOT / name).exists() else 'missing '), name)
+    print('Git-tracked progress JSON is a snapshot; it alone is not a restorable feature checkpoint.')
+    print('Historical pilot PDF: output/pdf/LogGuard_AI_설명서.pdf. Full report needs completed validation.')
+    if args.verify_data and not verify_data(args.restore_data_times):
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8')
+    raise SystemExit(main())

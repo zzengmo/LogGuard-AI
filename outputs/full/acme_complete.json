@@ -1,0 +1,33 @@
+{
+  "signature": "71f743d6fa508158ab385f46fcd6f3f82362ac7f9f001d3fa1af53400ad62ab2",
+  "all_training_rows_used": true,
+  "all_official_test_rows_used": true,
+  "test_rows": 1092540,
+  "training_rows": 541959,
+  "counts": [
+    [
+      539492,
+      2467
+    ],
+    [
+      57879,
+      15
+    ],
+    [
+      68461,
+      23
+    ],
+    [
+      1091352,
+      1188
+    ]
+  ],
+  "raw_official_test_rows": 1092559,
+  "identical_duplicate_test_rows_removed": 19,
+  "id_overlap": 0,
+  "probability_sampling": 1.0,
+  "row_limit": null,
+  "date_order_warning": "공식 테스트 시점이 학습보다 과거인 제공 분할. 미래 일반화의 증거가 아님.",
+  "tune_positive_support": 15,
+  "calibration_positive_support": 23
+}

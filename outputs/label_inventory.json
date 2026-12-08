@@ -1,0 +1,14 @@
+[
+  {
+    "label": "class1",
+    "rows": 9566,
+    "unique_keys": 9566,
+    "expected_in_cohort": 9552
+  },
+  {
+    "label": "class12",
+    "rows": 10593,
+    "unique_keys": 10593,
+    "expected_in_cohort": 10579
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "source": "URLs in user-provided LogGuard_AI_Dataset_Download_Guide.pdf; SHA-256 recorded from actual local files",
+  "files": [
+    {
+      "file": "system_logs_winlogbeat.zip",
+      "bytes": 27123250952,
+      "sha256": "d65572bdf8fa2f19e8fbb0ee925f646649cff53bf5e8f9948578602082fac206",
+      "mtime_ns": 1796734624834985200,
+      "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/717892"
+    },
+    {
+      "file": "system_logs_labels.zip",
+      "bytes": 2669407,
+      "sha256": "729ac223a89c70f771861920b6b9ee3ab1bb5569e12ec54c04f380aadf574dc7",
+      "mtime_ns": 1796727639408667100,
+      "url": "https://entrepot.recherche.data.gouv.fr/api/access/datafile/717882"
+    },
+    {
+      "file": "train-process_uber_summary.parquet",
+      "bytes": 114639204,
+      "sha256": "b5ca33e01d9447522a2ddd274edf6636ba44e0d3603a344983ed5035970be44c",
+      "mtime_ns": 1796727627682897500,
+      "url": "https://gdo168.llnl.gov/data/ACME4/gold/train-process_uber_summary.parquet"
+    },
+    {
+      "file": "test-process_uber_summary.parquet",
+      "bytes": 191913502,
+      "sha256": "9d001f1ba7d5debda5cf4defd1770587140b223c09db206e76dbd454353e8649",
+      "mtime_ns": 1796727613521049000,
+      "url": "https://gdo168.llnl.gov/data/ACME4/gold/test-process_uber_summary.parquet"
+    }
+  ]
+}

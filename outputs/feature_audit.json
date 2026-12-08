@@ -1,0 +1,11 @@
+{
+  "cohort_train_rows": 110339,
+  "fit_train_rows": 50000,
+  "fit_positive_rows": 1601,
+  "vocabulary": 10000,
+  "struct_dimensions": 224,
+  "svd_variance_fraction": 0.5771955251693726,
+  "previous_context_coverage": 0.9977874612805724,
+  "parent_guid_coverage": 0.00544509528916756,
+  "parent_any_coverage": 0.006435112562030554
+}

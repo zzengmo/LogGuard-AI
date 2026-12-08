@@ -1,0 +1,12 @@
+{
+  "full_training_original_row_coverage": "PASS",
+  "absolute_date_split_including_december": "PASS",
+  "strict_past_and_host_split_boundaries": "PASS",
+  "streamed_tfidf_and_projection": "PASS",
+  "all_rows_linear_and_deep_fit": "PASS",
+  "feature_checkpoint_reuse": "PASS",
+  "all_ablation_device_branches": "PASS",
+  "stateful_inference_matches_cached_context": "PASS",
+  "training_device": "cuda",
+  "fixture_scope": "작은 실제 로그로 구현만 검사. 성능 결과로 사용하지 않음"
+}

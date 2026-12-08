@@ -1,0 +1,12 @@
+{
+  "class1": {
+    "expected": 9566,
+    "matched": 9566,
+    "missing": 0
+  },
+  "class12": {
+    "expected": 10593,
+    "matched": 10593,
+    "missing": 0
+  }
+}

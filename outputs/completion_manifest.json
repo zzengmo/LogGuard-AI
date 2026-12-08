@@ -1,0 +1,23 @@
+{
+  "entry_notebook": "LogGuard_AI.ipynb",
+  "notebook_cells": 42,
+  "code_cells_executed": 23,
+  "notebook_error_outputs": 0,
+  "report": "output/pdf/LogGuard_AI_설명서.pdf",
+  "report_pages": 29,
+  "checks": {
+    "threshold_budget_with_ties": "PASS",
+    "float32_float64_threshold_boundary": "PASS",
+    "ten_minute_horizon_and_equal_timestamp": "PASS",
+    "structured_allowlist_ignores_labels_and_ids": "PASS",
+    "identity_masking_preserves_command_switch": "PASS",
+    "all_calibration_models_respect_budget": "PASS",
+    "saved_model_unlabeled_replay": "PASS",
+    "replay_max_absolute_error": 1.9073486328125e-06,
+    "stateful_batch_boundary_replay": "PASS",
+    "complement_union_saved_model_replay": "PASS",
+    "data_join_and_causal_invariants": "PASS (checked during preparation)"
+  },
+  "acme_full_test_rows": 1092559,
+  "pdf_layout_boundary_errors": 0
+}
