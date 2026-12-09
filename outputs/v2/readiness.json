@@ -1,0 +1,42 @@
+{
+  "state": "prepared_requires_user_training",
+  "training_started_by_agent": false,
+  "optimizer_steps": 0,
+  "large_preprocessing_started": false,
+  "new_model_weights_saved": false,
+  "performance_improvement_verified": false,
+  "implementation_checks": {
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "all_passed": true,
+    "optimizer_steps": 0,
+    "new_model_weights_saved": false
+  },
+  "inputs": {
+    "ready": true,
+    "parts": 685,
+    "dedale_hours": 672,
+    "rulepilot_scenarios": 13
+  },
+  "data_plan": "outputs/v2/data_plan.json",
+  "legacy_models_and_policy_sha256_verified": true,
+  "old_notebook_code_and_outputs_preserved": true,
+  "run_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2.ps1 -Run",
+  "results_directory": "outputs/v2",
+  "cache_directory": "work/v2",
+  "auto_deploy": false,
+  "limitations": [
+    "New training and development evaluation must be run by the user.",
+    "Previously inspected RulePilot is development data; a new independent final test is still needed.",
+    "Existing DEDALE cache messages are limited to 6000 characters."
+  ],
+  "source_sha256": {
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "tools/v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools/v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools/v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "tools/v2_predict.py": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add",
+    "train_v2.ps1": "75cca0682c852e3dc96761a90d130d0f14c4a7cea09e8421c375f68f45e7704f"
+  }
+}

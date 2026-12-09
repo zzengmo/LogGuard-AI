@@ -22,6 +22,7 @@ def module(name):
 ep,e=module('full_extract.py'); pp,p=module('full_prepare.py'); fp,f=module('full_features.py')
 tp,t=module('full_train.py'); vp,v=module('full_evaluate.py'); ap,a=module('full_acme.py')
 ip,i=module('full_predict.py'); qp,q=module('full_validate.py'); gp,g=module('full_visualize.py')
+rp,r=module('full_research_extension.py'); op,o=module('full_operational.py')
 
 md('''# LogGuard AI — 전체 데이터 프로젝트
 ## 자연어 기반 Windows 침해 행위 탐지: 전수 학습·평가와 보완 경보
@@ -161,7 +162,26 @@ comparison=json.loads((OUT/'dedale_complement_analysis.json').read_text())
 baseline=comparison['baseline_name']; neural=primary.loc['deep_full']; complement=primary.loc['complement_union']
 display(Markdown(f"**전수 결과:** 주 AI 정확도 {neural.accuracy:.2%}, 재현율 {neural.recall:.2%}, FPR {neural.FPR:.2%}. 보완 경보 정확도 {complement.accuracy:.2%}, 재현율 {complement.recall:.2%}, 정밀도 {complement.precision:.2%}, FPR {complement.FPR:.2%}. 구조 기준은 `{baseline}`이며 보완 경보 순 TP 변화는 {comparison['union_net_TP_change']:+d}개다."))
 display(pd.read_csv(OUT/'new_test_rows_metrics.csv'))''')
-md('''### 14. 실행 환경·원본 계보·설명 PDF
+md('''### 14. NLP 기여: 호스트를 통째로 제외한 추가 검증
+
+각 호스트를 학습·전처리·보정에서 완전히 제외하고, 같은 문맥의 텍스트 유무 모델을 다시 학습한다. IDF·범주·스케일은 학습 호스트에서만 계산한다. 각 fold의 학습 원본 행은 모두 사용하며 3 epoch와 seed 42를 고정한다. 테스트 호스트의 과거 이벤트는 관측 문맥으로만 사용한다.
+
+실행 파일명 미학습과 정규화 텍스트 미학습도 구분한다. 공격 라벨이 없는 구간의 재현율은 미정이다. 기존 결과를 확인한 뒤 보강한 탐색적 실험이며 두 호스트·한 캠페인의 결과를 새로운 조직이나 공격 계열의 성능으로 일반화하지 않는다.''')
+code(rp+'\n\n'+'\n\n'.join(r[n] for n in ['save_json','protocol','HostStore','prepare_fold','selected_batches','score','train_fold','novelty_analysis','run']))
+code('''research_extension=run()
+display(pd.read_csv(ROOT/'outputs/release/host_holdout_metrics.csv'))
+display(pd.read_csv(ROOT/'outputs/release/nlp_novelty_metrics.csv').query('budget == 0.0001'))''')
+md('''### 15. 오탐을 줄이는 합의 경보와 실제 사용
+
+고정된 텍스트·문맥 모델과 무텍스트·문맥 모델의 점수를 보정 배경에서만 표준화한다. 두 점수의 최소값을 합의 점수로 쓰고, 보정 배경의 1%·0.1%·0.01% 임계값을 각각 동결한 뒤 테스트를 계산한다. 기본 운영 설정은 0.01%다. 더 느슨한 기존 1% 설정과의 오탐 감소는 운영 절충이며 동일 오탐에서의 NLP 효과로 소개하지 않는다.
+
+`start.ps1`은 로컬 대시보드를 연다. Windows 수집, JSONL 가져오기, 공개 기록 재생, 사건 묶기와 확인 상태 저장을 제공한다. 모든 원본과 예측은 로컬에 보존하며 늦게 도착한 이벤트도 따로 기록한다. 수집 불가·권한 부족과 문맥 부족을 표시한다. 기록된 명령은 실행하지 않는다.''')
+code(op+'\n\n'+o['build_operational_policy'])
+code('''operational_summary=build_operational_policy()
+display(operational_summary)
+display(pd.read_csv(ROOT/'outputs/release/operational_comparison.csv'))
+print('대시보드 실행: powershell -NoProfile -ExecutionPolicy Bypass -File .\\\\start.ps1')''')
+md('''### 16. 실행 환경·원본 계보·설명 PDF
 
 전체 ZIP SHA-256, ACME 원본 SHA-256, ZIP CRC, 전수 범위, 모든 모델의 학습 노출 수와 실제 패키지/장치를 보존한다. PDF 생성 스크립트는 이 실제 산출물에서 데이터 소개·근거·결과·한계·실행 방법을 서식화한다.''')
 code('''import importlib.metadata as metadata
@@ -177,6 +197,21 @@ completed=subprocess.run([sys.executable,str(ROOT/'tools'/'build_full_report.py'
 print(completed.stdout)
 if completed.returncode: raise RuntimeError(completed.stderr)
 print('전체 프로젝트 실행 완료. outputs/full과 output/pdf를 확인하세요.')''')
+
+if (ROOT/'configs/v2.json').exists():
+    md(r'''### 17. V2 개선판 — 사용자 직접 학습 대기
+
+기존 v1의 외부 평가 결과는 공격 정답 TP 19/92, 배경 경보 6,826개였다. 위 DEDALE 결과를 외부 성능으로 해석하지 않는다.
+
+v2는 공통 입력 변환, SourceImage·ScriptBlockText 지원, 바이트 CNN·Transformer 텍스트 인코더, 문맥/프로세스 이름 dropout, 출처·행위군별 손실 가중치와 보정을 구현한 별도 버전이다. 코드는 tools/v2_input.py, v2_model.py, v2_pipeline.py, v2_predict.py이고 설정은 configs/v2.json이다.
+
+**새 학습은 사용자가 직접 실행한다.** 에이전트는 optimizer/backward나 전체 v2 전처리를 실행하지 않았다. 무학습 기능 검사만 수행했으며 v2의 성능 개선은 아직 검증되지 않았다. 기존 v1 코드 셀·출력·모델을 보존한다.
+
+상태만 확인: `powershell -NoProfile -ExecutionPolicy Bypass -File .\train_v2.ps1`
+
+사용자 학습 시작: `powershell -NoProfile -ExecutionPolicy Bypass -File .\train_v2.ps1 -Run`
+
+전용 명령은 기존 원본 캐시를 재사용해 입력 → 특징/문맥 → NLP·텍스트 제외 비교 모델 → 보정·개발 평가를 진행한다. 결과는 outputs/v2, 캐시는 work/v2다. 기존 앱에 자동 적용하지 않는다. 이미 관찰한 RulePilot은 개발 자료이며 새로운 블라인드 테스트가 아니다. 다음 최종 평가에는 별도 독립 정답 자료가 필요하다.''')
 
 nb=nbf.v4.new_notebook(cells=cells)
 nb.metadata={'kernelspec':{'display_name':'Python (LogGuard AI)','language':'python','name':'logguard'},

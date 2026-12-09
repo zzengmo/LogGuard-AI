@@ -1,0 +1,51 @@
+{
+  "date_kst": "2026-12-09",
+  "state": "research_and_local_application_complete",
+  "scope": "NLP contribution evaluation, calibrated false-alert reduction, local Windows collection/dashboard, reproducible handoff",
+  "checks": {
+    "full_data_original_models": true,
+    "host_held_out_from_preprocessing_and_training": true,
+    "all_four_new_models_used_all_training_rows": true,
+    "no_positive_recall_undefined": true,
+    "calibration_only_operating_thresholds": true,
+    "saved_consensus_replay_and_service_tests": true,
+    "real_browser_desktop_mobile_and_interactions": true,
+    "actual_windows_read_and_cursor_restart": true,
+    "all_notebook_cells_executed_without_error": true,
+    "pdf_boundaries_and_visual_review": true,
+    "documents_updated": true
+  },
+  "all_checks_passed": true,
+  "notebook_code_cells": 28,
+  "pdf_pages": 44,
+  "operational_result": {
+    "policy": "consensus",
+    "budget": 0.0001,
+    "original_reference_budget": 0.01,
+    "original_TP": 703,
+    "original_FP": 60154,
+    "TP": 703,
+    "FP": 648,
+    "FN": 0,
+    "recall": 1.0,
+    "precision": 0.5203552923760177,
+    "FPR": 0.00014968693946803386,
+    "FP_reduction_vs_original_1pct": 0.9892276490341457,
+    "additional_missed_events_vs_original": 0,
+    "comparison_note": "Different calibration budgets: this is an operating tradeoff, not NLP gain at equal FPR."
+  },
+  "limitations": [
+    "Exploratory evaluation after original test exposure; two hosts in one dataset.",
+    "No positive unseen-executable-name test examples; no unseen malicious tool claim.",
+    "Not a validated replacement for production EDR; operating budget is not a future FPR guarantee.",
+    "This PC: PowerShell readable, Sysmon absent, Security unavailable with current permissions."
+  ],
+  "source_sha256": {
+    "LogGuard_AI.ipynb": "aef8453d1c8a4c9b6bd2a69fa65eececf5894aace411367a8c35394ef88494c6",
+    "output/pdf/LogGuard_AI_설명서.pdf": "742d3bfcb849cd065e95e9e1037c58a0693c02de1a8db2f0ab6815adda26876b",
+    "README.md": "bc6d8bfcd81ac5d644501a68e1328ec4b1c850dffb31a767c9222cbf254f8281",
+    "HANDOFF.md": "ce5aa5641be5ec33c3a839236d44631b9f1e5730ee33e6d3bf2fea9a48da3610",
+    "outputs/release/host_holdout_metrics.csv": "eeb6a2c851abf9a8273f8b2f0b313b18980411e4b100a20cec4b6080426c6dac",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd"
+  }
+}

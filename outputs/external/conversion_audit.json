@@ -1,0 +1,262 @@
+[
+  {
+    "file": "T1021.002/T1021_002.evtx",
+    "cache": "work\\external\\prepared\\T1021.002__T1021_002.evtx.parquet",
+    "rows": 8750,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "294ee3d08facfdf8ea790065bfbe20e6f37c1017c5ef876f8f8019cd418e50d6"
+    },
+    "input_rows": 8750
+  },
+  {
+    "file": "T1021.002/T1021_002_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1021.002__T1021_002_powershell.evtx.parquet",
+    "rows": 2,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "d2956476320e5b5f62f18e4e1351fc961ed040bfd73f5f864abd278d73419828"
+    },
+    "input_rows": 2
+  },
+  {
+    "file": "T1041/T1041.evtx",
+    "cache": "work\\external\\prepared\\T1041__T1041.evtx.parquet",
+    "rows": 5905,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "ce084b5967dedac6982cd9ab2d8224ea6f2a12568b88e017f0e4b3e0d5bb81d0"
+    },
+    "input_rows": 5905
+  },
+  {
+    "file": "T1041/T1041_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1041__T1041_powershell.evtx.parquet",
+    "rows": 49,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "180592d914cc7dccc47f62ab9b2ab38aee5c61d4c3046cab2293be546e0bd726"
+    },
+    "input_rows": 49
+  },
+  {
+    "file": "T1053.005/T1053_005.evtx",
+    "cache": "work\\external\\prepared\\T1053.005__T1053_005.evtx.parquet",
+    "rows": 46798,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "8027c9f4067c09bf767cb25b5a37fd7f3269d3d01809e7103ccace2c46d2f0f6"
+    },
+    "input_rows": 46798
+  },
+  {
+    "file": "T1053.005/T1053_005_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1053.005__T1053_005_powershell.evtx.parquet",
+    "rows": 91,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "0e99aaec2d50d619a3e9e465c0e042ccb84a568557bfd750b8c216c0aa8a5809"
+    },
+    "input_rows": 91
+  },
+  {
+    "file": "T1055.012/T1055_012.evtx",
+    "cache": "work\\external\\prepared\\T1055.012__T1055_012.evtx.parquet",
+    "rows": 46353,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "5450e3cd78a5f04b71b0bd810581acf5358f9b123d64a9e2123dd471e63875b5"
+    },
+    "input_rows": 46353
+  },
+  {
+    "file": "T1055.012/T1055_012_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1055.012__T1055_012_powershell.evtx.parquet",
+    "rows": 22,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "a205430f94379ed77fc7accb910df67fbd7135f98e3beaa5198d24e9b215076b"
+    },
+    "input_rows": 22
+  },
+  {
+    "file": "T1071.001/T1071_001.evtx",
+    "cache": "work\\external\\prepared\\T1071.001__T1071_001.evtx.parquet",
+    "rows": 5514,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "a7a67fd98cc8ce1fc57322cfcac7ad5f72a0630f54f4774a0b080dc034d0b7c6"
+    },
+    "input_rows": 5514
+  },
+  {
+    "file": "T1071.001/T1071_001_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1071.001__T1071_001_powershell.evtx.parquet",
+    "rows": 16,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "3e217cf0e04a29b22bcb44e59ea2cdacab5f7e3838b7f36854fa1cfa1b8c0c86"
+    },
+    "input_rows": 16
+  },
+  {
+    "file": "T1112/T1112.evtx",
+    "cache": "work\\external\\prepared\\T1112__T1112.evtx.parquet",
+    "rows": 31515,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "699efd1cb1d5baf579a33f8ed0c5ceb3667526d46ab02965b35c656bc7285999"
+    },
+    "input_rows": 31515
+  },
+  {
+    "file": "T1112/T1112_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1112__T1112_powershell.evtx.parquet",
+    "rows": 45,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "990e8022763cf08dadaeea45e0c3aaaf6fde309e1ea8831bcd0cf1023ac2d056"
+    },
+    "input_rows": 45
+  },
+  {
+    "file": "T1195/T1195.evtx",
+    "cache": "work\\external\\prepared\\T1195__T1195.evtx.parquet",
+    "rows": 495,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "279e911b1aa0da465773347289b35d387a2cba2bc0160d0de6e5182817b9af4f"
+    },
+    "input_rows": 495
+  },
+  {
+    "file": "T1197/T1197.evtx",
+    "cache": "work\\external\\prepared\\T1197__T1197.evtx.parquet",
+    "rows": 10078,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "2bd25c30add4b86148365fde46438231720c8222069038f2cbfbb6a520e290f5"
+    },
+    "input_rows": 10078
+  },
+  {
+    "file": "T1197/T1197_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1197__T1197_powershell.evtx.parquet",
+    "rows": 13,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "70d9a71ffacad11462b22cae4505363e9d3c92d4ce84bceb96344ae3d2c6944f"
+    },
+    "input_rows": 13
+  },
+  {
+    "file": "T1490/T1490.evtx",
+    "cache": "work\\external\\prepared\\T1490__T1490.evtx.parquet",
+    "rows": 33341,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "c205347fb7924f0253462d61ffc54368bdcb469bca45dcca0a4f8c9fc1a08416"
+    },
+    "input_rows": 33341
+  },
+  {
+    "file": "T1490/T1490_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1490__T1490_powershell.evtx.parquet",
+    "rows": 9,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "a49aed24f1d52f796f6ff7cf2ae26fe3e20d690d396ac9569ff72896f6314e59"
+    },
+    "input_rows": 9
+  },
+  {
+    "file": "T1555/T1555.evtx",
+    "cache": "work\\external\\prepared\\T1555__T1555.evtx.parquet",
+    "rows": 15777,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "d843017791d10d5758cfa0a22aa2ca98dcd4a8c08fbe622626a27988d7643c88"
+    },
+    "input_rows": 15777
+  },
+  {
+    "file": "T1555/T1555_new.evtx",
+    "cache": "work\\external\\prepared\\T1555__T1555_new.evtx.parquet",
+    "rows": 9230,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "5810b1b2e2b87bd5fe4e8826e82c4e5cfece5bf82991ebb1efa4810d33b9b81b"
+    },
+    "input_rows": 9230
+  },
+  {
+    "file": "T1555/T1555_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1555__T1555_powershell.evtx.parquet",
+    "rows": 54,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "27f56f97fefbda79203b8b082a7bab769e01592b0089c0a337d2c43df42d013c"
+    },
+    "input_rows": 54
+  },
+  {
+    "file": "T1557.001/T1557_001.evtx",
+    "cache": "work\\external\\prepared\\T1557.001__T1557_001.evtx.parquet",
+    "rows": 1804,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "c7f597be171df838babf000cc01659fa45ade54877f292df7edfb07c2404e211"
+    },
+    "input_rows": 1804
+  },
+  {
+    "file": "T1557.001/T1557_001_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1557.001__T1557_001_powershell.evtx.parquet",
+    "rows": 106,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "88505fbcc75e045a3e5b663151d65e10821659b6407ef36433ce933f5b6f1c99"
+    },
+    "input_rows": 106
+  },
+  {
+    "file": "T1592.001/T1592_001.evtx",
+    "cache": "work\\external\\prepared\\T1592.001__T1592_001.evtx.parquet",
+    "rows": 1419,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "ef560c22e8dcf2f9b826d98761c72743da3e357b4f03dd92e1ad6006e8a2250b"
+    },
+    "input_rows": 1419
+  },
+  {
+    "file": "T1592.001/T1592_001_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1592.001__T1592_001_powershell.evtx.parquet",
+    "rows": 19,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "56f7122efc87c80b92eb817eff7a1d398a58b69f2ae8583bd2a0111c73a52e2f"
+    },
+    "input_rows": 19
+  },
+  {
+    "file": "T1615/T1615.evtx",
+    "cache": "work\\external\\prepared\\T1615__T1615.evtx.parquet",
+    "rows": 16086,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "c6daeb225e0b2019ecda0b24e165b5e856dedffad5234df6810aabe3f903a98d"
+    },
+    "input_rows": 16086
+  },
+  {
+    "file": "T1615/T1615_powershell.evtx",
+    "cache": "work\\external\\prepared\\T1615__T1615_powershell.evtx.parquet",
+    "rows": 103,
+    "signature": {
+      "version": "rulepilot-frozen-external-v1",
+      "source_sha256": "35ccf8351bc365a026c4934b9754c83d78f1f26cbfa6522a034993ae104d5862"
+    },
+    "input_rows": 103
+  }
+]

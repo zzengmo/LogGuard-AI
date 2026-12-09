@@ -14,7 +14,8 @@ if (-not (Test-Path -LiteralPath '.venv\Scripts\python.exe')) {
 $projectPython = Join-Path $PSScriptRoot '.venv\Scripts\python.exe'
 $uvCommand = Get-Command uv -ErrorAction SilentlyContinue
 if ($uvCommand) {
-    & uv --cache-dir .uv-cache pip install --python $projectPython -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+    # PyTorch만 CPU 전용 저장소를 사용하고, NumPy 등 일반 패키지는 PyPI에서 가져온다.
+    & uv --cache-dir .uv-cache pip install --python $projectPython -r requirements.txt --torch-backend cpu
 } else {
     & $projectPython -m ensurepip --upgrade
     & $projectPython -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu

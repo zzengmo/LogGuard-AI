@@ -40,5 +40,7 @@
     }
   ],
   "all_assets_sha256_verified": true,
-  "source_27gb_included": false
+  "source_27gb_included": false,
+  "historical_snapshot": true,
+  "superseded_for_v2_by": "https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-training-handoff-2026-12-09"
 }

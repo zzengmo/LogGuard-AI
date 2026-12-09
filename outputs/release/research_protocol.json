@@ -1,0 +1,35 @@
+{
+  "version": "host-holdout-v1",
+  "feature_signature": "d628513c04bd7c15988b9f4bf836fb207dea902a766c528f912d4778d606e2cd",
+  "epochs_fixed_before_new_test_scoring": 3,
+  "batch_size": 4096,
+  "seed": 42,
+  "optimizer": "AdamW lr=0.0005 weight_decay=0.0005",
+  "folds": [
+    {
+      "train_host": "client2.breach.local",
+      "held_out_host": "client1.breach.local"
+    },
+    {
+      "train_host": "client1.breach.local",
+      "held_out_host": "client2.breach.local"
+    }
+  ],
+  "models": [
+    "structured_context",
+    "text_context"
+  ],
+  "training_sampling": false,
+  "positive_replay_per_batch": 16,
+  "preprocessing_fit": "training host, train dates, labels 0/1 only",
+  "threshold_fit": "training host calibration background only",
+  "test": "held-out host, original test dates, all labels 0/1",
+  "model_selection": "fixed final epoch; no test or held-out host tune selection",
+  "context": "past events, same host and original split; no cross-host links",
+  "limitations": [
+    "Exploratory extension: original test results were already inspected.",
+    "Two hosts from one dataset/campaign are not independent organizations.",
+    "A fold with no positive test events has undefined recall, not zero recall.",
+    "Tool novelty means executable-name novelty, not a new attack family."
+  ]
+}

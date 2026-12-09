@@ -1,0 +1,80 @@
+{
+  "format": "logguard-v1-reference-models-1",
+  "scope": "Completed v1 reference weights, not v2 weights; not required for v2 training",
+  "archive": "LogGuard-AI-v1-models.zip",
+  "archive_bytes": 4692638,
+  "archive_sha256": "f6e9c911b071e7d0b7e25e5b7e208eeb6cb46ce30a57cb467c945ac5dd4c660a",
+  "files": [
+    {
+      "path": "outputs/full/models/deep_current_seed42.pt",
+      "bytes": 77373,
+      "sha256": "858887320fb7b20bfa3a199884c3cdcd54a76a81da066c7da43ebe91ac48d070"
+    },
+    {
+      "path": "outputs/full/models/deep_full_seed42.pt",
+      "bytes": 77328,
+      "sha256": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe"
+    },
+    {
+      "path": "outputs/full/models/deep_full_seed43.pt",
+      "bytes": 77328,
+      "sha256": "8c5ed1676353ca24ed752a823f470f662daa98c55140e3e48dd53277cf13226e"
+    },
+    {
+      "path": "outputs/full/models/deep_full_seed44.pt",
+      "bytes": 77328,
+      "sha256": "5509480703ced4369586566c12ce5acad8988a6f917d9f916d40ed0387549ccb"
+    },
+    {
+      "path": "outputs/full/models/deep_parent_seed42.pt",
+      "bytes": 77358,
+      "sha256": "dab5c81f1af0b22b93cdf39d06905ee2b388d89c8cefbcf4f9ba39301d8833df"
+    },
+    {
+      "path": "outputs/full/models/deep_struct_context_seed42.pt",
+      "bytes": 77542,
+      "sha256": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8"
+    },
+    {
+      "path": "outputs/full/models/deep_struct_current_seed42.pt",
+      "bytes": 77542,
+      "sha256": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64"
+    },
+    {
+      "path": "outputs/full/models/deep_time_seed42.pt",
+      "bytes": 77328,
+      "sha256": "85c3eba7d6def1d11723dc96f9732540853a5519c8d81a5e47348d8a0f83142d"
+    },
+    {
+      "path": "outputs/full/models/deployment_bundle.joblib",
+      "bytes": 5213618,
+      "sha256": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833"
+    },
+    {
+      "path": "outputs/full/models/linear_models.joblib",
+      "bytes": 1584137,
+      "sha256": "5a5895c8c8bf1793f37481922b9c6f90ad1813ba3a0fa704f6a9c2b915abcee2"
+    },
+    {
+      "path": "outputs/release/models/held_host_0_structured_context.pt",
+      "bytes": 75298,
+      "sha256": "a67482a7b0eaf77b24ff21580c9a01928d5ee277d71488f6f83d0c0401e12d0f"
+    },
+    {
+      "path": "outputs/release/models/held_host_0_text_context.pt",
+      "bytes": 75208,
+      "sha256": "71da6e6dfccd40b1830bf27dbe06126350ae886f1dad88eaae21830c47a2a6eb"
+    },
+    {
+      "path": "outputs/release/models/held_host_1_structured_context.pt",
+      "bytes": 74658,
+      "sha256": "5e683656d902c0d87095d0990861ed8bbbc9f5d4b3d8df295f198f3a5ee04cbc"
+    },
+    {
+      "path": "outputs/release/models/held_host_1_text_context.pt",
+      "bytes": 74568,
+      "sha256": "05ae8a08777320d2617ad266ab09f905eec1a9faf0351934d0499fe8e6a6ab48"
+    }
+  ],
+  "policy": "outputs/release/operational_policy.json"
+}

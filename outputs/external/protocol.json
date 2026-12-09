@@ -1,0 +1,54 @@
+{
+  "version": "rulepilot-frozen-external-v1",
+  "source": "https://sites.google.com/view/rulepilot/dataset",
+  "source_download": "https://drive.google.com/uc?export=download&id=1WaVY19DJTPQsvRmL0dq3cywtiZGzaG91",
+  "download_sha256": "4b1111d76e20f6bf675b107121a232e7b189195a53cd9b440d47d54d4c235e53",
+  "scenarios": [
+    "T1021.002",
+    "T1041",
+    "T1053.005",
+    "T1055.012",
+    "T1071.001",
+    "T1112",
+    "T1195",
+    "T1197",
+    "T1490",
+    "T1555",
+    "T1557.001",
+    "T1592.001",
+    "T1615"
+  ],
+  "selection": "all scenario folders and all EVTXs in the downloaded archive; no event sampling",
+  "source_web_claimed_techniques": 14,
+  "actual_scenario_folders": 13,
+  "primary_mode": "consensus",
+  "primary_budget": 0.0001,
+  "secondary_budgets": [
+    0.001,
+    0.01
+  ],
+  "comparators": [
+    "deep_full",
+    "deep_struct_context",
+    "deep_struct_current"
+  ],
+  "models_and_policy_frozen": {
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64"
+  },
+  "retraining": false,
+  "external_threshold_tuning": false,
+  "conversion": "same parse_event_xml/flatten/normalization as local collector, without ground-truth text",
+  "labels": "provided malicious annotations matched by host/channel/event ID/record number; UTC/source disambiguation if needed",
+  "background": "unannotated events, conditional on provided annotation completeness; not guaranteed benign",
+  "context": "all events, strict past same host, reset for each scenario capture",
+  "deduplication": "uid within each scenario; overlapping exports across scenarios reported separately",
+  "evaluation_units": [
+    "unique event within scenario",
+    "annotated technique scenario"
+  ],
+  "scope_limit": "external simulated lab attacks; not production compromise detection guarantee"
+}

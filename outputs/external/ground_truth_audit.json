@@ -1,0 +1,9 @@
+{
+  "annotation_blocks": 99,
+  "matched_blocks": 93,
+  "unmatched_blocks": 6,
+  "ambiguous_blocks": 0,
+  "unique_matched_positive_events": 92,
+  "parse_problems": [],
+  "background_label_caveat": "Unannotated events are background under provided ground truth, not independently verified benign."
+}

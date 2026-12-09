@@ -1,14 +1,14 @@
 {
   "date_kst": "2026-12-09",
-  "state": "stopped_for_handoff",
-  "latest_user_request": "Upload existing work to GitHub and leave a reproducible handoff for another computer; do not continue experiments.",
+  "state": "v2_prepared_awaiting_user_training",
+  "latest_user_request": "Update GitHub and document handoff so the user can train v2 on another PC. Do not start training here.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
-    "parts_done": 329,
+    "parts_done": 672,
     "parts_total": 672,
-    "rows": 7353161,
+    "rows": 14640624,
     "total_rows": 14640624,
-    "elapsed_seconds": 350
+    "completion_evidence": "work/full/features/manifest.json; historical progress file may omit empty final hours"
   },
   "archive": {
     "archive_members": 672,
@@ -27,15 +27,30 @@
     "cached_members_reused": 32
   },
   "acme_complete": true,
-  "dedale_full_training_complete": false,
-  "dedale_full_evaluation_complete": false,
-  "full_notebook_execution_complete": false,
-  "full_report_complete": false,
-  "existing_pdf": "historical 20-percent pilot report",
-  "next_stage": "tools/full_features.py",
+  "dedale_full_training_complete": true,
+  "dedale_full_evaluation_complete": true,
+  "full_notebook_execution_complete": true,
+  "full_report_complete": true,
+  "existing_pdf": "current full-data and research/application report",
+  "next_stage": "Other PC: follow handoff/V2_OTHER_PC.md, restore inputs, verify status; user starts train_v2.ps1 -Run",
   "checkpoint": "work/full/features/checkpoint.joblib",
   "active_sessions": {},
-  "restore_instructions": "HANDOFF.md",
-  "state_bundle": "GitHub Release assets or local transfer/; not tracked by Git",
-  "source_27gb_in_bundle": false
+  "restore_instructions": "handoff/V2_OTHER_PC.md",
+  "state_bundle": "GitHub Release v2-training-handoff-2026-12-09 / LogGuard-AI-v2-inputs.zip",
+  "source_27gb_in_bundle": false,
+  "research_extension_complete": true,
+  "local_application_complete": true,
+  "release_manifest": "outputs/release/release_manifest.json",
+  "v2_training_started_by_agent": false,
+  "v2_training_complete": false,
+  "v2_readiness": "outputs/v2/readiness.json",
+  "v1_release_archive": "dist/LogGuard_AI_local_release.zip",
+  "source_27gb_required_for_v2": false,
+  "github_handoff_release": "https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-training-handoff-2026-12-09",
+  "v2_input_manifest": "handoff/v2_transfer_manifest.json",
+  "v1_model_manifest": "handoff/v1_model_manifest.json",
+  "historical_v1_manifests": [
+    "outputs/release/release_manifest.json",
+    "outputs/release/distribution_manifest.json"
+  ]
 }

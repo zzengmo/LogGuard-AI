@@ -1,0 +1,41 @@
+{
+  "source": "RulePilot simulated Atomic Tests, provided malicious event annotations",
+  "protocol_version": "rulepilot-frozen-external-v1",
+  "primary_model": "consensus",
+  "primary_calibration_budget": 0.0001,
+  "scenarios": 13,
+  "scenarios_with_matched_attack_labels": 13,
+  "scenarios_with_annotated_attack_detected": 6,
+  "cross_scenario_duplicate_rows": 0,
+  "unique_event_metrics": {
+    "scenario": "unique_events_across_scenarios",
+    "model": "consensus",
+    "budget": 0.0001,
+    "n": 233594,
+    "positive": 92,
+    "negative": 233502,
+    "TP": 19,
+    "FP": 6826,
+    "FN": 73,
+    "TN": 226676,
+    "accuracy": 0.9704658510064471,
+    "all_normal_accuracy": 0.999606154267661,
+    "recall": 0.20652173913043478,
+    "precision": 0.0027757487216946678,
+    "FPR": 0.029233154319877344,
+    "FP_per_10000": 292.33154319877343,
+    "threshold": 4.378065476587102,
+    "FPR_Wilson_low": 0.02855756943557087,
+    "FPR_Wilson_high": 0.029924229162824452,
+    "AP": 0.010809828518407139,
+    "ROC_AUC": 0.8766112654095133,
+    "retrospective_recall_at_budget": 0.021739130434782608
+  },
+  "retrained": false,
+  "thresholds_changed": false,
+  "operational_caveats": [
+    "Source labels may omit malicious events: FP/precision/FPR are conditional on provided annotations.",
+    "Pooled repeated events have different available context in different captures; first scenario occurrence used for unique-event aggregation.",
+    "Simulated attacks and source-specific logging are not production attack coverage."
+  ]
+}

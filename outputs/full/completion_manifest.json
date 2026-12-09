@@ -1,0 +1,15 @@
+{
+  "entry_notebook": "LogGuard_AI.ipynb",
+  "report": "output/pdf/LogGuard_AI_설명서.pdf",
+  "pdf_pages": 44,
+  "notebook_code_cells": 28,
+  "notebook_errors": 0,
+  "all_archive_hours": 672,
+  "dedale_target_host_rows": 14640624,
+  "training_rows_per_epoch": 9016736,
+  "test_rows": 4329738,
+  "acme_unique_test_rows": 1092540,
+  "all_checks_passed": true,
+  "pdf_boundary_errors": 0,
+  "date_kst": "2026-12-09"
+}

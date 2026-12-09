@@ -1,0 +1,22 @@
+{
+  "all_passed": true,
+  "checks": [
+    "sample_button",
+    "research_metrics",
+    "real_replay_and_case_detail",
+    "case_acknowledgement",
+    "event_tab",
+    "mobile_layout",
+    "guide_navigation"
+  ],
+  "javascript_errors": [],
+  "viewport_mobile": [
+    390,
+    844
+  ],
+  "screenshots": [
+    "dashboard-desktop.png",
+    "dashboard-mobile.png",
+    "dashboard-research.png"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "figures": [
+    "acme_false_positives.png",
+    "full_ablation.png",
+    "full_budgets.png",
+    "full_distribution.png",
+    "full_pr_roc.png"
+  ],
+  "note": "지표는 전수 계산, PR/ROC 그림은 가독성을 위해 곡선의 최대 2000개 점을 표시"
+}

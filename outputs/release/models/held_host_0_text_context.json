@@ -1,0 +1,30 @@
+{
+  "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+  "held_out_host": "client1.breach.local",
+  "train_host": "client2.breach.local",
+  "model": "text_context",
+  "original_training_rows_per_epoch": 3644646,
+  "epochs": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "original_training_rows": 3644646,
+      "positive_replay_rows": 29152,
+      "seconds": 76.04700000002049
+    },
+    {
+      "epoch": 2,
+      "original_training_rows": 3644646,
+      "positive_replay_rows": 29152,
+      "seconds": 78.39100000000326
+    },
+    {
+      "epoch": 3,
+      "original_training_rows": 3644646,
+      "positive_replay_rows": 29152,
+      "seconds": 78.71899999998277
+    }
+  ],
+  "device": "cuda",
+  "test_used_for_selection": false
+}

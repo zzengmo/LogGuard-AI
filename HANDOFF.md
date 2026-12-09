@@ -1,89 +1,57 @@
-# 다른 컴퓨터에서 이어서 작업하기
+# LogGuard AI 현재 인계
 
-기록일: **2026-12-09, 한국 시간**. 이번 작업은 저장·이전 준비만 수행했다. 사용자가 실험 진행을 중단했으므로 학습이나 특징 생성을 새로 실행하지 않았다.
+**최신 요청은 다른 PC에서 직접 학습하도록 지금까지 작업을 GitHub에 올리고 인계하는 것입니다.** 새 PC에서는 [handoff/V2_OTHER_PC.md](handoff/V2_OTHER_PC.md)의 코드 받기 → 환경 설치 → 현재 Release 입력 복원 → 해시·상태 확인 순서로 진행합니다. `train_v2.ps1 -Run`은 사용자가 직접 실행합니다.
 
-## 지금까지 실제로 끝난 것
+## 최신 상태: v2 준비, 사용자 학습 대기
 
-| 단계 | 확인된 상태 | 근거 |
-| --- | --- | --- |
-| DEDALE 원본 읽기 | 672/672시간, 원본 188,115,925줄 확인 | `outputs/full/archive_coverage.json` |
-| 대상 Windows 이벤트 추출 | CLIENT1·CLIENT2의 14,640,624행 | 같은 파일, `dedale_extraction_audit.csv` |
-| 정답 연결 | 클래스 1: 9,566개, 클래스 1+2: 10,593개 전부 연결 | `outputs/full/dedale_join_audit.json` |
-| 정규화·전체 학습 구간 IDF | 672/672시간 완료, 학습 문서 9,016,736개 | `outputs/full/preprocessing_audit.json` |
-| 특징·문맥 생성 | **329/672시간, 7,353,161/14,640,624행(50.2%)** | `feature_progress.json`, `features/checkpoint.joblib`의 part_number=328 |
-| 전체 DEDALE 모델 학습·평가 | **아직 실행 완료되지 않음. 최종 정확도 없음** | `training_audit.json`, `evaluation_complete.json` 없음 |
-| ACME 전체 실험 | 완료. 학습 541,959행, 고유 테스트 1,092,540행 | `outputs/full/acme_complete.json`, `acme_metrics.csv` |
-| 메인 노트북 | 40셀 전체 파이프라인 코드 작성, 전체 실행·출력 저장은 미완료 | `LogGuard_AI.ipynb` |
-| 설명 PDF | **이전 20% 파일럿 설명서**. 전체 실험 최종본은 아직 생성하지 않음 | `output/pdf/LogGuard_AI_설명서.pdf` |
+사용자는 외부 일반화 문제 네 가지를 개선하되 **새 학습은 직접 돌리므로 학습 단계에서 멈추라**고 요청했습니다. 따라서 공통 입력·새 NLP 인코더·문맥 누락 처리·가중 학습·보정 코드와 무학습 검증만 준비했습니다. `train_v2.ps1 -Run`이나 optimizer/backward는 에이전트가 실행하지 않습니다.
 
-ACME의 `ACME_struct_text`, 보정 오탐 예산 1%에서 테스트 정확도는 약 **86.21%**, 재현율 71.72%, 정밀도 0.56%, 실제 테스트 FPR 13.77%였다. 보정 구간의 1% 오탐 조건이 다른 분포의 테스트에서 유지되지 않았다. 이 값을 전체 DEDALE 모델 성능이나 실사용 성능이라고 소개하면 안 된다. 공식 테스트는 학습보다 과거이며 정확히 같은 입력·정답의 중복 19행만 제거했다. 자세한 실제 값은 CSV를 읽는다.
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\train_v2.ps1`은 상태만 확인합니다. 사용자가 `-Run`을 붙이면 기존 DEDALE 원본 캐시와 RulePilot 개발 자료로 v2 입력·특징·모델 두 개·보정·평가를 순서대로 생성합니다. 설정은 `configs/v2.json`, 코드는 `tools/v2_*.py`, 결과는 `outputs/v2/`, 캐시는 `work/v2/`입니다. 현재 `start.ps1`은 보존한 v1 앱을 실행합니다.
 
-## 새 PC에서 준비할 것
+v1 외부 성능은 공격 정답 TP 19/92, 배경 경보 6,826개입니다. v2의 성능 향상은 아직 확인하지 않았습니다. 이미 관찰한 RulePilot을 개발 자료로 사용하므로 다음 최종 검증에는 새로운 독립 정답 자료가 필요합니다. 기존 DEDALE 6000자 원문 제한은 남습니다. 기존 결과를 덮어쓰거나 새 성능으로 오인하지 마세요.
 
-GitHub에는 코드, 노트북, 작은 결과표, 파일럿 PDF, 이 문서를 보관한다. **Git clone만으로 원본 데이터와 실행 중 체크포인트가 생기지는 않는다.** [체크포인트 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/handoff-2026-12-09)에서 같은 계정으로 로그인해 모든 조각과 `state_manifest.json`을 내려받는다. 로컬 묶음 위치는 `transfer/`다.
+이하의 완료 범위와 ZIP은 **기존 v1**에 대한 인계입니다.
 
-```powershell
-git clone https://github.com/zzengmo/LogGuard-AI.git
-cd LogGuard-AI
-# Python 3.12 설치 후, 다운로드한 모든 조각을 transfer 폴더에 모은다.
-python tools/transfer_state.py restore --directory transfer
-./setup.ps1 -Python python
-./setup_gpu.ps1                 # 지원되는 NVIDIA GPU가 있을 때
-./resume.ps1                   # 상태 확인만 한다. 실험을 시작하지 않는다.
-```
+2026-12-09 KST. 과거 특징 329/672 중단 이후 사용자가 전체 학습을 완료하고 NLP 기여 검증·오탐 개선·수집 및 화면 구현을 요청했습니다. 과거 중단 기록은 현재 진행률이 아닙니다.
 
-Windows에서 스크립트 실행 정책으로 막히면 `powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1`처럼 **해당 PowerShell 프로세스에만** 실행 옵션을 지정한다. 상태 확인도 `powershell -NoProfile -ExecutionPolicy Bypass -File .\resume.ps1`로 실행할 수 있다. 컴퓨터 전체의 실행 정책을 바꿀 필요는 없다.
+## 현재 범위
 
-이전 묶음에는 `work/full/` 전체(현재 약 6.2GB), 과거 파일럿 보존본, 현재 결과·모델, 라벨 ZIP과 ACME Parquet 2개를 넣는다. **27.1GB `system_logs_winlogbeat.zip`은 포함하지 않는다.** 원래 PC에서 같은 이름으로 프로젝트 루트에 복사하거나 다음 명령으로 원제공처에서 받는다. 디스크에는 원본·캐시·가상 환경을 함께 저장할 여유가 필요하다.
+- DEDALE 672/672시간, 14,640,624행, 원본 학습 9,016,736행/epoch. 원래 학습·평가·저장 모델은 `outputs/full/`에 보존.
+- 추가 호스트 제외 평가: 호스트별 전처리를 다시 fit하고 텍스트 유무 GRU를 3 epoch씩 전체 학습. `outputs/release/host_holdout_metrics.csv`.
+- calibration 배경에서만 보정한 합의 경보. 기본 0.01% 보정 예산의 테스트 TP 703, FP 648, FN 0.
+- 로컬 대시보드, Windows XML 수집, JSONL 입력, 공개 기록 재생, 사건 묶기·확인 저장.
+- 추론·서비스·수집 변환·HTTP 검증 8개, 실제 브라우저 흐름 7개. 최종 근거는 `outputs/release/release_manifest.json` 확인.
+- 핵심 코드는 `LogGuard_AI.ipynb`에 내장하고 실제 실행·PDF 시각 검수로 마무리.
+
+NLP가 모든 설정에서 우수하지 않습니다. 원래 무텍스트 문맥 AP가 더 높았고 추가 호스트 평가의 일부 순위·엄격한 조건 지표는 텍스트가 개선했습니다. 실제 FP 증가도 공개합니다. 역방향 평가와 미학습 실행 파일 구간은 양성이 없어 재현율이 미정입니다.
+
+## 사용과 공유
 
 ```powershell
-python tools/download_data.py --only system_logs_winlogbeat.zip
-python tools/project_status.py --verify-data
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+# http://127.0.0.1:8765
 ```
 
-다운로드·복원 도구는 데이터의 SHA-256을 검사하고 원래 수정 시각을 복구한다. ACME 캐시 키가 원본 수정 시각을 포함하므로 이 처리가 필요하다. 탐색기로 파일을 복사했다면 `project_status.py --verify-data --restore-data-times`를 실행한다. 동일한 내용의 데이터임을 먼저 확인한 뒤 시각을 복구한다.
+다른 PC는 `dist/LogGuard_AI_local_release.zip`을 풀고 Python 3.12에서 `setup.ps1`, `start.ps1`을 실행합니다. 코드·모델·정책·결과·PDF·시연 입력을 포함하고 원본 데이터·개인 로그·환경·work 캐시는 제외합니다. ZIP 안 manifest와 `outputs/release/distribution_manifest.json`으로 파일 해시를 확인합니다.
 
-이전 묶음을 받지 못했을 때도 원본 4개를 다운로드하면 재생성할 수 있다. 그 경우 이미 완료한 추출·정규화·특징 계산을 다시 해야 한다. 다른 PC로 `.venv/`, `.gpu-packages/`, `.uv-cache/`를 복사하지 말고 설치 스크립트로 만든다.
+Git clone만 했다면 모델을 별도 복사합니다. 운영에 필요한 파일은 `outputs/full/models/deployment_bundle.joblib`, `deep_full_seed42.pt`, `deep_struct_context_seed42.pt`, `deep_struct_current_seed42.pt`와 `outputs/release/operational_policy.json`입니다. 저장 추론·시연에는 학습 원본이 필요 없습니다. CPU로 실행할 수 있고 GPU는 선택입니다.
 
-## 실험을 다시 진행하기로 했을 때
+기존 GitHub Release `handoff-2026-12-09`는 특징 생성 중단 시점 묶음입니다. 새 PC 학습에는 **`v2-training-handoff-2026-12-09` Release**의 입력 묶음과 현재 Git 코드를 사용합니다. 별도 v1 모델 ZIP도 이 Release에 제공합니다. 기존 `dist/LogGuard_AI_local_release.zip`은 과거 v1 앱 스냅샷이며 v2 학습 묶음이 아닙니다.
 
-사용자 또는 다음 작업자가 재개를 결정한 뒤에만 실행한다.
+## 수집과 보관
 
-```powershell
-./resume.ps1 -Run               # 복원한 329번째 구간 뒤에서 재개
-# 캐시가 전혀 없는 경우:
-./resume.ps1 -Run -Rebuild
-```
+일반 권한으로 PowerShell Operational만 읽을 수 있었습니다. 실제 24건 조회 및 cursor 재시작을 검증했습니다. Sysmon은 없고 Security는 권한 부족입니다. 이 상태를 전체 프로세스 보안 수집으로 설명하지 않습니다. 감사 정책·Sysmon 설치를 변경하지 않았습니다.
 
-`-Run`은 특징 생성 → 전체 학습 → 전체 평가 → ACME 캐시 확인 → 검증 → 그림·노트북 전체 실행·PDF 생성 순으로 진행한다. 실패하면 다음 단계로 넘어가지 않는다. 기본 `FORCE_RETRAIN=False`를 유지한다. 기존 단계의 대기용 워커를 여러 개 동시에 띄우지 않는다. 노트북을 메인으로 직접 실행해도 되지만 현재까지 모든 셀이 실행 완료된 노트북이라고 오해하지 않는다.
+원본·점수·사건·확인 상태는 `work/live/logguard.sqlite3`, cursor는 `work/live/collector/collector_state.json`입니다. 개인 로그는 Git/공유 ZIP에 넣지 않습니다. 재시작 기록은 유지하지만 최근 모델 문맥은 새로 누적합니다. 점수는 감염 확률이 아니며 명령 실행·차단은 없습니다.
 
-27GB ZIP을 받는 동안에도 이전 묶음과 실행 환경이 준비되어 있으면 `.venv/Scripts/python.exe tools/full_features.py`로 **현재 특징 생성 단계만** 재개할 수 있다. 이 단계는 복원한 정규화 파일을 사용한다. 전체 재생성과 최종 노트북 실행에는 원본 4개를 모두 준비한다.
+모델·IDF·정책 버전을 함께 유지합니다. 합의 모델 SHA-256이 정책과 다르면 추론을 거부합니다. 기본 0.01%는 calibration 예산이며 새 PC의 실제 FPR 보장이 아닙니다. 화면은 19MB·최대 100,000행, 대용량은 CLI를 사용합니다.
 
-남은 완료 조건은 전체 DEDALE 결과와 동일 보정 FPR 예산의 기준 모델/결합 모델 비교, 실제 테스트 FPR·추가/상실 TP·미학습 구간 진단, 저장 모델 추론 검증, 오류 없는 메인 노트북 전체 실행, 실제 결과를 반영한 한국어 PDF 생성 및 페이지 시각 검수다. `outputs/full/completion_manifest.json`만으로 PDF 시각 검수를 생략하지 않는다.
+## 연구 재현과 변경
 
-## 설계와 재현 조건
+메인은 `LogGuard_AI.ipynb` 하나, 유지보수 원본은 `tools/full_*.py`입니다. 완료 모델·결과를 재사용하며 자동 재학습하지 않습니다. 전체 재현에는 원본 4개와 전체 캐시 또는 재생성이 필요합니다. `tools/project_status.py --verify-data`로 원본을 확인합니다.
 
-- 원본은 DEDALE Windows 로그+별도 정답, ACME4 Wintap 프로세스 요약이다. `handoff/data_manifest.json`에 출처·크기·해시·수정 시각을 저장했다. 수업 PDF는 참고 자료이며 다음 PC 실행에 필요하지 않다.
-- DEDALE은 전 기간의 라벨 제공 호스트 2대만 사용한다. 다른 장치를 임의로 정상 처리하지 않는다. 클래스 1은 양성, 클래스 2는 이진 학습·평가에서 제외하고 관측 문맥에만 허용한다.
-- UTC 절대 날짜로 train < 2025-01-09, tune=01-09, calibration=01-10, test >= 01-11로 분리한다. 정답·계정·GUID·시각 식별자의 누출을 제한한다.
-- NLP: 65,536차원 해싱 1–2그램, 전체 학습 문서 IDF, 64차원 고정 희소 투영. 과거 5개/600초, 같은 호스트·분할의 엄격히 이전 이벤트와 부모 프로세스 문맥을 결합한다.
-- SGD 기준 모델, 구조/텍스트/시간/부모 분기 제거 비교, GRU 모델과 다중 시드가 구현되어 있다. 매 epoch 모든 원본 학습 행을 사용한다. 추가 양성 replay는 학습에서만 사용하고 평가를 표집하지 않는다.
-- 특징 버전과 `prepared_manifest.json` 바이트가 체크포인트 서명을 결정한다. 재개 전에 정규화·특징 설정을 바꾸지 않는다. 바꿀 때는 기존 캐시를 보존하고 별도 버전으로 재생성한다.
-- 이전 PC: Windows, Python 3.12, RAM 16GB, RTX 5060 8GB. CPU 환경은 `requirements.txt`, 별도 GPU 환경은 `requirements-gpu.txt`. GPU 실행은 torch 2.14.1+cu130으로 기능 검증했다. 실제 DEDALE 전체 학습 성능은 아직 검증하지 못했다.
-- `tools/test_full_pipeline.py`의 작은 실제 입력 기능 검사는 통과했다. 이 검사는 전체 데이터 학습·평가 또는 모델 성능 검증을 대신하지 않는다.
+호스트 평가 캐시는 `work/release/held_host_0`, `held_host_1`, 추가 모델은 `outputs/release/models/`입니다. IDF·범주·스케일은 학습 호스트만 fit하며 문맥은 엄격한 과거·같은 호스트·같은 분할입니다. 표집·학습 행 제한을 넣지 않습니다.
 
-## 파일 찾아보기
+추가 평가는 기존 테스트 관찰 뒤의 탐색적 연구입니다. 두 호스트를 다른 조직·새 공격 계열로 소개하지 않습니다. ACME는 별도 학습 실험입니다. 보정 예산/실제 FPR, 이벤트 TP/독립 공격 수, 경보 이벤트/묶인 사건 수를 구분합니다.
 
-| 파일 | 용도 |
-| --- | --- |
-| `AGENTS.md` | 다음 코딩 에이전트가 먼저 읽을 작업 지침 |
-| `handoff/NEXT_AGENT_PROMPT.txt` | 다음 AI에게 붙여 넣을 실험 재개 요청문 |
-| `handoff/status.json` | 이번 중단 시점의 기계 판독 상태 |
-| `tools/project_status.py` | 실행 없이 파일·단계·데이터 확인 |
-| `tools/transfer_state.py` | 체크포인트 묶음 생성·무결성 검사·복원 |
-| `tools/download_data.py` | 원본 4개의 출처 다운로드·해시 검사 |
-| `tools/full_features.py` | 현재 이어갈 단계, 시간대별 체크포인트 |
-| `tools/full_train.py`, `full_evaluate.py` | 전체 학습 및 보정·테스트 평가 |
-| `tools/full_validate.py`, `finalize_full_project.py` | 최종 검증·산출물 생성 |
-
-`outputs/` 바로 아래 결과와 완료 표시는 **이전 파일럿**이다. 현재 전체 실험은 반드시 `outputs/full/`을 기준으로 판단한다. 오래된 프로세스 ID·실행 세션은 재개할 수 없다. 디스크 체크포인트로 새 프로세스를 시작해야 한다.
+v1 연구 재현 시에는 builder·노트북 실행·PDF 검수·`tools/finalize_release.py`를 사용합니다. **지금은 v2 사용자 학습 대기 상태이므로 이 v1 완료 스크립트로 현재 인계 상태를 덮어쓰지 않습니다.** 기존 `outputs/release/release_manifest.json`과 `distribution_manifest.json`은 당시 v1 스냅샷의 근거이며 이후 추가한 v2 문서·코드의 최신 해시 목록이 아닙니다. 기존 전체 결과나 사용자 수정은 되돌리지 않습니다. 이번 요청으로 GitHub 업데이트는 허용됐고 새 학습 금지는 유지합니다.

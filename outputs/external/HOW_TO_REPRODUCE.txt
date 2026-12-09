@@ -1,0 +1,15 @@
+External validation, independent of the original release.
+Source: https://sites.google.com/view/rulepilot/dataset
+
+1. .venv\Scripts\python.exe tools\prepare_external_test.py --export T1195 --export T1557.001
+2. .venv\Scripts\python.exe tools\external_validate.py
+3. .venv\Scripts\python.exe tools\test_external_validate.py
+4. .venv\Scripts\python.exe tools\build_external_report.py
+
+Dashboard import samples: work/external/import/T1195.jsonl and T1557.001.jsonl.
+The first has an annotated attack detected. The second has an annotated attack missed despite background alerts.
+All original model weights, preprocessing and calibration thresholds remain fixed.
+Primary recall: 19/92 = 20.65%. Background alerts: 6826, conditional on annotation completeness.
+Source contains 13 scenario folders, though its website states 14 techniques.
+Six annotation blocks could not be matched; see ground_truth_matches.csv.
+This source consists of lab-simulated attacks, not production incident coverage.

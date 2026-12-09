@@ -1,0 +1,25 @@
+{
+  "state": "external_evaluation_complete",
+  "dataset": "RulePilot downloaded Atomic Test logs",
+  "original_release_unchanged": true,
+  "all_evtx_files_processed": 26,
+  "actual_scenarios": 13,
+  "unique_events": 233594,
+  "matched_positive_events": 92,
+  "primary_TP": 19,
+  "primary_FN": 73,
+  "primary_background_FP": 6826,
+  "ground_truth_unmatched_annotation_blocks": 6,
+  "implementation_tests_passed": 4,
+  "CLI_replays_match_offline": true,
+  "pdf_pages": 4,
+  "pdf_visual_review": true,
+  "report": "output/pdf/LogGuard_AI_external_test.pdf",
+  "conclusion": "External generalization is insufficient at the frozen default operating point; do not infer production readiness from the original DEDALE results.",
+  "artifact_sha256": {
+    "outputs\\external\\metrics.csv": "1107d837402893e8549029cce2e08bd87d48bf65944bef51fd867f1113e626e3",
+    "outputs\\external\\summary.json": "4a1854b7ba869ae39f5e58f91d231634f92ea709757c3b773688dcb25875e838",
+    "outputs\\external\\ground_truth_matches.csv": "ade220f1ae226209c198547ca8eafa382d5f6e4f04de6d1e9f391e69b0ace442",
+    "output\\pdf\\LogGuard_AI_external_test.pdf": "8fd8e28eb48f4084f303ca4ec07cae9b0cdc7d45c4fd0aa9ed7fd8d0a156605f"
+  }
+}

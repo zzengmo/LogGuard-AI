@@ -1,0 +1,21 @@
+{
+  "baseline_name": "deep_struct_current",
+  "single_event_structured_baseline": "deep_struct_current",
+  "baseline_selection": "tune AP only, selected before test metrics",
+  "baseline_TP": 653,
+  "deep_TP": 703,
+  "deep_additional_TP": 50,
+  "deep_lost_TP": 0,
+  "union_additional_TP": 50,
+  "union_lost_TP": 0,
+  "union_net_TP_change": 50,
+  "paired_host_day_recall_delta_CI95": [
+    0.0,
+    0.16025641025641027
+  ],
+  "test_host_day_clusters": 14,
+  "previously_inspected_pilot_test_rows": 72584,
+  "previously_inspected_pilot_test_positive": 144,
+  "newly_added_test_rows": 4257154,
+  "newly_added_test_positive": 559
+}

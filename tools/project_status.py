@@ -45,6 +45,12 @@ def main():
     out = ROOT / 'outputs/full'
     for name in ['extraction_progress.json', 'preparation_progress.json', 'feature_progress.json']:
         value = read_json(out / name)
+        if name=='feature_progress.json' and value:
+            features=read_json(ROOT/'work/full/features/manifest.json')
+            if features and features.get('rows')==value.get('total_rows'):
+                value=dict(value,snapshot_parts_done=value.get('parts_done'),
+                           parts_done=value.get('parts_total'),complete=True,
+                           completion_evidence='features/manifest.json; empty final hours omitted by old progress writer')
         print(name, json.dumps(value, ensure_ascii=False) if value else 'not present')
     for name in ['work/full/prepared_manifest.json', 'work/full/features/checkpoint.joblib',
                  'work/full/features/manifest.json', 'outputs/full/training_audit.json',
@@ -52,7 +58,21 @@ def main():
                  'outputs/full/validation_checks.json', 'outputs/full/completion_manifest.json']:
         print(('present ' if (ROOT / name).exists() else 'missing '), name)
     print('Git-tracked progress JSON is a snapshot; it alone is not a restorable feature checkpoint.')
-    print('Historical pilot PDF: output/pdf/LogGuard_AI_설명서.pdf. Full report needs completed validation.')
+    completion=read_json(out/'completion_manifest.json')
+    if completion:
+        print('Full-data report:',completion.get('report'),'pages=',completion.get('pdf_pages'),'notebook_errors=',completion.get('notebook_errors'))
+    else:
+        print('Full-data report needs completed validation; any older PDF may be a pilot artifact.')
+    for name in ['research_complete.json','operational_summary.json','release_validation.json',
+                 'browser_validation.json','live_collection_validation.json','release_manifest.json']:
+        value=read_json(ROOT/'outputs/release'/name)
+        print(('present ' if value else 'missing '),'outputs/release/'+name)
+    v2=read_json(ROOT/'outputs/v2/readiness.json')
+    if v2:
+        print('V2:',v2.get('state'),'training_started_by_agent=',v2.get('training_started_by_agent'))
+        progress=read_json(ROOT/'outputs/v2/training_progress.json')
+        if progress:print('V2 training progress:',json.dumps(progress,ensure_ascii=False))
+        print('User training command: powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2.ps1 -Run')
     if args.verify_data and not verify_data(args.restore_data_times):
         return 1
     return 0

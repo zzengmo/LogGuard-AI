@@ -47,20 +47,20 @@ report={'notebook_code_cells':len(code_cells),'notebook_errors':len(errors),'pdf
 if notebook.metadata.get('logguard',{}).get('full_archive'):
     result_dir=ROOT/'outputs'/'full'
     acme=pd.read_csv(result_dir/'acme_metrics.csv')
-    audit=json.loads((result_dir/'acme_complete.json').read_text())
+    audit=json.loads((result_dir/'acme_complete.json').read_text(encoding='utf-8'))
     assert (acme.loc[acme.split=='official_test','n']==audit['test_rows']).all()
     assert audit['test_rows']==1092559-audit['identical_duplicate_test_rows_removed']-audit['id_overlap']
     calibration=acme[acme.split=='calibration']; assert (calibration.FPR<=calibration.budget+1e-12).all()
     report['acme_official_test_rows_verified']=audit['test_rows']
-    scope=json.loads((result_dir/'archive_coverage.json').read_text())
+    scope=json.loads((result_dir/'archive_coverage.json').read_text(encoding='utf-8'))
     assert scope['processed_members']==scope['archive_members']==672 and scope['sampling_probability']==1.0
     report['dedale_all_archive_hours_verified']=672
     report['dedale_target_host_rows']=scope['target_host_rows']
-    checks=json.loads((result_dir/'validation_checks.json').read_text())
+    checks=json.loads((result_dir/'validation_checks.json').read_text(encoding='utf-8'))
     assert all(v=='PASS' for v in checks['checks'].values())
 else:
     acme=pd.read_csv(ROOT/'outputs'/'acme_metrics.csv')
-    audit=json.loads((ROOT/'outputs'/'acme_overlap_audit.json').read_text())
+    audit=json.loads((ROOT/'outputs'/'acme_overlap_audit.json').read_text(encoding='utf-8'))
     assert (acme.loc[acme.split=='official_test','n']==audit['test_rows_evaluated']).all()
     assert audit['test_rows_evaluated']==1092559-audit['official_test_rows_removed_for_train_id_overlap']
     assert (acme.loc[acme.split=='calibration','FPR']<=.01).all()

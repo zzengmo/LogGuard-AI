@@ -1,6 +1,7 @@
 .venv/
 .uv-cache/
 .gpu-packages/
+/dist/
 work/
 *.zip
 *.parquet

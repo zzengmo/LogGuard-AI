@@ -1,0 +1,196 @@
+{
+  "feature_signature": "d628513c04bd7c15988b9f4bf836fb207dea902a766c528f912d4778d606e2cd",
+  "linear": {
+    "signature": "21bd55149f92bec82bcdf29bdae481c38846db7c212b70c0d92e9baaff4aef7b",
+    "tune_ap": {
+      "structured_SGD": 0.9676073665867387,
+      "text_TFIDF_SGD": 0.664690545221868,
+      "structured_text_SGD": 0.9301302044353268
+    },
+    "positive_weight": 156.25151331194172,
+    "original_training_rows_per_epoch": 9016736,
+    "epochs": 3,
+    "sampling_probability": 1.0
+  },
+  "deep_models": [
+    {
+      "signature": "139423120d0997962a78ef092607fb5bce45900aadf22fad0a4b3735c7152860",
+      "name": "deep_struct_current",
+      "seed": 42,
+      "config": {
+        "use_time": false,
+        "use_parent": false,
+        "use_text": false
+      },
+      "best_tune_ap": 1.0,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "f2e35562a24ad06dbee3f4dc66ff38cf88e718f18d7a781b2d368e7d7f9933b8",
+      "name": "deep_current",
+      "seed": 42,
+      "config": {
+        "use_time": false,
+        "use_parent": false,
+        "use_text": true
+      },
+      "best_tune_ap": 0.9993162393162393,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "3be521d1552ba8545999fa78ce4c539ebbece37bd31cf8175659006bc2b679e7",
+      "name": "deep_time",
+      "seed": 42,
+      "config": {
+        "use_time": true,
+        "use_parent": false,
+        "use_text": true
+      },
+      "best_tune_ap": 0.6578747676101069,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "7e6524b255e1910b57e9444d74fc152480a62239c2f6ace2af7add81446a8345",
+      "name": "deep_parent",
+      "seed": 42,
+      "config": {
+        "use_time": false,
+        "use_parent": true,
+        "use_text": true
+      },
+      "best_tune_ap": 0.9687686688997625,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "4ede2c68dc05c1f7cdafbedd9a7b9c7491a95a06a125a89ca9763bec9a5d68e6",
+      "name": "deep_struct_context",
+      "seed": 42,
+      "config": {
+        "use_time": true,
+        "use_parent": true,
+        "use_text": false
+      },
+      "best_tune_ap": 0.9574572881232841,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "9d8e220cb64c65a7638ec2c6c9185204ef7bbc723369d7d4dba94f81f7d5c565",
+      "name": "deep_full",
+      "seed": 42,
+      "config": {
+        "use_time": true,
+        "use_parent": true,
+        "use_text": true
+      },
+      "best_tune_ap": 0.9688857610661449,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "e26aad08ba885c6ab08cc5e16043d543bb2ca87e231be7c3125515eb19943d4e",
+      "name": "deep_full",
+      "seed": 43,
+      "config": {
+        "use_time": true,
+        "use_parent": true,
+        "use_text": true
+      },
+      "best_tune_ap": 0.9729630429196191,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    },
+    {
+      "signature": "ca70775a025c01ea7f3a20e835b9d23624c9371032760e3e142305bd2150b695",
+      "name": "deep_full",
+      "seed": 44,
+      "config": {
+        "use_time": true,
+        "use_parent": true,
+        "use_text": true
+      },
+      "best_tune_ap": 0.9651062327065638,
+      "original_training_rows_per_epoch": 9016736,
+      "completed_epochs": 3,
+      "positive_weight": 208.1151615958602,
+      "positive_replay_per_batch": 16,
+      "input_dim": 405,
+      "text_dim": 64,
+      "sampling_probability": 1.0,
+      "row_limit": null,
+      "device": "cuda",
+      "torch_version": "2.14.1+cu130",
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+    }
+  ],
+  "training_all_original_rows": true,
+  "row_limit": null,
+  "sampling_probability": 1.0
+}

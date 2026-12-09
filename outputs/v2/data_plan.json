@@ -1,0 +1,23 @@
+{
+  "legacy_original_training_rows": 9016736,
+  "added_development_training_rows": 191170,
+  "expected_original_rows_per_epoch": 9207906,
+  "added_matched_positive_development_events": 68,
+  "rulepilot_roles": {
+    "T1053.005": "train",
+    "T1055.012": "train",
+    "T1071.001": "train",
+    "T1112": "train",
+    "T1195": "train",
+    "T1490": "train",
+    "T1555": "train",
+    "T1557.001": "train",
+    "T1041": "tune",
+    "T1197": "tune",
+    "T1021.002": "calibration",
+    "T1592.001": "calibration",
+    "T1615": "calibration"
+  },
+  "previously_inspected_development_data": true,
+  "final_independent_test_supplied": false
+}

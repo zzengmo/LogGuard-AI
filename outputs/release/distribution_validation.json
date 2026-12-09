@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "zip_sha256": "c042c0f7b1180bc0f83906736de9a05a6902b3f0a4e24aaa8ee8fa01d60df7cb",
+  "inventory_verified": true,
+  "path_boundaries_verified": true,
+  "source_data_and_cache_absent": true,
+  "cpu_cli_scored_rows": 3,
+  "dashboard_demo_scored_rows": 3,
+  "dashboard_shutdown_clean": true
+}

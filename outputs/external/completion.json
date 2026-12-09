@@ -1,0 +1,15 @@
+{
+  "all_evtx_files_processed": 26,
+  "all_scenarios_processed": 13,
+  "original_models_and_policy_unchanged": true,
+  "source_sha256": "4b1111d76e20f6bf675b107121a232e7b189195a53cd9b440d47d54d4c235e53",
+  "ground_truth_audit": {
+    "annotation_blocks": 99,
+    "matched_blocks": 93,
+    "unmatched_blocks": 6,
+    "ambiguous_blocks": 0,
+    "unique_matched_positive_events": 92,
+    "parse_problems": [],
+    "background_label_caveat": "Unannotated events are background under provided ground truth, not independently verified benign."
+  }
+}

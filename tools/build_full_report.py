@@ -46,7 +46,7 @@ def build_full_report():
     T(['원본 시간별 파일','대상 이벤트','학습 원본 행/epoch'],[[f"{coverage['processed_members']} / {coverage['archive_members']}",num(coverage['target_host_rows']),num(ntrain)]])
     box(f"보완 경보의 전수 테스트: 정확도 {pct(union.accuracy)}, 공격 이벤트 재현율 {pct(union.recall)}, 실제 오탐률 {pct(union.FPR)}, 경보 정밀도 {pct(union.precision)}. 정상만 예측한 정확도는 {pct(union.all_normal_accuracy)}이므로 정확도 하나로 평가하지 않는다.")
     P(f"ACME4 추가 실험의 정형+텍스트 모델 테스트 FPR은 {pct(atest.loc['ACME_struct_text','FPR'])}였다. 성능 향상과 실패 모두 기록하며, 실제 백신 미탐이나 제로데이 탐지를 입증했다고 주장하지 않는다.",'small')
-    P('작성 기준일 2026-12-09 KST. 실제 데이터 시각과 학습 분할은 UTC다. 완성 범위는 오프라인 연구·모델·전수 평가·JSONL 경보 추론이며 운영체제 자동 수집/차단 서비스는 포함하지 않는다.','small')
+    P('작성 기준일 2026-12-09 KST. 실제 데이터 시각과 학습 분할은 UTC다. 기본 전수 실험에 더해 outputs/release의 추가 호스트 제외 평가, 합의 경보, 로컬 대시보드와 Windows 읽기 전용 수집을 뒤쪽에서 설명한다. 수집 범위와 실제 검증 여부는 해당 결과로 확인한다.','small')
 
     page('무엇을 완성했는가')
     T(['산출물','완료 내용'],[
@@ -367,6 +367,95 @@ def build_full_report():
     P(f"ACME4 정형+텍스트 모델의 실제 FPR {pct(atest.loc['ACME_struct_text','FPR'])}는 분포 변화에서 오탐 조건을 유지하지 못한 결과다. 더 큰 데이터만으로 일반화를 해결했다고 말할 수 없다.")
     P('라벨이 있는 두 장치, 단일 캠페인의 반복, 텍스트 길이 제한·해시 충돌·무작위 투영 손실, 적은 독립 공격, 원본 라벨 누락 가능성이 한계다. 다른 조직·캠페인·실제 경보와 관측 지연을 포함한 운영 검증이 다음 연구다.')
 
+    release=ROOT/'outputs/release'
+    if (release/'research_complete.json').exists() and (release/'operational_summary.json').exists():
+        RJ=lambda name:json.loads((release/name).read_text(encoding='utf-8'))
+        host=pd.read_csv(release/'host_holdout_metrics.csv')
+        novelty=pd.read_csv(release/'nlp_novelty_metrics.csv')
+        operation=RJ('operational_summary.json')
+        page('추가 검증: 호스트를 학습에서 완전히 제외')
+        P('기존 테스트 결과를 확인한 뒤 추가한 탐색적 실험이다. 새로운 블라인드 테스트라고 부르지 않는다. 각 fold는 한 호스트를 전처리 fit·모델 학습·임계값 보정에서 완전히 제외한다. 기존 UTC 날짜 경계는 유지한다.')
+        T(['항목','고정 조건'],[['학습','학습 호스트 train의 모든 이진 행, 3 epoch, seed 42'],
+            ['비교','동일 GRU·시간·부모 구조에서 텍스트 유무만 변경'],
+            ['전처리','학습 호스트의 train에서 IDF·범주·스케일 재계산'],
+            ['보정','학습 호스트의 calibration 배경에서만 임계값 계산'],
+            ['평가','학습에서 제외한 호스트의 전체 test 이진 행'],
+            ['과거 문맥','같은 호스트·같은 분할·엄격한 과거. 평가 호스트 로그는 관측 입력만 허용'],
+            ['선택','최종 3 epoch 고정. 평가 호스트 tune/test로 epoch 선택하지 않음']],[95,design.WIDTH-95])
+        P('CLIENT2 학습→CLIENT1 평가에는 공격 이벤트 703개가 있다. 역방향 CLIENT1 학습→CLIENT2 평가에는 공격 라벨이 0개다. 역방향 재현율은 0%가 아니라 미정이다. 두 호스트는 같은 캠페인의 자료이므로 다른 조직의 성능 증명으로 해석하지 않는다.')
+
+        page('미학습 호스트에서의 NLP 비교 결과')
+        selected=host[host.budget==.0001]
+        T(['평가 호스트','텍스트','공격 TP/전체','배경 FP','재현율','AP'],[[
+            row.held_out_host.split('.')[0], '사용' if row.model=='text_context' else '제외',
+            f'{int(row.TP)}/{int(row.positive)}',num(row.FP),
+            '미정' if pd.isna(row.recall) else pct(row.recall),
+            '미정' if pd.isna(row.AP) else f'{row.AP:.3f}'] for row in selected.itertuples()],
+            [90,50,100,85,80,design.WIDTH-405])
+        P('위 표의 공통 보정 오탐 예산은 0.01%다. 실제 테스트 오탐률은 서로 다를 수 있으므로 TP 차이만으로 동일 오탐에서 더 우수하다고 결론 내리지 않는다.')
+        positive_host=host[(host.held_out_host=='client1.breach.local')&(host.budget==.0001)].set_index('model')
+        a0=positive_host.loc['structured_context'];a1=positive_host.loc['text_context']
+        box(f"CLIENT1 평가: 텍스트 사용 TP {int(a1.TP)}, 제외 TP {int(a0.TP)}. 실제 FPR은 각각 {pct(a1.FPR,4)}, {pct(a0.FPR,4)}. AP는 {a1.AP:.3f} 대 {a0.AP:.3f}.")
+        T(['모델','테스트 ROC의 동일 0.01% FPR 재현율'],[[name,pct(positive_host.loc[name,'retrospective_recall_at_budget'])] for name in ['structured_context','text_context']],[170,design.WIDTH-170])
+        P('ROC 값은 테스트 라벨을 사용한 사후 순위 비교다. 운영 임계값을 결정하는 값이 아니다. NLP가 일부 순위 지표나 엄격한 설정에서 기여할 수 있다는 제한된 증거와 실제 오탐 비용을 함께 제시한다.')
+
+        page('미학습 텍스트와 실행 파일: 무엇을 검증했나')
+        selected=novelty[(novelty.budget==.0001)&(novelty.model=='deep_full')]
+        T(['범위','평가 행','공격 라벨','TP','FP'],[[
+            {'all_test':'전체 테스트','unseen_executable_name':'미학습 실행 파일명','unseen_normalized_text':'미학습 정규화 텍스트'}[row.subset],
+            num(row.n),num(row.positive),num(row.TP),num(row.FP)] for row in selected.itertuples()],
+            [180,100,90,70,design.WIDTH-440])
+        P('미학습 실행 파일명은 train에 등장하지 않은 process_name이다. 이 구간에 공격 라벨이 없으면 미학습 공격 도구 탐지를 입증할 수 없다. 미학습 텍스트는 정규화 문자열이 train에 없다는 뜻이며 새 공격 계열과 같지 않다.')
+        T(['같은 문맥의 기존 모델','공격 TP','배경 FP','실제 FPR'],[[name,num(test_row.TP),num(test_row.FP),pct(test_row.FPR,4)] for name,test_row in
+            [(name,data[(data.model==name)&(data.split=='test')&(data.budget==.0001)].iloc[0]) for name in ['deep_struct_context','deep_full']]],
+            [195,90,100,design.WIDTH-385])
+        P('기존 전수 실험에서는 무텍스트 문맥 모델의 AP가 더 높았다. 호스트 제외 평가의 일부 지표에서 텍스트가 기여해도 모든 환경·모든 설정에서 우수하다는 뜻은 아니다. 데이터 범위와 실패 결과를 포함하는 것이 최종 연구 결론이다.')
+
+        page('운영 경보 개선: 합의와 엄격한 보정')
+        P('deep_full과 deep_struct_context의 원점수를 보정 배경에서 표준화하고 최소값을 합의 점수로 사용한다. 두 모델이 함께 높은 점수를 줄 때 경보한다. 새 합의 점수의 임계값도 보정 배경에서 다시 계산한 뒤 테스트를 읽는다.')
+        op=pd.read_csv(release/'operational_metrics.csv').query("split == 'test'")
+        T(['보정 예산','TP','FP','FN','정밀도','실제 FPR'],[[pct(row.budget,2),num(row.TP),num(row.FP),num(row.FN),pct(row.precision),pct(row.FPR,4)] for row in op.itertuples()],
+            [80,65,95,60,95,design.WIDTH-395])
+        box(f"기본 0.01% 설정: TP {operation['TP']}, FP {operation['FP']}, 재현율 {pct(operation['recall'])}, 정밀도 {pct(operation['precision'])}. 기존 주 모델의 1% 설정 FP {operation['original_FP']} 대비 {pct(operation['FP_reduction_vs_original_1pct'])} 감소, 추가 누락 {operation['additional_missed_events_vs_original']}개.")
+        P('이 감소는 서로 다른 보정 예산의 운영 설정 비교다. 동일 오탐 조건에서 NLP가 98% 개선됐다는 의미가 아니다. 같은 예산의 정형·문맥·텍스트·합의 결과는 operational_comparison.csv에서 비교한다.')
+        P('경보는 호스트·프로세스·정규화 텍스트가 같은 5분 이내의 반복 관측을 한 사건으로 묶는다. 원본과 이벤트별 예측은 모두 SQLite에 남긴다. 사건 수 감소를 이벤트 오탐률 감소로 바꾸어 발표하지 않는다.')
+
+        page('실제 사용: 로컬 로그 모니터')
+        preview=ROOT/'work/release/dashboard-desktop.png'
+        if preview.exists():
+            from reportlab.platypus import Image as ReportImage
+            from PIL import Image as PILImage
+            with PILImage.open(preview) as im: ratio=im.height/im.width
+            design.story.append(ReportImage(str(preview),width=design.WIDTH,height=design.WIDTH*ratio))
+        P('127.0.0.1에서 실행하는 대시보드다. 샘플 분석, JSONL 가져오기, Windows 수집 시작·중지, 사건의 실행 문맥 확인, 확인 완료 저장과 연구 결과 다운로드를 제공한다. 화면의 공개자료 재생은 내 PC의 실제 침해와 구분한다.')
+        P('데스크톱 및 모바일 화면, 실제 공개 기록 재생·사건 확인·탭 이동은 설치된 Edge에서 검증했다. 시연 입력은 공개 로그 메타데이터를 재구성한 것이며 기록 안의 명령은 실행하지 않는다.')
+
+        page('Windows 수집과 전달 방법')
+        P('실행: powershell -NoProfile -ExecutionPolicy Bypass -File .\\start.ps1. 브라우저에서 http://127.0.0.1:8765를 연다. 샘플 분석 또는 연구 결과의 공개 공격 기록 재생으로 흐름을 확인하고, 실시간 수집을 시작한다.')
+        T(['항목','동작'],[['채널','Sysmon/Operational, Security, PowerShell/Operational의 읽기 가능 여부 표시'],
+            ['변환','Event XML의 이벤트·프로세스·명령줄·GUID·부모 메타데이터를 Winlogbeat 형태로 변환'],
+            ['복원','SQLite 원본·예측·확인 상태 및 채널별 record cursor 보존'],
+            ['순서','5초 watermark, backlog 이어 읽기, 늦은 이벤트 별도 문맥 분석·표시'],
+            ['경보','텍스트·문맥 합의, 반복 이벤트 묶기, 원본은 모두 로컬 보존'],
+            ['입력','화면 JSONL 19MB 이하, 대용량은 full_predict.py CLI 사용']],[85,design.WIDTH-85])
+        if (release/'live_collection_validation.json').exists():
+            live=RJ('live_collection_validation.json')
+            P(f"이 PC 실제 검증: PowerShell 기록 {live['first_poll_rows']+live['second_poll_rows']}개를 읽고 재시작 cursor를 확인했다. 재시작 뒤 중복 record 수는 {live['repeated_records_after_restart']}개다. Sysmon 채널은 없고 Security는 현재 실행 권한으로 읽을 수 없었다.")
+        P('프로세스 생성과 전체 명령줄·GUID 정보는 Sysmon의 적절한 수집 설정이 필요하다. 이 앱은 감사 정책을 변경하거나 Sysmon을 설치하지 않는다. 수집이 가능한 채널이 있어도 충분한 프로세스 문맥이 수집된다는 보장은 아니다. Microsoft 공식 안내 [W1][W2]를 참고한다.')
+        P('새 PC에는 코드·모델·운영 정책·환경을 함께 전달한다. 예전 transfer/Release는 학습 중단 시점 스냅샷이며 새 결과가 자동으로 포함되지 않는다. README와 HANDOFF의 최신 전달 절차를 따른다.')
+
+        page('추가 구현 검증과 완료 범위')
+        extra=RJ('release_validation.json') if (release/'release_validation.json').exists() else {}
+        browser=RJ('browser_validation.json') if (release/'browser_validation.json').exists() else {}
+        T(['검증','실제 결과'],[['회귀 검사',f"{extra.get('tests_run','미실행')}개 / 오류 {extra.get('errors','미확인')} / 실패 {extra.get('failures','미확인')}"],
+            ['저장 합의 추론','전수 평가 캐시와 실제 로그 재생 점수 일치, 라벨 열 무관'],
+            ['서비스','중복 제거, 사건 묶기, 확인 상태·재시작 복원, 지연 원본 보존'],
+            ['수집','실제 Windows 채널 읽기 및 cursor 복원; Sysmon·권한 부족은 공개'],
+            ['브라우저',f"{len(browser.get('checks',[]))}개 흐름 검증 / JavaScript 오류 {len(browser.get('javascript_errors',[]))}"],
+            ['HTTP','로컬 bind, Host·Origin·token 검증, 입력 상한, 경로 제한'],
+            ['학습 재현','호스트별 fit 분리, 두 모델 쌍의 고정 학습 조건, 전체 원본 학습 행 사용']],[105,design.WIDTH-105])
+        P('완료 범위는 재현 가능한 연구 실험, NLP 기여 검증, 보정된 보완 경보와 로컬 사용 흐름이다. 새로운 조직에서의 보안 효과, 미학습 공격 계열, 상용 EDR의 실제 미탐 보완, 장기간 운영 안정성은 별도 현장 평가가 필요하다.')
+
     page('핵심 용어와 발표용 설명')
     T(['용어','쉽게 이해할 뜻'],[['전수/표집','전수는 정한 정답 범위의 모든 행 사용, 표집은 일부만 선택. 이번 원본 학습·평가는 표집하지 않음'],
       ['TF-IDF','한 로그에서 자주 나오되 전체 학습 로그에 흔하지 않은 특징의 가중치를 높이는 통계 표현'],
@@ -385,7 +474,9 @@ def build_full_report():
       ('[A3] Wintap 라벨 정의','https://github.com/llnl/Wintap-PyUtil/blob/main/README-Labels.md'),
       ('[S1] HashingVectorizer','https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html'),
       ('[S2] SparseRandomProjection','https://scikit-learn.org/stable/modules/generated/sklearn.random_projection.SparseRandomProjection.html'),
-      ('[S3] SGDClassifier','https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDClassifier.html')]
+      ('[S3] SGDClassifier','https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDClassifier.html'),
+      ('[W1] Microsoft Sysmon','https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon'),
+      ('[W2] Microsoft Get-WinEvent','https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent')]
     for label,url in sources: H(label); P(url,'small')
     P('[C1] 카운트기반의단어표현_추가.pdf: 총 8쪽, DTM 1~2쪽, TF-IDF 3~8쪽. [C2] NLP.pdf: 총 198쪽, RNN 실제 PDF 11~14쪽, 토큰화 30~37쪽 등. 데이터 위치에는 LogGuard_AI_Dataset_Download_Guide.pdf를 참고했다. 첨부 자료는 사용자 요청과 구분하여 참고자료로 읽었다.','small')
     P('행 수·라벨 수·시각·지표·연결률·검증 결과는 로컬 원본과 outputs/full의 실제 계산값이다. 출처와 실측을 구분했다. DEDALE 이용·재배포에는 공식 출처·링크를 포함한다.','small')

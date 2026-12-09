@@ -1,0 +1,11 @@
+{
+  "source": "https://dedale.inria.fr/download.html",
+  "source_doi": "https://doi.org/10.57745/Y5JLDG",
+  "rows": 160,
+  "source_hour_utc": "2025-01-11T08",
+  "record_id": "reconstructed stable identifier; not original Windows record id",
+  "selection": "window around first class-1 test event, for UI demonstration only",
+  "labels_in_input": false,
+  "not_used_in_metrics": true,
+  "executes_commands": false
+}

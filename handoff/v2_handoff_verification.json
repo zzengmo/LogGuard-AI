@@ -1,0 +1,25 @@
+{
+  "date_kst": "2026-12-09",
+  "state": "other_pc_inputs_verified_user_training_pending",
+  "integrity_fixture_tests": 3,
+  "integrity_fixture_tests_passed": true,
+  "full_archive_restore_verified": true,
+  "restored_files": 1372,
+  "restored_input_state": {
+    "ready": true,
+    "parts": 685,
+    "dedale_hours": 672,
+    "rulepilot_scenarios": 13
+  },
+  "restored_stages": {
+    "preparation_progress.json": false,
+    "feature_progress.json": false,
+    "training_progress.json": false,
+    "training_complete.json": false
+  },
+  "original_27gb_zip_required_for_v2": false,
+  "v1_weights_required_for_v2": false,
+  "optimizer_steps": 0,
+  "v2_training_started": false,
+  "performance_improvement_verified": false
+}

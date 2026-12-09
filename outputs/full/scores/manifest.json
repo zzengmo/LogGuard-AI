@@ -1,0 +1,27 @@
+{
+  "signature": "971bcfd2c5997e168705f6d2fab5879c3fa2ad5ff29c23e50100a40c994570ac",
+  "models": [
+    "structured_SGD",
+    "text_TFIDF_SGD",
+    "structured_text_SGD",
+    "deep_struct_current",
+    "deep_current",
+    "deep_time",
+    "deep_parent",
+    "deep_struct_context",
+    "deep_full",
+    "deep_full_seed43",
+    "deep_full_seed44"
+  ],
+  "model_sha256": {
+    "linear_models.joblib": "5a5895c8c8bf1793f37481922b9c6f90ad1813ba3a0fa704f6a9c2b915abcee2",
+    "deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "deep_current_seed42.pt": "858887320fb7b20bfa3a199884c3cdcd54a76a81da066c7da43ebe91ac48d070",
+    "deep_time_seed42.pt": "85c3eba7d6def1d11723dc96f9732540853a5519c8d81a5e47348d8a0f83142d",
+    "deep_parent_seed42.pt": "dab5c81f1af0b22b93cdf39d06905ee2b388d89c8cefbcf4f9ba39301d8833df",
+    "deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "deep_full_seed43.pt": "8c5ed1676353ca24ed752a823f470f662daa98c55140e3e48dd53277cf13226e",
+    "deep_full_seed44.pt": "5509480703ced4369586566c12ce5acad8988a6f917d9f916d40ed0387549ccb"
+  }
+}

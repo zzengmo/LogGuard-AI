@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "checks": [
+    {
+      "scenario": "T1195",
+      "rows": 495,
+      "max_score_error": 9.853229343548264e-16,
+      "alerts_identical": true
+    },
+    {
+      "scenario": "T1557.001",
+      "rows": 1910,
+      "max_score_error": 1.2731816582678412e-06,
+      "alerts_identical": true
+    }
+  ]
+}

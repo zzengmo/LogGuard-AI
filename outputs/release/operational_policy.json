@@ -1,0 +1,39 @@
+{
+  "version": "consensus-calibration-v1",
+  "components": [
+    "deep_full",
+    "deep_struct_context"
+  ],
+  "combine": "minimum of standardized component logits",
+  "normalization": {
+    "deep_full": [
+      -16.368212699890137,
+      2.996192444916464
+    ],
+    "deep_struct_context": [
+      -13.458395004272461,
+      3.8073109405834367
+    ]
+  },
+  "thresholds": {
+    "0.01": 1.5273052918997607,
+    "0.001": 2.7440364124972323,
+    "0.0001": 4.378065476587102
+  },
+  "default_budget": 0.0001,
+  "default_budget_reason": "fixed conservative operating profile; not selected using test labels",
+  "fit_split": "calibration background only",
+  "model_sha256": {
+    "deep_full": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "deep_struct_context": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8"
+  },
+  "score_manifest_sha256": "d638ec827a0a3ec3f9bca550581846a9109aa3a598771c7e8ec8ea27d6e1093b",
+  "test_used_for_threshold_fit": false,
+  "event_scoring": "all events; no allowlist or label-dependent suppression",
+  "known_test_exposure": "exploratory extension after inspecting original test results",
+  "grouping": {
+    "window_seconds": 300,
+    "key": "host, process name, normalized text",
+    "raw_events_preserved": true
+  }
+}

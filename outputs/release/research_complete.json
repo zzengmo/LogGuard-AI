@@ -1,0 +1,171 @@
+{
+  "protocol_signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+  "models": [
+    {
+      "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+      "held_out_host": "client1.breach.local",
+      "train_host": "client2.breach.local",
+      "model": "structured_context",
+      "original_training_rows_per_epoch": 3644646,
+      "epochs": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 67.48399999999674
+        },
+        {
+          "epoch": 2,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 60.06299999996554
+        },
+        {
+          "epoch": 3,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 61.25
+        }
+      ],
+      "device": "cuda",
+      "test_used_for_selection": false,
+      "preprocessing": {
+        "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+        "held_out_host": "client1.breach.local",
+        "fit_host": "client2.breach.local",
+        "fit_original_rows": 3644646,
+        "struct_dimensions": 323,
+        "hint_rows": 71785,
+        "fit_excluded_held_out_host": true
+      }
+    },
+    {
+      "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+      "held_out_host": "client1.breach.local",
+      "train_host": "client2.breach.local",
+      "model": "text_context",
+      "original_training_rows_per_epoch": 3644646,
+      "epochs": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 76.04700000002049
+        },
+        {
+          "epoch": 2,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 78.39100000000326
+        },
+        {
+          "epoch": 3,
+          "original_training_rows": 3644646,
+          "positive_replay_rows": 29152,
+          "seconds": 78.71899999998277
+        }
+      ],
+      "device": "cuda",
+      "test_used_for_selection": false,
+      "preprocessing": {
+        "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+        "held_out_host": "client1.breach.local",
+        "fit_host": "client2.breach.local",
+        "fit_original_rows": 3644646,
+        "struct_dimensions": 323,
+        "hint_rows": 71785,
+        "fit_excluded_held_out_host": true
+      }
+    },
+    {
+      "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+      "held_out_host": "client2.breach.local",
+      "train_host": "client1.breach.local",
+      "model": "structured_context",
+      "original_training_rows_per_epoch": 5372090,
+      "epochs": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 83.89100000000326
+        },
+        {
+          "epoch": 2,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 82.43800000002375
+        },
+        {
+          "epoch": 3,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 84.09299999999348
+        }
+      ],
+      "device": "cuda",
+      "test_used_for_selection": false,
+      "preprocessing": {
+        "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+        "held_out_host": "client2.breach.local",
+        "fit_host": "client1.breach.local",
+        "fit_original_rows": 5372090,
+        "struct_dimensions": 318,
+        "hint_rows": 71785,
+        "fit_excluded_held_out_host": true
+      }
+    },
+    {
+      "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+      "held_out_host": "client2.breach.local",
+      "train_host": "client1.breach.local",
+      "model": "text_context",
+      "original_training_rows_per_epoch": 5372090,
+      "epochs": 3,
+      "history": [
+        {
+          "epoch": 1,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 110.81199999997625
+        },
+        {
+          "epoch": 2,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 110.89100000000326
+        },
+        {
+          "epoch": 3,
+          "original_training_rows": 5372090,
+          "positive_replay_rows": 34704,
+          "seconds": 109.625
+        }
+      ],
+      "device": "cuda",
+      "test_used_for_selection": false,
+      "preprocessing": {
+        "signature": "7cb9c1888a333187e82c72fe9d00549d3b7d43c1e5e3f11e50f42f389e47e121",
+        "held_out_host": "client2.breach.local",
+        "fit_host": "client1.breach.local",
+        "fit_original_rows": 5372090,
+        "struct_dimensions": 318,
+        "hint_rows": 71785,
+        "fit_excluded_held_out_host": true
+      }
+    }
+  ],
+  "host_holdout_fit_host_only": true,
+  "all_training_rows_used": true,
+  "zero_positive_test_recall_is_null": true,
+  "results_exploratory": true,
+  "model_sha256": {
+    "held_host_0_structured_context.pt": "a67482a7b0eaf77b24ff21580c9a01928d5ee277d71488f6f83d0c0401e12d0f",
+    "held_host_0_text_context.pt": "71da6e6dfccd40b1830bf27dbe06126350ae886f1dad88eaae21830c47a2a6eb",
+    "held_host_1_structured_context.pt": "5e683656d902c0d87095d0990861ed8bbbc9f5d4b3d8df295f198f3a5ee04cbc",
+    "held_host_1_text_context.pt": "05ae8a08777320d2617ad266ab09f905eec1a9faf0351934d0499fe8e6a6ab48"
+  }
+}

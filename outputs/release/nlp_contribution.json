@@ -1,0 +1,28 @@
+{
+  "study": "exploratory host holdout with train-host-only preprocessing",
+  "held_out_host": "client1.breach.local",
+  "calibration_budget": 0.0001,
+  "structured_context": {
+    "TP": 561,
+    "FP": 325,
+    "AP": 0.8321939488706231,
+    "FPR": 0.0001190177992034,
+    "recall": 0.7980085348506402,
+    "retrospective_recall_at_equal_test_FPR": 0.7951635846372689
+  },
+  "text_context": {
+    "TP": 701,
+    "FP": 1207,
+    "AP": 0.8830922915820405,
+    "FPR": 0.0004420137958108,
+    "recall": 0.9971550497866288,
+    "retrospective_recall_at_equal_test_FPR": 0.9046941678520626
+  },
+  "AP_delta": 0.050898342711417355,
+  "retrospective_equal_FPR_recall_delta": 0.1095305832147937,
+  "unseen_executable_rows": 920,
+  "unseen_executable_positives": 0,
+  "unseen_malicious_tool_detection_verified": false,
+  "universal_NLP_superiority_supported": false,
+  "interpretation": "Text improved held-out-host ranking and some strict-budget recall, with higher operating FP. Original no-text context model had higher AP. No universal claim."
+}

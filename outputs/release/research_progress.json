@@ -1,0 +1,26 @@
+{
+  "held_out_host": "client2.breach.local",
+  "model": "text_context",
+  "epochs_done": 3,
+  "epochs_total": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "original_training_rows": 5372090,
+      "positive_replay_rows": 34704,
+      "seconds": 110.81199999997625
+    },
+    {
+      "epoch": 2,
+      "original_training_rows": 5372090,
+      "positive_replay_rows": 34704,
+      "seconds": 110.89100000000326
+    },
+    {
+      "epoch": 3,
+      "original_training_rows": 5372090,
+      "positive_replay_rows": 34704,
+      "seconds": 109.625
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 """정답 없이 모든 입력 이벤트를 점수화하는 저장 모델 기반 보완 경보 추론기."""
 from pathlib import Path
-import argparse, collections, json, sys
+import argparse, collections, hashlib, json, sys
 import joblib
 import numpy as np
 import pandas as pd
@@ -12,15 +12,26 @@ import torch
 
 class FullLogGuardDetector:
     """모든 입력을 처리한다. 분류 정답을 받지 않고 명령 실행·삭제·차단도 하지 않는다."""
-    def __init__(self,model_dir=None,budget=.01,mode='complement_union'):
+    def __init__(self,model_dir=None,budget=.01,mode='complement_union',policy_path=None):
         self.model_dir=Path(model_dir or OUT/'models')
         self.bundle=joblib.load(self.model_dir/'deployment_bundle.joblib'); self.prep=self.bundle['preprocessing']
         self.baseline_name=self.bundle['baseline_name']; self.mode=mode; self.key=f'{budget:g}'
-        if mode not in {'complement_union','deep_full','structured_baseline'}: raise ValueError('지원하지 않는 추론 모드')
-        threshold_name=self.baseline_name if mode=='structured_baseline' else mode
-        self.threshold=float(self.bundle['thresholds'][threshold_name][self.key])
+        if mode not in {'complement_union','deep_full','structured_baseline','context_only','consensus'}: raise ValueError('지원하지 않는 추론 모드')
+        self.policy=None
+        if mode=='consensus':
+            policy_file=Path(policy_path or ROOT/'outputs/release/operational_policy.json')
+            self.policy=json.loads(policy_file.read_text(encoding='utf-8'))
+            for name,expected in self.policy['model_sha256'].items():
+                actual=hashlib.sha256((self.model_dir/(name+'_seed42.pt')).read_bytes()).hexdigest()
+                if actual!=expected: raise ValueError('모델이 보정 정책과 다릅니다. 운영 정책을 새 버전으로 보정하세요.')
+            self.threshold=float(self.policy['thresholds'][self.key])
+        else:
+            threshold_name=self.baseline_name if mode=='structured_baseline' else 'deep_struct_context' if mode=='context_only' else mode
+            self.threshold=float(self.bundle['thresholds'][threshold_name][self.key])
         self.neural={}
-        for name in {'deep_full',self.baseline_name}:
+        names={'deep_full',self.baseline_name}
+        if mode in {'context_only','consensus'}: names.add('deep_struct_context')
+        for name in names:
             if not name.startswith('deep_'): continue
             cp=torch.load(self.model_dir/(name+'_seed42.pt'),map_location='cpu',weights_only=True)
             model=FullContextNet(cp['input_dim'],cp['text_dim'],**cp['config']).to(DEVICE); model.load_state_dict(cp['state_dict']); model.eval()
@@ -98,7 +109,14 @@ class FullLogGuardDetector:
             for name,model in self.neural.items(): values[name]=model(*data).cpu().numpy().astype(np.float64)
         if not self.baseline_name.startswith('deep_'):
             values[self.baseline_name]=self.bundle['linear_models'][self.baseline_name].decision_function(sx).astype(np.float64)
-        if self.mode=='deep_full': risk=values['deep_full']
+        if self.mode=='consensus':
+            normalized=[]
+            for name in self.policy['components']:
+                center,scale=self.policy['normalization'][name]
+                normalized.append((values[name]-center)/scale)
+            risk=np.minimum.reduce(normalized)
+        elif self.mode=='context_only': risk=values['deep_struct_context']
+        elif self.mode=='deep_full': risk=values['deep_full']
         elif self.mode=='structured_baseline': risk=values[self.baseline_name]
         else:
             normalized=[]
@@ -110,14 +128,15 @@ class FullLogGuardDetector:
         out['risk_score']=risk; out['threshold']=self.threshold; out['alert']=risk>=self.threshold
         out['mode']=self.mode; out['FPR_calibration_budget']=float(self.key)
         out['deep_score']=values['deep_full']; out['baseline_score']=values[self.baseline_name]
+        if 'deep_struct_context' in values: out['context_score']=values['deep_struct_context']
         out['past_event_count']=history_mask.sum(1).astype(int); out['parent_context_available']=parent_mask.astype(bool)
         self.last_timestamp=frame.timestamp.max()
         if len(self.latest)>50000: self.latest={k:v for k,v in self.latest.items() if int(stamps[-1])-v[1]<=600_000_000_000}
         if len(self.relations)>100000: self.relations={k:v for k,v in self.relations.items() if int(stamps[-1])-v[2]<=86_400_000_000_000}
         return out
 
-def predict_jsonl(input_path,output_path,budget=.01,alerts_only=False,batch_size=1024):
-    detector=FullLogGuardDetector(budget=budget); seen=scored=alerts=0; pending=[]
+def predict_jsonl(input_path,output_path,budget=.01,alerts_only=False,batch_size=1024,mode='complement_union',policy_path=None):
+    detector=FullLogGuardDetector(budget=budget,mode=mode,policy_path=policy_path); seen=scored=alerts=0; pending=[]
     input_path=Path(input_path); output_path=Path(output_path); output_path.parent.mkdir(parents=True,exist_ok=True)
     temporary=output_path.with_suffix(output_path.suffix+'.partial')
     with input_path.open('r',encoding='utf-8') as source, temporary.open('w',encoding='utf-8') as dest:
@@ -141,4 +160,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description='Winlogbeat JSONL의 모든 이벤트를 보완 경보 모델로 점수화')
     parser.add_argument('--input',required=True); parser.add_argument('--output',required=True)
     parser.add_argument('--budget',type=float,default=.01,choices=[.01,.001,.0001]); parser.add_argument('--alerts-only',action='store_true')
-    args=parser.parse_args(); print(json.dumps(predict_jsonl(args.input,args.output,args.budget,args.alerts_only),ensure_ascii=False,indent=2))
+    parser.add_argument('--mode',default='complement_union',choices=['complement_union','deep_full','structured_baseline','context_only','consensus'])
+    parser.add_argument('--policy')
+    args=parser.parse_args(); print(json.dumps(predict_jsonl(args.input,args.output,args.budget,args.alerts_only,mode=args.mode,policy_path=args.policy),ensure_ascii=False,indent=2))

@@ -1,0 +1,22 @@
+{
+  "signature": "7e6524b255e1910b57e9444d74fc152480a62239c2f6ace2af7add81446a8345",
+  "name": "deep_parent",
+  "seed": 42,
+  "config": {
+    "use_time": false,
+    "use_parent": true,
+    "use_text": true
+  },
+  "best_tune_ap": 0.9687686688997625,
+  "original_training_rows_per_epoch": 9016736,
+  "completed_epochs": 3,
+  "positive_weight": 208.1151615958602,
+  "positive_replay_per_batch": 16,
+  "input_dim": 405,
+  "text_dim": 64,
+  "sampling_probability": 1.0,
+  "row_limit": null,
+  "device": "cuda",
+  "torch_version": "2.14.1+cu130",
+  "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU"
+}

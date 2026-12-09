@@ -1,0 +1,15 @@
+{
+  "available_channels": [
+    "Microsoft-Windows-PowerShell/Operational"
+  ],
+  "unavailable_channels": [
+    "Microsoft-Windows-Sysmon/Operational",
+    "Security"
+  ],
+  "first_poll_rows": 12,
+  "second_poll_rows": 12,
+  "restart_cursor_preserved": true,
+  "repeated_records_after_restart": 0,
+  "all_rows_have_timestamp_host": true,
+  "audit_policy_changed": false
+}

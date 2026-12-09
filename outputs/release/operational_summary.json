@@ -1,0 +1,16 @@
+{
+  "policy": "consensus",
+  "budget": 0.0001,
+  "original_reference_budget": 0.01,
+  "original_TP": 703,
+  "original_FP": 60154,
+  "TP": 703,
+  "FP": 648,
+  "FN": 0,
+  "recall": 1.0,
+  "precision": 0.5203552923760177,
+  "FPR": 0.00014968693946803386,
+  "FP_reduction_vs_original_1pct": 0.9892276490341457,
+  "additional_missed_events_vs_original": 0,
+  "comparison_note": "Different calibration budgets: this is an operating tradeoff, not NLP gain at equal FPR."
+}

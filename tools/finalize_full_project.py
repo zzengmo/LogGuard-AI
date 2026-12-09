@@ -2,16 +2,19 @@
 from pathlib import Path
 import subprocess,sys,time,json,os
 
+if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/'outputs'/'full'; os.chdir(ROOT)
 def run(name):
     print('FINALIZE:',name,flush=True)
-    completed=subprocess.run([sys.executable,str(ROOT/'tools'/name)],cwd=ROOT)
+    completed=subprocess.run([sys.executable,str(ROOT/'tools'/name)],cwd=ROOT,env=dict(os.environ,PYTHONUTF8='1'))
     if completed.returncode: raise RuntimeError(f'{name} failed: {completed.returncode}')
 
 while not (OUT/'validation_checks.json').exists(): time.sleep(2)
-run('full_visualize.py')
-run('build_full_notebook.py')
-run('execute_notebook.py')
+if '--artifacts-only' not in sys.argv:
+    run('full_visualize.py')
+    run('build_full_notebook.py')
+    run('execute_notebook.py')
 run('verify_artifacts.py')
 qa=json.loads((ROOT/'work'/'pdf_review'/'artifact_qa.json').read_text(encoding='utf-8'))
 checks=json.loads((OUT/'validation_checks.json').read_text(encoding='utf-8'))

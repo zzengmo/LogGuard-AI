@@ -1,94 +1,157 @@
-# LogGuard AI — 전체 데이터 프로젝트
+# LogGuard AI
 
-> **2026-12-09 인계 상태:** 추출·정규화 완료, 특징 생성 **329/672시간(50.2%)**에서 중단. 전체 DEDALE 학습·최종 평가는 미완료입니다. 아래 실행·산출물 설명에는 완료 후 생성될 파일도 포함됩니다. 현재 PDF는 이전 20% 파일럿 설명서입니다. **다른 PC에서는 [HANDOFF.md](HANDOFF.md)를 먼저 읽으세요.**
+**다른 PC에서 이어서 학습할 때는 [새 PC v2 실행 가이드](handoff/V2_OTHER_PC.md)부터 읽으세요.** 현재 코드와 결과는 이 저장소에, 대용량 입력 캐시·별도 v1 모델은 [v2 학습 인계 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-training-handoff-2026-12-09)에 있습니다. Git clone만으로 입력 캐시가 복원되지는 않습니다.
 
-체크포인트는 [GitHub Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/handoff-2026-12-09)의 분할 파일로 별도 제공합니다. 다음 AI에게 전달할 요청문은 [NEXT_AGENT_PROMPT.txt](handoff/NEXT_AGENT_PROMPT.txt)에 있습니다.
+> **최신 상태: v2 개선 코드와 검증을 준비했으며 새 학습은 시작하지 않았습니다.** 사용자가 직접 학습하기로 했으므로 아래 명령의 `-Run`을 실행할 때만 전처리·학습·개발 평가가 시작됩니다. 기존 v1 모델·결과·앱은 보존했습니다.
+>
+> 외부 RulePilot 시험에서 기존 기본 모델은 공격 정답 92개 중 19개를 탐지했고 배경 경보는 6,826개였습니다. 기존 DEDALE 결과를 새 환경의 성능으로 해석하지 않습니다. 외부 보고서는 `output/pdf/LogGuard_AI_external_test.pdf`입니다.
 
-```powershell
-git clone https://github.com/zzengmo/LogGuard-AI.git
-cd LogGuard-AI
-# 체크포인트 Release와 원본 데이터 복원: HANDOFF.md 참고
-./setup.ps1
-./resume.ps1  # 상태 확인만 수행
-```
+## v2 개선판을 직접 학습하기
 
-Windows 이벤트의 명령줄·텍스트와 시간·프로세스 문맥을 결합하는 연구용 보완 탐지 프로젝트입니다.
-
-- **메인:** [LogGuard_AI.ipynb](LogGuard_AI.ipynb). 핵심 데이터 처리·학습·평가·추론 코드가 셀 안에 직접 들어 있습니다.
-- **파일럿 설명서(전체 실험 최종본 아님):** [프로젝트 설명 PDF](output/pdf/LogGuard_AI_설명서.pdf). 데이터 소개, 선택 근거, 파일럿 결과, 오류·한계와 실행 방법을 설명합니다. 전수 실행을 마치면 갱신됩니다.
-- **최신 결과:** `outputs/full/`. 예전 표본 결과와 구분합니다.
-- **이전 20% 파일럿:** `work/pilot_archive/`에 보존했습니다.
-
-## 이번 전체 범위
-
-`system_logs_winlogbeat.zip`의 **672개 시간별 bz2 모두**를 처리합니다. Windows 정답이 제공되는 **CLIENT1·CLIENT2의 전 기간·전 시간대 이벤트**를 사용합니다. 다른 장치에는 임의의 정상 라벨을 부여하지 않습니다.
-
-**이벤트 20% 표집과 학습 5만 행 제한을 제거했습니다.** 클래스 2는 정답이 모호한 연관 이벤트여서 이진 학습·평가에서 제외하고 관측 문맥에는 사용합니다. 매 epoch 모든 원본 학습 행을 방문하고 양성 16개를 배치에 추가 재노출합니다. 평가에는 재노출/표집을 하지 않습니다.
-
-ACME4도 학습 구간 전체를 사용합니다. 공식 테스트 1,092,559행을 전부 읽고, 동일 입력·정답의 반복 프로세스 19행을 정리한 1,092,540개 고유 프로세스를 평가합니다. 공식 테스트가 학습보다 과거라는 조건을 공개합니다.
-
-## 실행
-
-1. 데이터 4개를 메인 노트북과 같은 폴더에 둡니다.
-2. `./setup.ps1`로 Python 3.12 공통 환경을 준비합니다. 이 작업 폴더의 `.venv`는 이미 준비되어 있습니다.
-3. 지원 NVIDIA GPU는 `./setup_gpu.ps1`로 별도 CUDA용 PyTorch를 준비합니다. 이 PC의 RTX 5060용 패키지는 `.gpu-packages`에 설치되어 있습니다. CPU 환경은 유지됩니다.
-4. **새 .venv 커널**에서 메인 노트북을 위에서 아래로 실행합니다. 같은 설정의 완료 캐시/모델은 재사용합니다. 모델을 다시 학습하려면 첫 설정의 `FORCE_RETRAIN=True`를 사용합니다.
-
-편집기 없이 실행:
+상태 확인만 하기:
 
 ```powershell
-.venv/Scripts/python.exe tools/execute_notebook.py
+powershell -NoProfile -ExecutionPolicy Bypass -File .\train_v2.ps1
 ```
 
-PDF만 재생성:
+사용자가 새 학습을 시작하기로 했을 때:
 
 ```powershell
-.venv/Scripts/python.exe tools/build_full_report.py
+powershell -NoProfile -ExecutionPolicy Bypass -File .\train_v2.ps1 -Run
 ```
 
-전체 로그 해독은 오래 걸립니다. `work/full/`의 시간대별 체크포인트로 재시작할 수 있습니다. 원본·전처리·특징 설정을 바꾸면 버전/캐시를 구분하고 하위 학습·보정·평가를 다시 수행하세요. 원본은 변경하지 않습니다.
+실행 순서는 **공통 입력 생성 → v2 특징·과거 문맥 생성 → NLP 모델과 텍스트 제외 비교 모델 학습 → 보정·개발 평가**입니다. DEDALE 672시간의 기존 원본 캐시를 재사용하므로 27GB ZIP을 처음부터 다시 해독하지 않습니다. 모든 학습 행을 사용하며 모델별 3 epoch입니다. 체크포인트가 저장되며 중단 후 같은 명령으로 재개합니다.
 
-## 새 로그의 보완 경보
+v2에서 바뀐 부분:
 
-시간순 Winlogbeat JSONL을 입력합니다. 모든 입력 이벤트를 점수화합니다.
+- Winlogbeat·원본 캐시·XML을 같은 관측 필드로 변환합니다. `SourceImage`·`SourceProcessGUID`와 PowerShell `ScriptBlockText`를 지원합니다.
+- 단어 사전과 프로세스명 one-hot에 의존하는 대신 **학습 가능한 UTF-8 바이트 임베딩·CNN·Transformer attention**으로 명령 텍스트를 표현합니다. 명령과 스크립트의 앞·뒤를 함께 보존합니다.
+- 부모·과거 문맥 누락을 표시하고 학습 중 일부 문맥과 프로세스 이름을 가려 특정 환경에 대한 의존을 줄이도록 구현했습니다.
+- 모든 행을 유지하면서 학습 출처·행위군별 손실 가중치를 계산합니다. RulePilot의 과거 관찰 자료 일부를 개발용 학습에 추가합니다.
+- 두 모델의 강제 합의 대신 현재 이벤트 점수에 사용 가능한 문맥의 잔차를 더합니다. 행위군별·출처별 보정 배경으로 임계값을 정합니다.
+
+설정: `configs/v2.json`. 캐시: `work/v2/`. 진행 상태·새 모델·결과: `outputs/v2/`. 기존 `work/full/`, `outputs/full/`, `outputs/release/`는 덮어쓰지 않습니다. 새 모델을 기존 앱에 자동 적용하지 않습니다.
+
+**주의:** 구현을 준비한 상태이며 성능 개선을 입증한 상태는 아닙니다. RulePilot은 이미 결과를 관찰했으므로 v2에서 개발 자료로 취급합니다. 최종 일반화 성능을 주장하려면 학습·보정에 사용하지 않은 새로운 외부 정답 자료가 필요합니다. 기존 DEDALE 캐시는 메시지를 6000자로 제한했으므로 이미 잘린 원문은 v2에서 복구할 수 없습니다.
+
+학습 완료 후 `outputs/v2/metrics.csv`를 확인하고, 저장 모델로 JSONL을 분석할 수 있습니다.
 
 ```powershell
-.venv/Scripts/python.exe tools/full_predict.py --input logs.jsonl --output outputs/alerts.jsonl --budget 0.001
+.\.venv\Scripts\python.exe tools\v2_predict.py --input work\external\import\T1195.jsonl --output work\v2_predictions.jsonl
 ```
 
-`--alerts-only`는 모든 이벤트를 계산한 후 경보 행만 저장합니다. 예산은 `0.01`, `0.001`, `0.0001` 중 하나입니다. 노트북에서는 `FullLogGuardDetector`를 직접 사용할 수 있습니다. 기본 `complement_union`, 개별 `deep_full`, `structured_baseline` 모드를 제공합니다.
+현재 `start.ps1`과 아래 공유 ZIP 설명은 **기존 v1 앱**에 대한 내용입니다. 메인 노트북의 기존 전체 실행도 v1 연구 결과를 재현합니다. v2 학습은 위의 전용 명령으로 시작하세요.
 
-입력은 시각 순서여야 합니다. 호출 사이 최근 문맥을 유지하며 시간 역전은 중단합니다. 로그의 명령을 실행하거나 파일을 삭제·차단하지 않습니다. 위험 원점수는 감염 확정 또는 감염 확률이 아닙니다.
+Windows 로그의 텍스트와 과거 시간·프로세스 문맥을 결합하는 연구용 보완 탐지 시스템입니다. 전체 학습·평가에 더해 호스트 제외 검증, 합의 경보, Windows 수집과 로컬 대시보드를 제공합니다.
 
-## 결과와 확인
+## 바로 실행
 
-- `outputs/full/archive_coverage.json`: 처리한 672개 시간대, 원본/대상 행 수, 표집 없음
-- `outputs/full/archive_sha256.json`: 27GB 원본 전체 SHA-256
-- `outputs/full/training_audit.json`: 모델별 원본 학습 행/epoch, 실제 epoch·장치·행 제한 없음
-- `outputs/full/dedale_metrics.csv`: 모든 모델·분할·오탐 예산의 정확도/재현율/정밀도/FPR/AP
-- `outputs/full/dedale_complement_analysis.json`: 추가·상실 TP, 순변화, 불확실성, 기존 파일럿 노출
-- `outputs/full/new_test_rows_metrics.csv`: 이전 파일럿 밖에 새로 추가된 행의 진단
-- `outputs/full/acme_metrics.csv`: ACME 전수 결과
-- `outputs/full/acme_process_error_analysis.csv`: 프로그램별 오탐 분석
-- `outputs/full/validation_checks.json`: 범위·학습 행 수·전체 문맥·저장 추론의 최종 검증
-- `outputs/full/models/`: 모델·전처리·예산별 임계값
-- `outputs/full/demo/`: 실제 테스트 리플레이와 무해한 JSONL 기능 예제
+이미 환경과 모델이 있는 이 PC에서는 프로젝트 폴더에서 실행합니다.
 
-진행 중에는 `outputs/full/*_progress.json`과 `work/full_*.log`에서 단계를 확인할 수 있습니다.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+```
 
-## 결과 해석
+브라우저에서 **http://127.0.0.1:8765**를 엽니다.
 
-주 비교는 calibration 배경의 FPR 1%를 공통 예산으로 사용하고 0.1%·0.01%도 계산합니다. 실제 테스트 FPR은 분포 변화로 달라질 수 있습니다. 테스트 ROC의 동일 FPR 성능은 사후 비교이며 운영 임계값이 아닙니다.
+1. **샘플 분석**: 무해한 로그로 저장 모델 실행을 확인합니다.
+2. **연구 결과 → 공개 공격 기록 재생**: 공개 로그 메타데이터를 재구성한 160개 기록을 분석합니다. 기록에 적힌 명령은 실행하지 않으며 시연을 성능 지표에 넣지 않습니다.
+3. **실시간 수집 시작**: 현재 PC의 Sysmon·Security·PowerShell 채널을 확인하고 읽습니다.
+4. **확인할 사건**: 명령 텍스트와 과거·부모 문맥을 검토하고 확인 완료를 표시합니다. JSONL 가져오기도 지원합니다.
 
-정상 비중이 높아 정확도만으로 성능을 판단하지 않습니다. 공격 이벤트 탐지율·경보 정밀도·실제 FP 건수·텍스트 제거 결과를 함께 봅니다. 같은 공격 실행의 수천 이벤트를 수천 독립 공격으로 해석하지 않습니다.
+`Ctrl+C`로 종료합니다. 기존 실행이 포트를 쓰면 해당 창을 이용하거나 `start.ps1 -Port 8766`으로 다른 포트를 지정합니다.
 
-상용 백신/EDR의 실제 미탐 정답, 제로데이 정답이나 실시간 OS 수집 서비스는 제공되지 않았습니다. 이 프로젝트는 재현 가능한 연구·전수 평가·보완 경보 추론의 완성 범위입니다. NLP 또는 전수 학습이 모든 분포의 성능을 개선했다고 주장하지 않습니다.
+## 기존 v1의 DEDALE 결과
+
+DEDALE ZIP의 672개 시간대를 읽고 라벨 제공 두 호스트의 14,640,624개 이벤트를 보존했습니다. 원본 학습 9,016,736행/epoch, 전수 테스트 4,329,738행, 공격 표시 이벤트 703개입니다. 이벤트 수와 독립 공격 횟수는 구분합니다.
+
+| 테스트 설정 | TP / 공격 표시 이벤트 | 배경 FP | 정밀도 |
+| --- | ---: | ---: | ---: |
+| 기존 텍스트·문맥 모델, 보정 예산 1% | 703 / 703 | 60,154 | 1.16% |
+| 합의 경보, 보정 예산 1% | 703 / 703 | 40,858 | 1.69% |
+| 합의 경보, 보정 예산 0.1% | 703 / 703 | 4,682 | 13.05% |
+| **기본 합의 경보, 보정 예산 0.01%** | **703 / 703** | **648** | **52.04%** |
+
+기본 합의 경보의 실제 테스트 FPR은 약 **0.01497%**입니다. 기존 1% 설정 대비 FP가 약 **98.92%** 줄었고 이 테스트의 추가 누락은 0개였습니다. **서로 다른 보정 예산의 운영 절충**이며 동일 FPR에서 NLP가 98.92% 개선됐다는 뜻이 아닙니다. 같은 예산의 모델 비교는 `outputs/release/operational_comparison.csv`에 있습니다.
+
+합의 점수는 고정된 `deep_full`과 `deep_struct_context`의 표준화 점수 중 최소값입니다. 표준화·임계값은 calibration 배경에서만 계산하고 기본 예산 0.01%를 고정했습니다. 테스트 라벨로 임계값을 맞추지 않았습니다. 합의 모델이 모든 설정에서 가장 우수하다고 주장하지 않습니다.
+
+## NLP 기여와 일반화
+
+- 기존 전수 실험에서는 텍스트 없는 문맥 모델도 703개를 모두 탐지했고 AP는 더 높았습니다. 모든 환경에서 NLP가 낫다는 결론은 지지되지 않습니다.
+- 추가 실험은 한 호스트를 IDF·범주·스케일 계산, 학습과 보정에서 통째로 제외합니다. 같은 GRU 문맥의 텍스트 유무 모델을 전체 학습 행으로 3 epoch씩 학습합니다.
+- CLIENT2 학습 → CLIENT1 테스트의 AP는 텍스트 제외 **0.832**, 사용 **0.883**입니다. 보정 예산 0.01%에서 TP는 **561 → 701**, FP는 **325 → 1,207**입니다. 실제 FPR이 달라 TP 차이만으로 동일 오탐에서의 개선을 주장하지 않습니다.
+- 테스트 ROC의 동일 실제 FPR 0.01%에서 사후 재현율은 **79.52% → 90.47%**였습니다. 테스트 라벨로 계산한 순위 비교이며 운영 임계값이 아닙니다.
+- 반대 방향 CLIENT2 테스트에는 공격 라벨이 없어 재현율은 **미정**입니다. 미학습 실행 파일명 구간 920행도 공격 라벨이 0개여서 새 악성 도구 탐지를 입증하지 못합니다.
+- 미학습 정규화 텍스트는 1,451,195행, 공격 표시 이벤트 427개입니다. 새 문자열과 새 공격 계열은 구분합니다.
+
+기존 테스트 관찰 뒤 보강한 **탐색적 평가**입니다. 두 호스트·한 자료를 다른 조직의 성능 보장이나 상용 EDR의 실제 미탐·제로데이 탐지 성공으로 소개하지 않습니다. ACME4는 별도 모델의 추가 실험이며 DEDALE 모델의 무학습 전이가 아닙니다. 높은 ACME 오탐도 보존합니다.
+
+## 수집 범위와 보관
+
+수집기는 Windows Event XML의 이벤트·명령줄·GUID·부모 정보를 Winlogbeat 형태로 변환합니다. Sysmon의 프로세스 생성 기록으로 명령줄과 프로세스 관계를 얻을 수 있습니다. 현재 PC에서는 PowerShell 채널을 읽었고, Sysmon은 없으며 Security는 현재 권한으로 읽을 수 없었습니다. 감사 정책이나 Sysmon 설치 상태를 자동으로 변경하지 않습니다.
+
+- 실제 로그 24건 조회와 cursor 재시작 후 중복 0건을 확인했습니다.
+- 원본·예측·사건·확인 상태: `work/live/logguard.sqlite3`.
+- 채널별 재시작 위치: `work/live/collector/collector_state.json`.
+- 5초 watermark와 backlog 이어 읽기. 늦은 원본도 저장하고 별도 문맥 분석이라고 표시합니다.
+- 재시작 시 기록은 유지되고 최근 모델 문맥은 다시 누적됩니다. 읽을 수 있는 채널이 있어도 충분한 프로세스 정보가 확보된다는 보장은 없습니다.
+- 같은 호스트·프로세스·정규화 텍스트의 5분 이내 반복 경보를 사건으로 묶습니다. 사건 수와 이벤트 FPR은 구분합니다.
+- HTTP는 loopback에만 bind하며 Host·Origin·token을 검사합니다. 화면 입력 한도는 19MB·100,000행, 대용량은 CLI를 사용합니다.
+
+## 새 PC와 팀원에게 전달
+
+`dist/LogGuard_AI_local_release.zip`은 현재 코드·학습 모델·정책·결과·PDF·시연 입력을 포함한 로컬 실행 묶음입니다. 이 묶음의 **추론과 시연에는 원본 27GB 데이터가 필요하지 않습니다.**
+
+```powershell
+# ZIP을 푼 프로젝트 폴더, Python 3.12에서
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+Git clone만 했다면 모델 바이너리는 없으므로 현재 묶음의 `outputs/full/models/`와 `outputs/release/operational_policy.json`을 함께 복사합니다. 모델·정책 SHA-256이 일치해야 합의 추론이 시작됩니다. 원본 데이터·개인 실시간 로그·가상 환경·재시작 캐시는 묶음에 넣지 않습니다. [HANDOFF.md](HANDOFF.md)를 확인하세요. 과거 GitHub 인계 Release에는 새 결과가 자동 반영되지 않습니다.
+
+## CLI와 연구 재현
+
+```powershell
+.\.venv\Scripts\python.exe tools\full_predict.py --input outputs\full\demo\harmless_sample.jsonl --output work\sample_predictions.jsonl --mode consensus --budget 0.0001
+```
+
+모드: `consensus`, `context_only`, `deep_full`, `structured_baseline`, 기존 `complement_union`. `--alerts-only`도 전체 입력을 계산하고 경보 행만 출력합니다. 원점수는 감염 확률이 아닙니다.
+
+메인 [LogGuard_AI.ipynb](LogGuard_AI.ipynb)에 전수 처리·학습·평가·추론·추가 호스트 평가의 핵심 코드를 넣었습니다. 연구 재현에는 원본 4개와 전체 캐시 또는 재생성이 필요합니다. 같은 버전의 완료 결과는 재사용합니다.
+
+```powershell
+.\.venv\Scripts\python.exe tools\project_status.py
+.\.venv\Scripts\python.exe tools\full_research_extension.py
+.\.venv\Scripts\python.exe tools\full_operational.py
+.\.venv\Scripts\python.exe tools\test_release.py
+```
+
+새 학습·원본 재처리가 필요할 때만 `resume.ps1 -Run` 또는 메인 노트북을 실행합니다. 기존 전체 결과는 `outputs/full/`, 추가 결과는 `outputs/release/`, 예전 표본은 `work/pilot_archive/`입니다. 원본·전처리를 바꾸면 캐시와 정책 버전을 구분합니다.
+
+## 주요 파일
+
+| 위치 | 내용 |
+| --- | --- |
+| `output/pdf/LogGuard_AI_설명서.pdf` | 방법·실제 결과·한계·사용 설명 |
+| `outputs/full/completion_manifest.json` | 원래 전수 실험·노트북·PDF 검증 |
+| `outputs/release/research_protocol.json` | 호스트 제외 평가 조건 |
+| `outputs/release/host_holdout_metrics.csv` | 텍스트 유무·호스트·예산별 결과 |
+| `outputs/release/nlp_novelty_metrics.csv` | 미학습 실행 파일명·텍스트 진단 |
+| `outputs/release/operational_policy.json` | 보정 통계·임계값·모델 해시 |
+| `outputs/release/operational_comparison.csv` | 같은 예산의 모델 비교 |
+| `outputs/release/release_validation.json` | 추론·서비스·HTTP 검증 |
+| `outputs/release/browser_validation.json` | 브라우저·모바일 검증 |
+| `outputs/release/live_collection_validation.json` | 실제 Windows 조회·cursor 검증 |
+| `outputs/release/release_manifest.json` | 최종 완료 범위와 근거 |
 
 ## 출처
 
 - DEDALE: https://dedale.inria.fr/download.html · https://doi.org/10.57745/Y5JLDG
-- LLNL ACME: https://gdo-wintap.llnl.gov/ · https://gdo168.llnl.gov/data/ACME4/gold/
-- 라벨 정의: https://github.com/llnl/Wintap-PyUtil/blob/main/README-Labels.md
-- 수업 참고: 사용자가 제공한 `NLP.pdf`, `카운트기반의단어표현_추가.pdf`
+- LLNL ACME4: https://gdo-wintap.llnl.gov/ · https://gdo168.llnl.gov/data/ACME4/gold/
+- ACME 라벨: https://github.com/llnl/Wintap-PyUtil/blob/main/README-Labels.md
+- Microsoft Sysmon: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+- Microsoft Get-WinEvent: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.diagnostics/get-winevent
 
-데이터 사용·재배포에는 제공처 조건과 출처 표시를 따릅니다.
+제공처의 이용·재배포 조건과 출처 표시를 따릅니다. 시연 입력 재구성·선택 방식은 `outputs/release/demo_replay_provenance.json`에 기록했습니다.
