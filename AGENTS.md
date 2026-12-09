@@ -1,12 +1,22 @@
 # LogGuard AI 작업 지침
 
+## 현재 작업 상태: v2 사용자 학습 및 후속 검증 완료
+
+최신 사용자 요청은 **오탐 분석 → 미학습 외부 로그에서 v1/v2 비교 → 결과에 따른 앱 연결**을 전부 진행하되 모델 학습은 사용자가 직접 실행하는 것이다. v2 학습은 사용자가 완료했다. 이후 에이전트는 저장 가중치 추론과 문서·앱 작업만 수행했다. optimizer/backward·추가 모델 학습은 계속 실행하지 않는다.
+
+`outputs/posttrain/`이 최신 검증 근거다. Cerberus Trace의 원본 81,568개를 전부 점수화하고 정답이 유일하게 연결된 64,538개로 비교했다. 고정 보정 예산 0.01%에서 v1 TP 1,288 / FP 7,285, v2 TP 4,516 / FP 2,034였다. v2 실제 외부 FPR 4.24%, 탐지율 27.29%이며 과거 RulePilot 20.7%와 직접 비교하지 않는다. 같은 실제 FPR 0.01%의 사후 ROC에서는 v2가 v1보다 낮은 경우도 보존했다. 새로운 모든 환경의 성능 개선을 주장하지 않는다.
+
+앱 기본 연결은 사전에 정한 TP/FP 규칙에 따라 v2다. v1/v2를 화면에서 전환할 수 있고 `work/live`, `work/live_v2`에 기록을 분리한다. 원래 v1 가중치·v2 가중치·임계값·학습 코드의 해시는 보존한다. `tools/v2_input.py`, `v2_model.py`, `v2_pipeline.py`를 수정하면 현재 학습 프로토콜과 달라지므로 새 학습 없이 고치지 않는다.
+
+현재 인계: `HANDOFF.md`, `handoff/RUN_APP_OTHER_PC.md`, `output/pdf/LogGuard_AI_v2_검증_앱연결.pdf`, `outputs/posttrain/external_summary.json`. 사용자는 이번 현재 작업의 GitHub 업데이트와 다른 PC 실행 배포를 명시적으로 요청했다. 이 범위의 커밋·push·앱 Release 게시가 허용되며 학습 실행 권한으로 해석하지 않는다. 아래 v2 준비 단계 기록은 역사적 제약과 설계를 보존한 것이다.
+
 ## 최신 사용자 제약
 
 최신 요청: 다른 PC에서 사용자가 직접 학습할 수 있도록 현재 코드·결과·인계 문서를 GitHub에 업데이트한다. 이 요청은 해당 저장소의 커밋·push와 인계 Release 업로드를 허용한다. 학습 실행 권한으로 해석하지 않는다. 새 PC 준비는 `handoff/V2_OTHER_PC.md`, 입력 목록은 `handoff/v2_transfer_manifest.json`을 따른다.
 
 사용자는 네 가지 일반화 문제를 개선하되 **새 학습은 사용자가 직접 실행하므로 학습이 필요한 지점에서 멈추라**고 요청했다. 현재 v2 코드를 준비하고 무학습 기능 검사까지만 수행한다. `train_v2.ps1 -Run`, `v2_pipeline.py --run-training`, optimizer/backward 호출, 대규모 v2 전처리를 에이전트가 실행하지 않는다. 새 사용자 요청으로 이 제약이 명시적으로 변경되기 전까지 유지한다. 상태 확인용 `train_v2.ps1`은 학습을 시작하지 않는다.
 
-v2 결과 폴더는 `outputs/v2`, 캐시는 `work/v2`다. v1 가중치·기존 결과·외부 평가를 보존한다. v2의 성능 개선이나 새 외부 검증이 완료됐다고 표현하지 않는다. 이미 관찰한 RulePilot은 개발 자료이며 새로운 블라인드 테스트가 아니다.
+v2 결과 폴더는 `outputs/v2`, 캐시는 `work/v2`다. v1 가중치·기존 결과·외부 평가를 보존한다. 검증한 자료를 넘어 일반화 성능 개선을 주장하지 않는다. 이미 관찰한 RulePilot과 이번에 평가한 Cerberus Trace는 향후 모델 개발에서 새로운 블라인드 테스트가 아니다.
 
 HANDOFF.md, handoff/status.json, README.md를 먼저 읽고 실제 완료 manifest와 비교한다. 과거 특징 329/672 중단 기록과 이전 GitHub 인계 Release는 역사적 스냅샷이다.
 

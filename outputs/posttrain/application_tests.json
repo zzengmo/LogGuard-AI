@@ -1,0 +1,9 @@
+{
+  "tests": 13,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "training_performed": false,
+  "queue_completion_state_checked": true,
+  "unreviewed_weights_rejected": true
+}

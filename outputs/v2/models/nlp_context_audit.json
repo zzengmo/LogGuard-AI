@@ -1,0 +1,29 @@
+{
+  "signature": "c208693efa700e5074d21d87ea8071461f223cb75c62c8ce32bf837e916ed47a",
+  "model": "nlp_context",
+  "history": [
+    {
+      "epoch": 1,
+      "original_training_rows": 9207906,
+      "loss": 0.770715661059005,
+      "macro_source_tune_AP": 0.5444685555801863,
+      "seconds": 790.6099999998696
+    },
+    {
+      "epoch": 2,
+      "original_training_rows": 9207906,
+      "loss": 0.47748247070508676,
+      "macro_source_tune_AP": 0.5470562619322998,
+      "seconds": 780.8439999998081
+    },
+    {
+      "epoch": 3,
+      "original_training_rows": 9207906,
+      "loss": 0.3095914547118542,
+      "macro_source_tune_AP": 0.7607592362564051,
+      "seconds": 1162.8599999998696
+    }
+  ],
+  "device": "cuda",
+  "test_used_for_selection": false
+}

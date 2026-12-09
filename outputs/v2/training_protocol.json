@@ -1,0 +1,66 @@
+{
+  "config": {
+    "version": "logguard-v2-canonical-byte-attention-1",
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "checkpoint_every_batches": 200,
+    "token_length": 512,
+    "sequence_length": 5,
+    "horizon_seconds": 600,
+    "category_buckets": 512,
+    "process_identity_dropout": 0.3,
+    "history_dropout": 0.25,
+    "parent_dropout": 0.3,
+    "positive_group_weight_cap": 20.0,
+    "source_weight_cap": 10.0,
+    "positive_class_weight_cap": 100.0,
+    "background_confidence": {
+      "dedale": 0.5,
+      "rulepilot": 0.25
+    },
+    "fpr_budgets": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "default_budget": 0.0001,
+    "default_model": "nlp_context",
+    "models": [
+      "nlp_context",
+      "no_text_context"
+    ],
+    "rulepilot_roles": {
+      "T1053.005": "train",
+      "T1055.012": "train",
+      "T1071.001": "train",
+      "T1112": "train",
+      "T1195": "train",
+      "T1490": "train",
+      "T1555": "train",
+      "T1557.001": "train",
+      "T1041": "tune",
+      "T1197": "tune",
+      "T1021.002": "calibration",
+      "T1592.001": "calibration",
+      "T1615": "calibration"
+    },
+    "rulepilot_use": "previously inspected development data; never a new blind test",
+    "final_independent_test": "not_yet_supplied",
+    "event_sampling": false,
+    "training_row_cap": null,
+    "source_raw_limit": "existing DEDALE cache messages were capped at 6000 characters; v2 cannot recover omitted text",
+    "auto_deploy": false
+  },
+  "input_version": "canonical-observations-v2",
+  "code_sha256": {
+    "v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05"
+  },
+  "dedale_prepared_manifest_sha256": "066c25539643f581edfa9590e2301e3a50e40c9ebc8185ab9cdc9856a0d104a6",
+  "rulepilot_ground_truth_sha256": "ade220f1ae226209c198547ca8eafa382d5f6e4f04de6d1e9f391e69b0ace442"
+}

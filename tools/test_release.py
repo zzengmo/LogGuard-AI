@@ -40,7 +40,7 @@ class FakeDetector:
 class ServiceTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory(dir=ROOT/'work/release')
-        self.service=LocalService(Path(self.temp.name),FakeDetector)
+        self.service=LocalService(Path(self.temp.name),FakeDetector,model_version='v1')
     def tearDown(self):
         self.service.close(); self.temp.cleanup()
     def test_dedup_group_ack_and_restart(self):
@@ -52,7 +52,7 @@ class ServiceTests(unittest.TestCase):
         self.service.acknowledge(state['case_rows'][0]['id'])
         self.assertEqual(self.service.snapshot()['open_cases'],0)
         self.service.close()
-        self.service=LocalService(Path(self.temp.name),FakeDetector)
+        self.service=LocalService(Path(self.temp.name),FakeDetector,model_version='v1')
         self.assertEqual(self.service.snapshot()['processed'],2)
         self.assertEqual(self.service.snapshot()['open_cases'],0)
     def test_late_input_preserved_and_isolated(self):

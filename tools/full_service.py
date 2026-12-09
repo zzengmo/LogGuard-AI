@@ -31,8 +31,23 @@ def validate_event(event):
 
 
 class LocalService:
-    def __init__(self,folder=None,detector_factory=None):
-        self.folder=Path(folder or ROOT/'work/live')
+    def __init__(self,folder=None,detector_factory=None,model_version='auto'):
+        from app_models import recommended_model,available_models
+        self.base_folder=Path(folder or ROOT/'work/live')
+        self.model_version=recommended_model() if model_version=='auto' else model_version
+        if model_version=='auto' and not available_models().get(self.model_version) and available_models().get('v1'):
+            self.model_version='v1'
+        if self.model_version not in {'v1','v2'}:raise ValueError('지원하지 않는 모델입니다.')
+        self.folder=self.base_folder if self.model_version=='v1' else self.base_folder.with_name(self.base_folder.name+'_v2')
+        self._open_database()
+        self.lock=threading.RLock(); self.jobs=queue.Queue(maxsize=4)
+        self.stop=threading.Event(); self.watch_stop=threading.Event(); self.watch_thread=None
+        self.detectors={}; self.detector_factory=detector_factory
+        self.budget=.0001; self.channels=[]; self.errors=collections.deque(maxlen=12)
+        self.activity='준비'; self.last_poll=None; self.last_job=None; self.busy=False
+        self.worker=threading.Thread(target=self._worker,daemon=True); self.worker.start()
+
+    def _open_database(self):
         self.folder.mkdir(parents=True,exist_ok=True)
         self.db=sqlite3.connect(self.folder/'logguard.sqlite3',check_same_thread=False)
         self.db.row_factory=sqlite3.Row
@@ -47,19 +62,32 @@ class LocalService:
           CREATE INDEX IF NOT EXISTS case_signature ON cases(signature,last_seen);
           CREATE INDEX IF NOT EXISTS event_time ON events(timestamp);
         ''')
-        self.lock=threading.RLock(); self.jobs=queue.Queue(maxsize=4)
-        self.stop=threading.Event(); self.watch_stop=threading.Event(); self.watch_thread=None
-        self.detectors={}; self.detector_factory=detector_factory
-        self.budget=.0001; self.channels=[]; self.errors=collections.deque(maxlen=12)
-        self.activity='준비'; self.last_poll=None; self.last_job=None; self.busy=False
-        self.worker=threading.Thread(target=self._worker,daemon=True); self.worker.start()
+
+    def switch_model(self,version):
+        from app_models import available_models,model_info
+        if version not in {'v1','v2'}:raise ValueError('지원하지 않는 모델입니다.')
+        with self.lock:
+            if self.watching or self.busy or self.jobs.unfinished_tasks:
+                raise ValueError('현재 분석과 실시간 수집을 마친 뒤 모델을 바꾸세요.')
+            if not available_models().get(version):raise ValueError('선택한 모델 파일을 먼저 복원하세요.')
+            if version!=self.model_version:
+                old_db,old_folder,old_version=self.db,self.folder,self.model_version
+                self.model_version=version
+                self.folder=self.base_folder if version=='v1' else self.base_folder.with_name(self.base_folder.name+'_v2')
+                try:self._open_database()
+                except Exception:
+                    self.db,self.folder,self.model_version=old_db,old_folder,old_version
+                    raise
+                old_db.close();self.detectors={};self.channels=[];self.last_poll=None;self.last_job=None
+                self.activity='준비';self.errors.clear()
+            return model_info(version)
 
     def detector(self,source):
         if source not in self.detectors:
             if self.detector_factory: detector=self.detector_factory(self.budget)
             else:
-                from full_predict import FullLogGuardDetector
-                detector=FullLogGuardDetector(budget=self.budget,mode='consensus')
+                from app_models import make_detector
+                detector=make_detector(self.model_version,self.budget)
             self.detectors[source]=detector
         return self.detectors[source]
 
@@ -67,8 +95,9 @@ class LocalService:
         # 전체 입력 검증을 마친 뒤 큐에 넣어 부분 입력의 조용한 실패를 막는다.
         events=[validate_event(event) for event in events]
         events.sort(key=lambda event:(timestamp(event['@timestamp']),event_key(event)))
-        try: self.jobs.put_nowait((events,source,commit))
-        except queue.Full: raise ValueError('분석 대기열이 가득 찼습니다. 완료 후 다시 시도하세요.')
+        with self.lock:
+            try: self.jobs.put_nowait((events,source,commit))
+            except queue.Full: raise ValueError('분석 대기열이 가득 찼습니다. 완료 후 다시 시도하세요.')
         return {'accepted':len(events),'source':source}
 
     def _worker(self):
@@ -115,14 +144,15 @@ class LocalService:
                 uid=hashlib.sha256((source+row['uid']).encode()).hexdigest()
                 row={k:(v.item() if hasattr(v,'item') else str(v) if k=='timestamp' else v) for k,v in row.items()}
                 row['source']=source; row['late_context']=is_late
+                row['model_version']=self.model_version
                 payload=json.dumps(row,ensure_ascii=False)
                 cursor=self.db.execute('INSERT OR IGNORE INTO events VALUES(?,?,?,?,?,?,?,?,?)',
                     (uid,source,str(row['timestamp']),row['host'],row['process_name'],int(row['alert']),int(is_late),payload,json.dumps(original,ensure_ascii=False)))
                 if cursor.rowcount and row['alert']: self._case(row,payload)
 
     def _fresh_detector(self):
-        from full_predict import FullLogGuardDetector
-        return FullLogGuardDetector(budget=self.budget,mode='consensus')
+        from app_models import make_detector
+        return make_detector(self.model_version,self.budget)
 
     def _case(self,row,payload):
         stamp=timestamp(row['timestamp'])
@@ -143,10 +173,11 @@ class LocalService:
         return self.watch_thread is not None and self.watch_thread.is_alive()
 
     def start_watch(self):
-        if self.watching: return {'watching':True}
-        self.watch_stop.clear()
-        self.watch_thread=threading.Thread(target=self._watch,daemon=True)
-        self.watch_thread.start()
+        with self.lock:
+            if self.watching: return {'watching':True}
+            self.watch_stop.clear()
+            self.watch_thread=threading.Thread(target=self._watch,daemon=True)
+            self.watch_thread.start()
         return {'watching':True}
 
     def stop_watch(self):
@@ -176,6 +207,7 @@ class LocalService:
             self.watch_stop.wait(5)
 
     def snapshot(self):
+        from app_models import model_info
         with self.lock:
             counts=self.db.execute('SELECT count(*) n,coalesce(sum(alert),0) alerts,coalesce(sum(late),0) late FROM events').fetchone()
             cases=self.db.execute('SELECT count(*) n,coalesce(sum(acknowledged=0),0) open FROM cases').fetchone()
@@ -183,11 +215,13 @@ class LocalService:
             recent=[json.loads(row[0]) for row in self.db.execute('SELECT payload FROM events ORDER BY rowid DESC LIMIT 100')]
             case_rows=[dict(row) for row in self.db.execute('SELECT * FROM cases ORDER BY last_seen DESC LIMIT 100')]
             for row in case_rows: row['sample']=json.loads(row['sample'])
+            version=self.model_version
         return {'processed':counts['n'],'alert_events':counts['alerts'],'late_events':counts['late'],
             'cases':cases['n'],'open_cases':cases['open'],'process_coverage':coverage/max(counts['n'],1),
             'events':recent,'case_rows':case_rows,'watching':self.watching,'busy':self.busy,
-            'queue':self.jobs.qsize(),'activity':self.activity,'channels':self.channels,'last_poll':self.last_poll,
-            'errors':list(self.errors),'budget':self.budget,'mode':'consensus','last_job':self.last_job}
+            'queue':self.jobs.qsize(),'pending_jobs':self.jobs.unfinished_tasks,'activity':self.activity,'channels':self.channels,'last_poll':self.last_poll,
+            'errors':list(self.errors),'budget':self.budget,'mode':'consensus' if version=='v1' else 'nlp_context',
+            'model':model_info(version),'last_job':self.last_job}
 
     def acknowledge(self,case_id):
         with self.lock,self.db:

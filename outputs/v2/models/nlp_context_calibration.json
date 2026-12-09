@@ -1,0 +1,84 @@
+{
+  "fit_split": "calibration background only",
+  "families": {
+    "0": {
+      "0.01": {
+        "threshold": -8.783238410949705,
+        "background_support": {
+          "0": 641324,
+          "1": 25830
+        },
+        "low_support": false
+      },
+      "0.001": {
+        "threshold": -6.999435424804687,
+        "background_support": {
+          "0": 641324,
+          "1": 25830
+        },
+        "low_support": false
+      },
+      "0.0001": {
+        "threshold": -2.615791320800781,
+        "background_support": {
+          "0": 641324,
+          "1": 25830
+        },
+        "low_support": true
+      }
+    },
+    "1": {
+      "0.01": {
+        "threshold": -3.211093664169311,
+        "background_support": {
+          "0": 2996,
+          "1": 425
+        },
+        "low_support": true
+      },
+      "0.001": {
+        "threshold": -1.1643879413604734,
+        "background_support": {
+          "0": 2996,
+          "1": 425
+        },
+        "low_support": true
+      },
+      "0.0001": {
+        "threshold": -0.5516339540481566,
+        "background_support": {
+          "0": 2996,
+          "1": 425
+        },
+        "low_support": true
+      }
+    },
+    "2": {
+      "0.01": {
+        "threshold": -0.867009401321411,
+        "background_support": {
+          "0": 856,
+          "1": 112
+        },
+        "low_support": true
+      },
+      "0.001": {
+        "threshold": -0.4059526920318603,
+        "background_support": {
+          "0": 856,
+          "1": 112
+        },
+        "low_support": true
+      },
+      "0.0001": {
+        "threshold": -0.4059526920318603,
+        "background_support": {
+          "0": 856,
+          "1": 112
+        },
+        "low_support": true
+      }
+    }
+  },
+  "input_version": "canonical-observations-v2"
+}

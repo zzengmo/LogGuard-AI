@@ -73,6 +73,12 @@ def main():
         progress=read_json(ROOT/'outputs/v2/training_progress.json')
         if progress:print('V2 training progress:',json.dumps(progress,ensure_ascii=False))
         print('User training command: powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2.ps1 -Run')
+    external=read_json(ROOT/'outputs/posttrain/external_summary.json')
+    if external:
+        print('POST-TRAIN: external comparison complete; default app model=',external['recommended_app_model'])
+        print('External reference source:',external['source'])
+        print('This evaluation used frozen models; no new model training was performed.')
+        print('Current app command: powershell -NoProfile -ExecutionPolicy Bypass -File .\\start.ps1')
     if args.verify_data and not verify_data(args.restore_data_times):
         return 1
     return 0

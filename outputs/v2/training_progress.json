@@ -1,0 +1,8 @@
+{
+  "model": "no_text_context",
+  "epoch": 3,
+  "epochs": 3,
+  "original_rows": 9190304,
+  "total_original_rows": 9207906,
+  "next_batch": 36000
+}

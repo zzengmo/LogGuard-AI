@@ -1,0 +1,40 @@
+{
+  "training_executed_by_agent": false,
+  "trained_signature": "c208693efa700e5074d21d87ea8071461f223cb75c62c8ce32bf837e916ed47a",
+  "frozen_v2_models": {
+    "nlp_context": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "no_text_context": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483"
+  },
+  "external_source": "https://github.com/bazz-066/cerberus-trace",
+  "external_commit": "69933c61491fa966068c44c11172889898fbe789",
+  "csv_sha256": "f63d2725db0d3b2fd6d7bb78b73542c4fe1a8eacd08537471bf33bca6d0463d3",
+  "evtx_zip_sha256": "4d510dcfe661ea25bc7517fbca0f346f286162f17215f7fb1c8361ffcc13be24",
+  "population": "Entire NLME CSV, author-provided binary labels; no outcome-based scenario selection.",
+  "label_join": "host + EventID + EventData.UtcTime + process GUID, disambiguated by shared observed image/target fields; ambiguous matches excluded from metrics, preserved as context.",
+  "budgets": [
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "default_budget": 0.0001,
+  "models": [
+    "v1_consensus",
+    "v2_nlp_context",
+    "v2_no_text_context"
+  ],
+  "exclusions_from_input": [
+    "label",
+    "node_id",
+    "parent_node_id",
+    "RuleName",
+    "PE-sieve flags"
+  ],
+  "external_used_for_training": false,
+  "external_threshold_fit": false,
+  "app_promotion_rule": "At frozen default budget: v2 TP >= v1 TP and v2 FP <= v1 FP, at least one strict improvement; otherwise retain v1 default and expose v2 as evaluated optional mode.",
+  "limitations": [
+    "Single new public corpus; supplied label provenance is incompletely documented.",
+    "CSV omits command lines; primary view joins original EVTX when unambiguous.",
+    "Calibration budget is not a guarantee of external FPR."
+  ]
+}

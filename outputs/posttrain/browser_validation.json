@@ -1,0 +1,15 @@
+{
+  "checks": [
+    "recommended_v2_connected",
+    "real_saved_v2_sample_inference",
+    "v1_records_separated",
+    "v2_records_restored_after_switch",
+    "per_event_model_evidence",
+    "actual_external_results_and_FPR_visible",
+    "mobile_no_overflow"
+  ],
+  "all_passed": true,
+  "javascript_errors": [],
+  "used_personal_live_logs": false,
+  "training_performed": false
+}

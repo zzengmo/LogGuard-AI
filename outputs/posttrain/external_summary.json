@@ -1,0 +1,20 @@
+{
+  "source": "https://github.com/bazz-066/cerberus-trace",
+  "training_performed": false,
+  "external_calibration_performed": false,
+  "protocol_sha256": "abb79cf05f8f25a01f86bd06777c5dbdc63f5a347ed363e5c471eabb7ce704cb",
+  "all_observed_events_scored": {
+    "v1_consensus": 81568,
+    "v2_nlp_context": 81568,
+    "v2_no_text_context": 81568
+  },
+  "unique_labeled_events": 64538,
+  "default_budget": 0.0001,
+  "extra_positive_events_vs_v1": 3542,
+  "lost_positive_events_vs_v1": 314,
+  "v2_dominates_v1_at_frozen_default": true,
+  "recommended_app_model": "v2",
+  "decision_basis": "Predeclared default-budget TP/FP dominance, not new thresholds tuned to this corpus.",
+  "external_20_7_percent_direct_comparison_valid": false,
+  "limitation": "Source-provided process-associated labels; new source, not a guarantee for new organizations or future attacks."
+}

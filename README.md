@@ -1,5 +1,27 @@
 # LogGuard AI
 
+**다른 PC에서 바로 사용:** [검증 완료 실행 ZIP 받기](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09) → 새 폴더에 압축 해제 → `setup.ps1` → `start.ps1`. [자세한 실행 순서](handoff/RUN_APP_OTHER_PC.md)를 따르세요. 학습된 모델이 포함되어 원본 데이터나 재학습 없이 CPU로 실행할 수 있습니다. 저장소는 비공개이며 GitHub 로그인이 필요합니다.
+
+> **최신: v2 학습 후 오탐 분석·미학습 외부 평가·앱 연결을 완료했습니다.** 사용자가 학습한 가중치를 그대로 사용했습니다. 앱은 기본 v2이며 화면에서 v1으로 전환할 수 있습니다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+# http://127.0.0.1:8765
+```
+
+같은 새 외부 자료(Cerberus Trace), 같은 고정 보정 예산 0.01%에서의 결과:
+
+| 모델 | 탐지 / 악성 표시 이벤트 | 오탐 | 탐지율 | 실제 FPR |
+| --- | ---: | ---: | ---: | ---: |
+| 기존 v1 | 1,288 / 16,547 | 7,285 | 7.78% | 15.18% |
+| v2 텍스트·문맥 | 4,516 / 16,547 | 2,034 | 27.29% | 4.24% |
+
+원본 81,568개 전체를 점수화하고 정답과 유일하게 연결된 64,538개를 평가했습니다. 제공 라벨을 다시 주석하지 않았고 모호한 CSV 연결 6,479개를 제외했습니다. 외부 정답으로 가중치·앱 임계값을 조정하지 않았습니다. **과거 RulePilot의 20.7%와 직접 비교하면 안 됩니다.** 같은 실제 FPR 0.01%의 사후 ROC에서는 v2가 v1보다 낮은 경우도 있습니다.
+
+설명: [v2 검증·앱 연결 PDF](output/pdf/LogGuard_AI_v2_검증_앱연결.pdf). 근거: [외부 성능표](outputs/posttrain/external_metrics.csv), [오탐 분석](outputs/posttrain/false_positive_summary.json), [현재 인계](HANDOFF.md). 실행 묶음: `LogGuard_AI_v2_validated_app.zip`. **최신 앱 배포 Release와 과거 학습 준비 Release는 서로 다른 버전입니다.**
+
+이하 v2 학습 준비 명령은 재현·향후 작업용입니다. 현재 학습을 다시 실행할 필요는 없습니다.
+
 **다른 PC에서 이어서 학습할 때는 [새 PC v2 실행 가이드](handoff/V2_OTHER_PC.md)부터 읽으세요.** 현재 코드와 결과는 이 저장소에, 대용량 입력 캐시·별도 v1 모델은 [v2 학습 인계 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-training-handoff-2026-12-09)에 있습니다. Git clone만으로 입력 캐시가 복원되지는 않습니다.
 
 > **최신 상태: v2 개선 코드와 검증을 준비했으며 새 학습은 시작하지 않았습니다.** 사용자가 직접 학습하기로 했으므로 아래 명령의 `-Run`을 실행할 때만 전처리·학습·개발 평가가 시작됩니다. 기존 v1 모델·결과·앱은 보존했습니다.

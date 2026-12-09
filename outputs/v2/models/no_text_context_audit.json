@@ -1,0 +1,29 @@
+{
+  "signature": "c208693efa700e5074d21d87ea8071461f223cb75c62c8ce32bf837e916ed47a",
+  "model": "no_text_context",
+  "history": [
+    {
+      "epoch": 1,
+      "original_training_rows": 9207906,
+      "loss": 0.6757232156201256,
+      "macro_source_tune_AP": 0.10770034990634036,
+      "seconds": 679.0779999999795
+    },
+    {
+      "epoch": 2,
+      "original_training_rows": 9207906,
+      "loss": 0.5726208803995995,
+      "macro_source_tune_AP": 0.030354027614009467,
+      "seconds": 575.3289999999106
+    },
+    {
+      "epoch": 3,
+      "original_training_rows": 9207906,
+      "loss": 0.4672353052849692,
+      "macro_source_tune_AP": 0.021360009632136287,
+      "seconds": 485.3120000001509
+    }
+  ],
+  "device": "cuda",
+  "test_used_for_selection": false
+}

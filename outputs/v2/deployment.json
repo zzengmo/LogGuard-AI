@@ -1,0 +1,231 @@
+{
+  "signature": "c208693efa700e5074d21d87ea8071461f223cb75c62c8ce32bf837e916ed47a",
+  "input_version": "canonical-observations-v2",
+  "config": {
+    "version": "logguard-v2-canonical-byte-attention-1",
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "checkpoint_every_batches": 200,
+    "token_length": 512,
+    "sequence_length": 5,
+    "horizon_seconds": 600,
+    "category_buckets": 512,
+    "process_identity_dropout": 0.3,
+    "history_dropout": 0.25,
+    "parent_dropout": 0.3,
+    "positive_group_weight_cap": 20.0,
+    "source_weight_cap": 10.0,
+    "positive_class_weight_cap": 100.0,
+    "background_confidence": {
+      "dedale": 0.5,
+      "rulepilot": 0.25
+    },
+    "fpr_budgets": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "default_budget": 0.0001,
+    "default_model": "nlp_context",
+    "models": [
+      "nlp_context",
+      "no_text_context"
+    ],
+    "rulepilot_roles": {
+      "T1053.005": "train",
+      "T1055.012": "train",
+      "T1071.001": "train",
+      "T1112": "train",
+      "T1195": "train",
+      "T1490": "train",
+      "T1555": "train",
+      "T1557.001": "train",
+      "T1041": "tune",
+      "T1197": "tune",
+      "T1021.002": "calibration",
+      "T1592.001": "calibration",
+      "T1615": "calibration"
+    },
+    "rulepilot_use": "previously inspected development data; never a new blind test",
+    "final_independent_test": "not_yet_supplied",
+    "event_sampling": false,
+    "training_row_cap": null,
+    "source_raw_limit": "existing DEDALE cache messages were capped at 6000 characters; v2 cannot recover omitted text",
+    "auto_deploy": false
+  },
+  "model_sha256": {
+    "nlp_context": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "no_text_context": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483"
+  },
+  "calibrations": {
+    "nlp_context": {
+      "0": {
+        "0.01": {
+          "threshold": -8.783238410949705,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": false
+        },
+        "0.001": {
+          "threshold": -6.999435424804687,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": false
+        },
+        "0.0001": {
+          "threshold": -2.615791320800781,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": true
+        }
+      },
+      "1": {
+        "0.01": {
+          "threshold": -3.211093664169311,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        },
+        "0.001": {
+          "threshold": -1.1643879413604734,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        },
+        "0.0001": {
+          "threshold": -0.5516339540481566,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        }
+      },
+      "2": {
+        "0.01": {
+          "threshold": -0.867009401321411,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        },
+        "0.001": {
+          "threshold": -0.4059526920318603,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        },
+        "0.0001": {
+          "threshold": -0.4059526920318603,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        }
+      }
+    },
+    "no_text_context": {
+      "0": {
+        "0.01": {
+          "threshold": -6.063485622406005,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": false
+        },
+        "0.001": {
+          "threshold": -6.03233766555786,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": false
+        },
+        "0.0001": {
+          "threshold": -2.7555263042449947,
+          "background_support": {
+            "0": 641324,
+            "1": 25830
+          },
+          "low_support": true
+        }
+      },
+      "1": {
+        "0.01": {
+          "threshold": -2.5705609321594234,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        },
+        "0.001": {
+          "threshold": -2.333736419677734,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        },
+        "0.0001": {
+          "threshold": -2.3315358161926265,
+          "background_support": {
+            "0": 2996,
+            "1": 425
+          },
+          "low_support": true
+        }
+      },
+      "2": {
+        "0.01": {
+          "threshold": -0.6719650626182555,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        },
+        "0.001": {
+          "threshold": -0.6436150670051574,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        },
+        "0.0001": {
+          "threshold": -0.6436150670051574,
+          "background_support": {
+            "0": 856,
+            "1": 112
+          },
+          "low_support": true
+        }
+      }
+    }
+  },
+  "primary_model": "nlp_context",
+  "default_budget": 0.0001,
+  "rulepilot_is_development_data": true,
+  "new_blind_test_completed": false,
+  "auto_deployed": false
+}

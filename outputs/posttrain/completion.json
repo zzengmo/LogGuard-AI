@@ -1,0 +1,29 @@
+{
+  "state": "non_training_posttrain_work_complete",
+  "training_performed_by_agent": false,
+  "original_trained_weights_preserved": true,
+  "original_training_source_hashes_preserved": true,
+  "false_positive_analysis_complete": true,
+  "unseen_external_evaluation_complete": true,
+  "external_observed_events": 81568,
+  "external_unique_labeled_events": 64538,
+  "app_default_model": "v2",
+  "app_url": "http://127.0.0.1:8765",
+  "live_collection_started_by_agent": false,
+  "application_tests_passed": 13,
+  "browser_checks_passed": 7,
+  "pdf_pages": 8,
+  "pdf_visually_verified": true,
+  "new_notebook_cells_executed": 19,
+  "historical_notebook_cells_preserved": 47,
+  "clean_copy_cpu_app_verified": true,
+  "app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
+  "artifact_sha256": "65363287c07a89f1c6e959292fa7d493acffa74a4036b39b6f7148d49f3ae757",
+  "current_changes_published_to_github": false,
+  "limitations": [
+    "External FPR remains 4.24 percent at the frozen 0.01 percent calibration budget.",
+    "Source-provided labels and ambiguity exclusions; not independent attack counts.",
+    "Very strict actual-FPR ranking does not always favor v2.",
+    "Previous RulePilot 20.7 percent is not directly comparable."
+  ]
+}

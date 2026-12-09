@@ -1,0 +1,10 @@
+﻿model,target_actual_FPR,max_retrospective_recall,retrospective_only,applied_to_app,meaning
+v1_consensus,0.0001,0.001571281803348039,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v1_consensus,0.001,0.004895147156584275,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v1_consensus,0.01,0.007795975101226808,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_nlp_context,0.0001,0.0009065087327007917,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_nlp_context,0.001,0.012207650933703995,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_nlp_context,0.01,0.1005016014987611,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_no_text_context,0.0001,0.0,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_no_text_context,0.001,0.0,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.
+v2_no_text_context,0.01,0.009125521242521303,True,False,Test-label ROC ranking diagnostic; not a calibration or operational threshold.

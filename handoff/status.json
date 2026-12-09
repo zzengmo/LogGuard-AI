@@ -1,7 +1,7 @@
 {
   "date_kst": "2026-12-09",
-  "state": "v2_prepared_awaiting_user_training",
-  "latest_user_request": "Update GitHub and document handoff so the user can train v2 on another PC. Do not start training here.",
+  "state": "v2_user_trained_external_reviewed_app_connected",
+  "latest_user_request": "Complete false-positive analysis, unseen external comparison and app integration; all new model training remains user-run.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -32,17 +32,17 @@
   "full_notebook_execution_complete": true,
   "full_report_complete": true,
   "existing_pdf": "current full-data and research/application report",
-  "next_stage": "Other PC: follow handoff/V2_OTHER_PC.md, restore inputs, verify status; user starts train_v2.ps1 -Run",
+  "next_stage": "Use start.ps1; new model training only at explicit user action.",
   "checkpoint": "work/full/features/checkpoint.joblib",
   "active_sessions": {},
-  "restore_instructions": "handoff/V2_OTHER_PC.md",
-  "state_bundle": "GitHub Release v2-training-handoff-2026-12-09 / LogGuard-AI-v2-inputs.zip",
+  "restore_instructions": "handoff/RUN_APP_OTHER_PC.md",
+  "state_bundle": "Ready-to-run validated app ZIP; trained weights included; no source data required for inference.",
   "source_27gb_in_bundle": false,
   "research_extension_complete": true,
   "local_application_complete": true,
   "release_manifest": "outputs/release/release_manifest.json",
   "v2_training_started_by_agent": false,
-  "v2_training_complete": false,
+  "v2_training_complete": true,
   "v2_readiness": "outputs/v2/readiness.json",
   "v1_release_archive": "dist/LogGuard_AI_local_release.zip",
   "source_27gb_required_for_v2": false,
@@ -52,5 +52,12 @@
   "historical_v1_manifests": [
     "outputs/release/release_manifest.json",
     "outputs/release/distribution_manifest.json"
-  ]
+  ],
+  "v2_external_evaluation_complete": true,
+  "posttrain_results": "outputs/posttrain",
+  "default_app_model": "v2",
+  "app_version_switching": true,
+  "local_app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
+  "github_app_release": "https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09",
+  "github_publication_verification": "handoff/app_release.json is recorded after server-side upload verification"
 }

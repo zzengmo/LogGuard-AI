@@ -1,5 +1,5 @@
 {
-  "state": "prepared_requires_user_training",
+  "state": "trained_development_evaluated",
   "training_started_by_agent": false,
   "optimizer_steps": 0,
   "large_preprocessing_started": false,
@@ -38,5 +38,7 @@
     "tools/v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
     "tools/v2_predict.py": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add",
     "train_v2.ps1": "75cca0682c852e3dc96761a90d130d0f14c4a7cea09e8421c375f68f45e7704f"
-  }
+  },
+  "training_started_by_user": true,
+  "next_action": "Review metrics.csv and evaluate on new independent labelled data before deployment"
 }

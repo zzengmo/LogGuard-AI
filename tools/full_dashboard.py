@@ -43,6 +43,9 @@ def handler_for(service,token):
             path=urlparse(self.path).path
             if path=='/api/status': return self.respond(200,service.snapshot())
             if path=='/api/session': return self.respond(200,{'token':token})
+            if path=='/api/posttrain':
+                from app_models import external_review
+                return self.respond(200,external_review())
             if path=='/api/research':
                 result={}
                 for name in ['operational_summary.json','research_complete.json','release_validation.json','nlp_contribution.json']:
@@ -75,7 +78,8 @@ def handler_for(service,token):
                 if length<0 or length>20*1024*1024: return self.respond(413,{'error':'화면 입력 한도는 20MB입니다. 큰 파일은 CLI를 사용하세요.'})
                 data=json.loads(self.rfile.read(length) or b'{}')
                 path=urlparse(self.path).path
-                if path in {'/api/demo','/api/replay'}:
+                if path=='/api/model':result=service.switch_model(str(data.get('model','')))
+                elif path in {'/api/demo','/api/replay'}:
                     file=ROOT/('outputs/release/demo_replay.jsonl' if path=='/api/replay' else 'outputs/full/demo/harmless_sample.jsonl')
                     events=[json.loads(line) for line in file.read_text(encoding='utf-8').splitlines() if line.strip()]
                     result=service.enqueue(events,'dataset-replay' if path=='/api/replay' else 'demo')
@@ -105,8 +109,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--port',type=int,default=8765)
     parser.add_argument('--data-dir',type=Path,default=ROOT/'work/live')
+    parser.add_argument('--model',choices=['auto','v1','v2'],default='auto')
     args=parser.parse_args()
-    service=LocalService(args.data_dir)
+    service=LocalService(args.data_dir,model_version=args.model)
     server=LocalHTTPServer(('127.0.0.1',args.port),handler_for(service,secrets.token_urlsafe(32)))
     print(f'LogGuard AI: http://127.0.0.1:{server.server_port}',flush=True)
     print('Ctrl+C로 종료. 모델·실시간 수집은 화면에서 작업을 선택할 때 시작됩니다.',flush=True)
