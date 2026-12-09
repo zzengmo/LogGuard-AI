@@ -1,0 +1,34 @@
+{
+  "tag": "v2-validated-app-2026-12-09",
+  "url": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09",
+  "repository": "https://github.com/zzengmo/LogGuard-AI-Releases",
+  "private": true,
+  "source_repository": "https://github.com/zzengmo/LogGuard-AI",
+  "source_commit": "bfe1eec9374cdb6d8f9729bea76018018f87f993",
+  "all_assets_sha256_verified": true,
+  "clean_copy_cpu_execution_verified": true,
+  "source_data_required_for_app": false,
+  "training_required_for_app": false,
+  "model_weights_in_git": false,
+  "model_weights_in_release_zip": true,
+  "assets": [
+    {
+      "name": "LogGuard_AI_v2_validated_app.zip",
+      "size": 11109449,
+      "digest": "sha256:d0620ddf15713aa14217b8509d57253b652203c419f02eace00856c21ba8105f",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/download/v2-validated-app-2026-12-09/LogGuard_AI_v2_validated_app.zip"
+    },
+    {
+      "name": "LogGuard_AI_v2_Validation_Guide.pdf",
+      "size": 263894,
+      "digest": "sha256:de0a481f0e58d6058616ff144909ff726173e322154aa717b770a2bce21ade37",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/download/v2-validated-app-2026-12-09/LogGuard_AI_v2_Validation_Guide.pdf"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "size": 201,
+      "digest": "sha256:616623c395d8710f66dc4c12fea3759afac8ccd721dcc9a69b25278ee276a891",
+      "browser_download_url": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/download/v2-validated-app-2026-12-09/SHA256SUMS.txt"
+    }
+  ]
+}

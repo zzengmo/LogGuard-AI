@@ -61,5 +61,6 @@
   "github_app_release": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09",
   "github_publication_verification": "handoff/app_release.json is recorded after server-side upload verification",
   "github_runtime_repository": "https://github.com/zzengmo/LogGuard-AI-Releases",
-  "runtime_release_private": true
+  "runtime_release_private": true,
+  "current_posttrain_published_to_github": true
 }

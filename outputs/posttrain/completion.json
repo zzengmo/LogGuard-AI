@@ -19,11 +19,12 @@
   "clean_copy_cpu_app_verified": true,
   "app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
   "artifact_sha256": "d0620ddf15713aa14217b8509d57253b652203c419f02eace00856c21ba8105f",
-  "current_changes_published_to_github": false,
+  "current_changes_published_to_github": true,
   "limitations": [
     "External FPR remains 4.24 percent at the frozen 0.01 percent calibration budget.",
     "Source-provided labels and ambiguity exclusions; not independent attack counts.",
     "Very strict actual-FPR ranking does not always favor v2.",
     "Previous RulePilot 20.7 percent is not directly comparable."
-  ]
+  ],
+  "github_app_release": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09"
 }
