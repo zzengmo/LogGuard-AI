@@ -1,6 +1,6 @@
 {
   "archive": "LogGuard_AI_v2_validated_app.zip",
-  "archive_sha256": "65363287c07a89f1c6e959292fa7d493acffa74a4036b39b6f7148d49f3ae757",
+  "archive_sha256": "d0620ddf15713aa14217b8509d57253b652203c419f02eace00856c21ba8105f",
   "inventory_files_verified": 236,
   "clean_folder_cpu_inference_passed": true,
   "weights_source_code_and_results_packaged": true,

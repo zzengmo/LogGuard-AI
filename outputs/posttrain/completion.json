@@ -18,7 +18,7 @@
   "historical_notebook_cells_preserved": 47,
   "clean_copy_cpu_app_verified": true,
   "app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
-  "artifact_sha256": "65363287c07a89f1c6e959292fa7d493acffa74a4036b39b6f7148d49f3ae757",
+  "artifact_sha256": "d0620ddf15713aa14217b8509d57253b652203c419f02eace00856c21ba8105f",
   "current_changes_published_to_github": false,
   "limitations": [
     "External FPR remains 4.24 percent at the frozen 0.01 percent calibration budget.",

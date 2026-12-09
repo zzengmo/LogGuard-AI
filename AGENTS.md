@@ -10,6 +10,8 @@
 
 현재 인계: `HANDOFF.md`, `handoff/RUN_APP_OTHER_PC.md`, `output/pdf/LogGuard_AI_v2_검증_앱연결.pdf`, `outputs/posttrain/external_summary.json`. 사용자는 이번 현재 작업의 GitHub 업데이트와 다른 PC 실행 배포를 명시적으로 요청했다. 이 범위의 커밋·push·앱 Release 게시가 허용되며 학습 실행 권한으로 해석하지 않는다. 아래 v2 준비 단계 기록은 역사적 제약과 설계를 보존한 것이다.
 
+이번 공개 가중치 Release 게시는 자동 승인 검토에서 거부되었다. 안전한 대안으로 **비공개 `zzengmo/LogGuard-AI-Releases`**에 모델 포함 실행 ZIP을 배포한다. 기존 공개 소스 저장소에는 코드·설명·평가 결과·배포 안내를 두고 모델 바이너리는 넣지 않는다. 가중치를 공개로 배포하려면 명시적인 사용자 공개 승인을 받아야 한다. 두 저장소의 공개 설정을 임의로 바꾸지 않는다.
+
 ## 최신 사용자 제약
 
 최신 요청: 다른 PC에서 사용자가 직접 학습할 수 있도록 현재 코드·결과·인계 문서를 GitHub에 업데이트한다. 이 요청은 해당 저장소의 커밋·push와 인계 Release 업로드를 허용한다. 학습 실행 권한으로 해석하지 않는다. 새 PC 준비는 `handoff/V2_OTHER_PC.md`, 입력 목록은 `handoff/v2_transfer_manifest.json`을 따른다.

@@ -1,6 +1,6 @@
 # LogGuard AI
 
-**다른 PC에서 바로 사용:** [검증 완료 실행 ZIP 받기](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09) → 새 폴더에 압축 해제 → `setup.ps1` → `start.ps1`. [자세한 실행 순서](handoff/RUN_APP_OTHER_PC.md)를 따르세요. 학습된 모델이 포함되어 원본 데이터나 재학습 없이 CPU로 실행할 수 있습니다. 저장소는 비공개이며 GitHub 로그인이 필요합니다.
+**다른 PC에서 바로 사용:** [검증 완료 실행 ZIP 받기](https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09) → 새 폴더에 압축 해제 → `setup.ps1` → `start.ps1`. [자세한 실행 순서](handoff/RUN_APP_OTHER_PC.md)를 따르세요. 학습된 모델이 포함되어 원본 데이터나 재학습 없이 CPU로 실행할 수 있습니다. **실행 ZIP은 별도 비공개 배포 저장소에 있으므로 접근 권한이 있는 GitHub 계정으로 로그인하세요.**
 
 > **최신: v2 학습 후 오탐 분석·미학습 외부 평가·앱 연결을 완료했습니다.** 사용자가 학습한 가중치를 그대로 사용했습니다. 앱은 기본 v2이며 화면에서 v1으로 전환할 수 있습니다.
 

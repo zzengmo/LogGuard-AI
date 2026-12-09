@@ -4,7 +4,7 @@
 
 ## 1. 실행 ZIP 받기
 
-[최신 실행 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09)에 저장소 접근 권한이 있는 GitHub 계정으로 로그인합니다.
+[최신 실행 Release](https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09)를 엽니다. **실행 ZIP은 비공개 배포 저장소**에 있으므로 `zzengmo` 계정 또는 이 저장소에 접근 권한이 있는 GitHub 계정으로 로그인해야 합니다. 공개 소스 저장소와 실행 ZIP의 저장소가 다릅니다.
 
 Assets의 **`LogGuard_AI_v2_validated_app.zip`**을 내려받아 **새 폴더**에 압축을 풉니다. GitHub가 자동 제공하는 `Source code (zip)`에는 모델 바이너리가 없으므로 실행 ZIP을 선택하세요. 이 ZIP에는 코드, v1/v2 추론 가중치, 보정 정책, 평가 결과, 메인 노트북, 설명 PDF와 파일별 SHA-256 목록이 들어 있습니다.
 

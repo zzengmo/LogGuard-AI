@@ -1,6 +1,8 @@
 # LogGuard AI 현재 인계
 
-**다른 PC 실행본:** [v2 검증 완료 앱 Release](https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09)의 `LogGuard_AI_v2_validated_app.zip`을 사용한다. 설치·실행은 [RUN_APP_OTHER_PC.md](handoff/RUN_APP_OTHER_PC.md)를 따른다. 이번 사용자 요청은 현재 작업의 GitHub 커밋·push와 실행 ZIP Release 게시를 명시적으로 허용했다.
+**다른 PC 실행본:** [v2 검증 완료 앱 Release](https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09)의 `LogGuard_AI_v2_validated_app.zip`을 사용한다. 설치·실행은 [RUN_APP_OTHER_PC.md](handoff/RUN_APP_OTHER_PC.md)를 따른다. 소스 저장소는 공개이고 모델이 포함된 실행 ZIP은 별도 비공개 저장소에 게시한다. 이번 사용자 요청은 현재 작업의 GitHub 커밋·push와 다른 PC 실행 배포를 명시적으로 허용했다.
+
+공개 저장소에 학습 산출물을 게시하는 동작은 자동 승인 검토에서 거부되었다. 공개 게시 권한을 추정하지 않고 비공개 `zzengmo/LogGuard-AI-Releases`를 만들었다. 이 저장소에 권한이 있는 계정으로 로그인해야 실행 ZIP을 받을 수 있다. 기존 소스 저장소의 공개 설정은 변경하지 않았다.
 
 ## 최신: 사용자 v2 학습 완료, 오탐 분석·외부 평가·앱 연결 완료
 

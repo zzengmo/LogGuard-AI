@@ -58,6 +58,8 @@
   "default_app_model": "v2",
   "app_version_switching": true,
   "local_app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
-  "github_app_release": "https://github.com/zzengmo/LogGuard-AI/releases/tag/v2-validated-app-2026-12-09",
-  "github_publication_verification": "handoff/app_release.json is recorded after server-side upload verification"
+  "github_app_release": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09",
+  "github_publication_verification": "handoff/app_release.json is recorded after server-side upload verification",
+  "github_runtime_repository": "https://github.com/zzengmo/LogGuard-AI-Releases",
+  "runtime_release_private": true
 }
