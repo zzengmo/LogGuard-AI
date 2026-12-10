@@ -1,0 +1,24 @@
+{
+  "slides": 17,
+  "full_cache_rows_audited": 14640624,
+  "columns_documented": 17,
+  "count_totals_reconciled": true,
+  "daily_chart_matches_full_audit": true,
+  "pdf_fonts": [
+    "Pretendard-Bold",
+    "Pretendard-Regular"
+  ],
+  "embedded_font_parts": [
+    "ppt/fonts/font2.fntdata",
+    "ppt/fonts/font1.fntdata"
+  ],
+  "native_text_overflows": [],
+  "offslide_shapes": [],
+  "out_of_page_pdf_text": [],
+  "previous_presentations_preserved": true,
+  "frozen_models_and_policies_preserved": true,
+  "training_performed": false,
+  "inference_performed": false,
+  "visually_reviewed": true,
+  "review_scope": "All 17 PDF pages via contact sheets; full-size column dictionaries, missingness bars/heatmap and count appendix; no clipping, overlap or missing glyphs."
+}

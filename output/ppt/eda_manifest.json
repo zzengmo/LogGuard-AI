@@ -1,0 +1,42 @@
+{
+  "slides": 17,
+  "main_slides": 15,
+  "appendix_slides": 2,
+  "covered_columns": [
+    "uid",
+    "timestamp",
+    "host",
+    "channel",
+    "provider",
+    "event_code",
+    "level",
+    "process_name",
+    "parent_name",
+    "command",
+    "message",
+    "parent_command",
+    "entity",
+    "parent_entity",
+    "pid_present",
+    "args_count",
+    "label"
+  ],
+  "audit_rows": 14640624,
+  "historical_duplicates_removed": 89246,
+  "current_uid_duplicates": 0,
+  "scope": "DEDALE labelled two-host extracted raw cache; all rows; post-extraction stage",
+  "font": "Pretendard",
+  "training_performed": false,
+  "inference_performed": false,
+  "frozen_artifacts_preserved": true,
+  "older_presentations_preserved": true,
+  "visually_reviewed": true,
+  "sources": [
+    "outputs/presentation_eda/summary.json",
+    "outputs/presentation_eda/column_quality.csv",
+    "outputs/presentation_eda/column_dictionary.csv"
+  ],
+  "new_generated_images": false,
+  "design": "Native tables, exact-count bars, conditional missingness heatmap and editable daily chart; open layout.",
+  "review_scope": "All 17 PDF pages via contact sheets; full-size column dictionaries, missingness bars/heatmap and count appendix; no clipping, overlap or missing glyphs."
+}

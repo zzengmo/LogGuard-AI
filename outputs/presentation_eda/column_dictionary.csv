@@ -1,0 +1,18 @@
+﻿column,dtype,meaning_ko,use_ko,example_or_range,missing_rows,missing_rate
+uid,string,이벤트를 구분하는 키,중복·기록 연결,키 일부,0,0.0
+timestamp,string,이벤트 발생 시각(UTC),시간 분할·순서,UTC 시각,0,0.0
+host,string,기록이 발생한 컴퓨터,동일 호스트 문맥,Host A,0,0.0
+channel,string,Windows 로그 채널,v2 범주 입력,Sysmon/Operational,0,0.0
+provider,string,이벤트를 남긴 제공자,v2 범주 입력,Microsoft-Windows-Sysmon,0,0.0
+event_code,string,제공자 안의 이벤트 번호,v2 범주 입력,1,0,0.0
+level,string,로그의 심각도 수준,v2 범주 입력,information,0,0.0
+process_name,string,현재 실행 프로그램 이름,실행 이미지 보조 관측,svchost.exe,3292961,0.2249194433242736
+parent_name,string,현재 프로그램을 실행한 부모,부모 텍스트 관측,services.exe,14568839,0.9950968619916748
+command,string,현재 프로그램의 실행 명령,명령 텍스트의 출처,실제 예시에서 발췌,14547645,0.9936492460977072
+message,string,이벤트의 원문 메시지,v2 필드 재추출의 원문,"최대 6,000자 저장",0,0.0
+parent_command,string,부모 프로그램의 실행 명령,부모 텍스트 관측,관측값 / 빈 문자열,14568839,0.9950968619916748
+entity,string,현재 프로세스의 식별자,프로세스 관계 연결,<guid>,3271767,0.2234718274303062
+parent_entity,string,부모 프로세스의 식별자,부모 관계 연결,<guid>,14568839,0.9950968619916748
+pid_present,int64,프로세스 ID의 관측 여부,캐시 보조 값(0/1),1,0,0.0
+args_count,double,실행 명령의 인자 수,캐시 보조 수치,4.0,0,0.0
+label,int64,제공 목록으로 연결한 표시,학습 목표·입력과 분리,0 / 1 / 2,0,0.0

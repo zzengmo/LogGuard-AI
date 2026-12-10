@@ -1,0 +1,30 @@
+{
+  "archive": "dist\\LogGuard_AI_EDA_review.zip",
+  "bytes": 2815781,
+  "sha256": "262d253819867ad61c7277510e2612e575b45e9bf7a10d68c124a1bff4891889",
+  "members": 19,
+  "artifacts": {
+    "output\\ppt\\LogGuard_AI_EDA_사용안내.txt": "2399696ab818594e3d3582741786c5ceca927f0328f95329da3552e795607652",
+    "output\\ppt\\LogGuard_AI_EDA_컬럼_품질_상세.pptx": "257c32be2779c8d342943aa95dceee3325110e8d5858441648743df884325f02",
+    "output\\ppt\\LogGuard_AI_EDA_컬럼_품질_상세.pdf": "574d87d06beca354651b093aed0e75882ad3846dfc187022ebdd459ab6ffef25",
+    "outputs\\presentation_eda\\column_dictionary.csv": "9985eb3235e370f79439e4ee7f9719865844e65d15dcf0e30cfc23166da683f8",
+    "outputs\\presentation_eda\\column_quality.csv": "878db1187a6a620cebe0f2f320e61da0d412b6b812359ce4adcaa3c857972c67",
+    "outputs\\presentation_eda\\event_distribution.csv": "b7454f72fe9b257ba52fa668f875e094674a776d8fdc6c359174535c52ffb06a",
+    "outputs\\presentation_eda\\host_label_counts.csv": "f1cdc5c9779b8aaa53b8b159cf349fe1c179fa49bf0a8ca64aa5976ff83e9372",
+    "outputs\\presentation_eda\\daily_counts.csv": "cd32bbaa6c340c006fa85e502ec6739871c41ff98a10864cb8a4db958b7d2733",
+    "outputs\\presentation_eda\\text_length_histogram.csv": "f6e9e7690d346ad9d7477d3c8976c8c17e63aa039a01e18b28854653cf7f5824",
+    "outputs\\presentation_eda\\summary.json": "8eb1c3ab4787949712bea2176704dcaba4754c28ba44fcefd6584d507f0a4328",
+    "outputs\\presentation_eda\\public_safe_display_examples.json": "d6310de86d5c781e844d64d790a8f87171467c914ba875051a67ac85ffa6e077",
+    "tools\\audit_presentation_eda.py": "d38ccacff2e78ddceba9bc1c2b2344e74f0c30f26e0912284e747d65465d1613",
+    "output\\ppt\\eda_manifest.json": "d21f6dce1bab5aaaf362cedeea62cb069f1ade8eba4d7a2d8156a172e327def9",
+    "output\\ppt\\eda_content_validation.json": "99ed60ca1e15a3f2e426e0dbcc73d7dd90849dff6b88c3e440a79132ba70f779",
+    "output\\ppt\\eda_native_validation.json": "f6d4f37ae6ca7578c8bb6367eaa280b9100c7be72f4662dfdad5ca6a5c873bac",
+    "work\\ppt_talk\\fonts\\Pretendard-Regular.ttf": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+    "work\\ppt_talk\\fonts\\Pretendard-Bold.ttf": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985",
+    "work\\ppt_talk\\fonts\\LICENSE.txt": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e",
+    "work\\ppt_talk\\fonts\\font_source.json": "92e6a8bc0115541640aff6c150b3a0fc0ff7935473a7aeecfdd6669051a5be2f"
+  },
+  "zip_crc_and_member_hashes_verified": true,
+  "visually_reviewed": true,
+  "training_performed": false
+}
