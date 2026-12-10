@@ -1,5 +1,13 @@
 # LogGuard AI
 
+## 실시간 감시 결과물
+
+**`LogGuard_AI_실시간감시.cmd`를 더블클릭**하면 Windows 로그를 자동 감시하는 새 화면이 열립니다. 새 PC는 모델 포함 `dist/LogGuard_AI_realtime_app.zip`을 풀고 `LogGuard_AI_설치.cmd`부터 실행하세요. [실시간 프로그램 사용법](handoff/REALTIME_APP.md).
+
+관측된 프로그램·경로·명령·과거 프로세스 기록, 채널별 권한/설치 상태, 화면 경보와 Windows 알림 도우미를 제공합니다. `work/monitor_v2`에 개인 기록을 분리하며, 로그 명령 실행·차단·설정 변경은 하지 않습니다. 창을 닫아도 감시하며 **프로그램 종료**로 중단합니다. 기존 모델·입력·임계값·외부 지표(27.29% / FPR 4.24%)를 보존했습니다. Windows 팝업은 OS 설정에 따라 생략될 수 있고 화면 경보는 남습니다. 실제 검사 근거는 `outputs/realtime/`입니다.
+
+아래는 기존 팀 통합 설명서와 이전 검토 앱의 사용 기록입니다.
+
 ## 최종 팀 통합본 — 추가 학습 없음
 
 **최신 설명서:** [프로젝트 종합 상세 PDF](output/pdf/LogGuard_AI_최종통합_설명서.pdf) — 43쪽, 17장·63절. **최신 로컬 실행 묶음:** `dist/LogGuard_AI_final_team_app.zip`.

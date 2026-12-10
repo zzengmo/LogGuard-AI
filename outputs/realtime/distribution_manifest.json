@@ -1,0 +1,11 @@
+{
+  "archive": "dist/LogGuard_AI_realtime_app.zip",
+  "bytes": 3489766,
+  "sha256": "fa6c05831fe7f6ed0bd182738ca619eff8d263f3cbb4c7a5d110b06e5fd93bdf",
+  "file_count": 55,
+  "all_member_hashes_verified": true,
+  "clean_copy_cpu_verified": true,
+  "contains_model_weights": true,
+  "personal_logs_included": false,
+  "external_upload": false
+}

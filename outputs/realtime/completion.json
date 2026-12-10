@@ -1,0 +1,22 @@
+{
+  "state": "realtime_app_validated",
+  "date_kst": "2026-12-10",
+  "model": "v2",
+  "python_tests": 16,
+  "browser_checks": 12,
+  "models_and_thresholds_preserved": true,
+  "training_performed": false,
+  "live_collection_verified": true,
+  "native_helper_and_submission_verified": true,
+  "native_popup_display_confirmed": false,
+  "all_private_logs_stay_under_work": true,
+  "read_only_collection": true,
+  "notebook_old_cells_preserved": 76,
+  "new_definition_cells_executed": 6,
+  "archive": "dist/LogGuard_AI_realtime_app.zip",
+  "distribution_validation": "outputs/realtime/distribution_validation.json",
+  "frozen_hashes_checked": 13,
+  "external_recall_unchanged": 0.27291956245845167,
+  "external_fpr_unchanged": 0.042382946802525474,
+  "publication": "local only; existing GitHub releases preserved"
+}

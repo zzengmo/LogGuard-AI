@@ -1,0 +1,14 @@
+{
+  "all_passed": true,
+  "method": "uv pip install --dry-run --reinstall --torch-backend cpu",
+  "python": "3.12",
+  "requirement_file": "requirements-monitor.txt",
+  "packages_resolved": 21,
+  "environment_changed": false,
+  "network_indexes": [
+    "https://pypi.org/simple",
+    "https://download.pytorch.org/whl/cpu"
+  ],
+  "torch": "2.15.0+cpu",
+  "training_performed": false
+}

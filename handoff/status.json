@@ -1,7 +1,7 @@
 {
   "date_kst": "2026-12-10",
-  "state": "final_no_retraining_integration_validated",
-  "latest_user_request": "Finalize the three-person project without additional training; preserve learned predictions and integrate review/grouping features.",
+  "state": "realtime_app_validated",
+  "latest_user_request": "Build an actual real-time Windows log monitoring application.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -32,7 +32,7 @@
   "full_notebook_execution_complete": true,
   "full_report_complete": true,
   "existing_pdf": "current full-data and research/application report",
-  "next_stage": "Use start.ps1, final PDF and local final team app bundle; no new training.",
+  "next_stage": "Use real-time monitor; no new training authorized.",
   "checkpoint": "work/full/features/checkpoint.joblib",
   "active_sessions": {},
   "restore_instructions": "handoff/RUN_APP_OTHER_PC.md",
@@ -71,5 +71,10 @@
   "final_pdf_pages": 43,
   "final_pdf_sections": 63,
   "detailed_report_manifest": "outputs/final/detailed_report_manifest.json",
-  "summary_pdf": "output/pdf/LogGuard_AI_최종통합_요약본.pdf"
+  "summary_pdf": "output/pdf/LogGuard_AI_최종통합_요약본.pdf",
+  "realtime_app": "LogGuard_AI_실시간감시.cmd",
+  "realtime_usage": "handoff/REALTIME_APP.md",
+  "realtime_validation": "outputs/realtime/completion.json",
+  "realtime_archive": "dist/LogGuard_AI_realtime_app.zip",
+  "realtime_published_to_github": false
 }

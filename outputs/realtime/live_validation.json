@@ -1,0 +1,39 @@
+{
+  "all_passed": true,
+  "native": {
+    "helper_connected": true,
+    "api_submitted": 1,
+    "balloon_shown_callbacks": 0,
+    "model_alert_count_unchanged": true,
+    "claim_user_saw_popup": false,
+    "test_message_only": true
+  },
+  "model_ready": true,
+  "live_rows_analyzed": 20,
+  "live_model_alarms": 0,
+  "readable_channels": 1,
+  "channels": [
+    {
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "state": "missing",
+      "error_code": 15007
+    },
+    {
+      "channel": "Security",
+      "state": "denied",
+      "error_code": 5
+    },
+    {
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "state": "ready",
+      "error_code": null
+    }
+  ],
+  "pause_resume_verified": true,
+  "live_and_replay_separate": true,
+  "cursor_committed_after_storage": true,
+  "errors": [],
+  "private_contents_exported": false,
+  "training_performed": false,
+  "audit_policy_changed": false
+}

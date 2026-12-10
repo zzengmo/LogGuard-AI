@@ -1,0 +1,46 @@
+{
+  "channels": [
+    {
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "available": false,
+      "enabled": null,
+      "error": "채널이 설치되어 있지 않습니다.",
+      "error_code": 15007,
+      "reset": false,
+      "truncated": false,
+      "latest_record": 0,
+      "read_rows": 0,
+      "state": "missing",
+      "poll_ms": 0.0
+    },
+    {
+      "channel": "Security",
+      "available": false,
+      "enabled": true,
+      "error": "읽기 권한이 부족합니다. 관리자 권한 실행을 확인하세요.",
+      "error_code": 5,
+      "reset": false,
+      "truncated": false,
+      "latest_record": 0,
+      "read_rows": 0,
+      "state": "denied",
+      "poll_ms": 0.0
+    },
+    {
+      "channel": "Microsoft-Windows-PowerShell/Operational",
+      "available": true,
+      "enabled": true,
+      "error": null,
+      "error_code": null,
+      "reset": false,
+      "truncated": false,
+      "latest_record": 18007,
+      "read_rows": 3,
+      "state": "ready",
+      "poll_ms": 47.0
+    }
+  ],
+  "rows_read": 3,
+  "read_only": true,
+  "raw_values_exported": false
+}

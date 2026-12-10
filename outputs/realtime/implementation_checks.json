@@ -1,0 +1,11 @@
+{
+  "all_passed": true,
+  "tests": 16,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 11.35,
+  "frozen_v2_scores_bit_exact": true,
+  "training_performed": false,
+  "live_collection_started": false,
+  "private_contents_exported": false
+}
