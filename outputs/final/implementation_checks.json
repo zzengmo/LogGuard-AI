@@ -1,0 +1,9 @@
+{
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "training_performed": false,
+  "fixed_score_parity_checked": true,
+  "process_evidence_and_window_grouping_checked": true
+}

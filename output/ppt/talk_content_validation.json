@@ -1,0 +1,71 @@
+{
+  "slides": 19,
+  "main_slides": 17,
+  "script_pages": 8,
+  "speaker_seconds": {
+    "1": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300
+  },
+  "all_editable_text_font": "Pretendard",
+  "pdf_fonts": {
+    "slides": [
+      "Pretendard-Bold",
+      "Pretendard-Regular"
+    ],
+    "script": [
+      "Pretendard-Bold",
+      "Pretendard-Regular"
+    ]
+  },
+  "embedded_font_parts": [
+    "ppt/fonts/font2.fntdata",
+    "ppt/fonts/font1.fntdata"
+  ],
+  "outside_slide_shapes": [],
+  "pdf_text_outside_page": [],
+  "saved_loss_chart_matches_audit": true,
+  "native_text_overflows": [],
+  "frozen_models_and_policies_preserved": true,
+  "older_presentations_preserved": true,
+  "visually_reviewed": true,
+  "visual_review_scope": {
+    "slide_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "script_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "methods": [
+      "all-page rendered contact sheets",
+      "full-resolution dense pages and final demo layout"
+    ],
+    "finding": "No text clipping; the app crop and step cards are separated; chart scales and labels match saved values."
+  }
+}

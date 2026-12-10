@@ -1,0 +1,29 @@
+{
+  "archive": "dist\\LogGuard_AI_visual_detail_presentation.zip",
+  "bytes": 15645600,
+  "sha256": "7f9c4ab907cebb2517cdd9757b84b90d2fa372915aa7ac257a8d76fdfad81d1f",
+  "members": 18,
+  "artifacts": {
+    "output\\ppt\\LogGuard_AI_시각화강화판_사용안내.txt": "7daf0ec6e6eabbeb9250f5b88ffa5821cef8b2c1b2472ca9bf2937c8f416c819",
+    "output\\ppt\\LogGuard_AI_데이터_전처리_모델_상세.pptx": "57799bfb39ceb35c148f27d9306a598a148dc90f8b69c4bddf2b3c72a5f89386",
+    "output\\ppt\\LogGuard_AI_데이터_전처리_모델_상세.pdf": "e78f7eb52a1c45e4de557c582992d8ae4be3a3a935234c247ad6e273c5ec5941",
+    "output\\ppt\\LogGuard_AI_20분_시각화강화_전체.pptx": "8495afcc19dbc6d21d99af6fe8f8b78b5fafb2d4c99974534e3d60a3eb75872b",
+    "output\\ppt\\LogGuard_AI_20분_시각화강화_전체.pdf": "6a68cea1d8b123ec70a54c1cd52d68883e777876cc7aa09e615ce5248b9494a1",
+    "output\\ppt\\visual_assets\\logstream.png": "97963904fc0ca912c8f73948098609973b1a40742b7f935f393ae8755c0462ad",
+    "output\\ppt\\visual_assets\\normalization.png": "3ae7e5a308c08897a6af199e889fd5c0f7ba21b738fe3553d7c7facae0655c21",
+    "output\\ppt\\visual_assets\\prompts.json": "fc9a077ca67e0440fe1afb661a3aeb191d4605d6f49151890fec9b5918c3fb69",
+    "output\\ppt\\visual_assets\\prompt_summary.txt": "956a510a2b2d4a84cff7e2fde3cf16b12594a5835ff9fc467a54862eceb12af7",
+    "output\\ppt\\visual_assets\\representation.png": "8442cc4ba6014a42f1f6b18bf39be9e3dd1a619118c8fa42fc646d15f8831537",
+    "work\\ppt_talk\\fonts\\Pretendard-Regular.ttf": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+    "work\\ppt_talk\\fonts\\Pretendard-Bold.ttf": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985",
+    "work\\ppt_talk\\fonts\\LICENSE.txt": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e",
+    "work\\ppt_talk\\fonts\\font_source.json": "92e6a8bc0115541640aff6c150b3a0fc0ff7935473a7aeecfdd6669051a5be2f",
+    "output\\ppt\\visual_content_validation.json": "0fb92767d04514c363f7530198ab0f322ccb6846f3139319841b7458348ec7c6",
+    "output\\ppt\\visual_detail_manifest.json": "b98c8de3e7b04cec5ed44fbf1dd173d1737525854bb1a2a634708772e042bb3e",
+    "output\\ppt\\visual_detail_native_validation.json": "df73a4c4fd5148ea719cf5a3db6df98c34357729ed439147b816d3f58ea80677",
+    "output\\ppt\\visual_full_native_validation.json": "397eb58ebb3dd734be49e5d8e3261515c8c0104fd0d696940decc2673b930870"
+  },
+  "archive_crc_and_hashes_verified": true,
+  "visually_reviewed": true,
+  "training_performed": false
+}

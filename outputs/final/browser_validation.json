@@ -1,0 +1,18 @@
+{
+  "all_passed": true,
+  "checks": [
+    "default_frozen_v2",
+    "unchanged_three_row_inference",
+    "five_minute_summary_preserves_alerts",
+    "window_event_drilldown",
+    "related_process_evidence_without_unrelated_process",
+    "separate_v1_records",
+    "v2_records_restored",
+    "external_limits_still_visible",
+    "mobile_no_overflow"
+  ],
+  "javascript_errors": [],
+  "synthetic_data_only": true,
+  "live_collection_started": false,
+  "training_performed": false
+}

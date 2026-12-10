@@ -1,0 +1,36 @@
+{
+  "detail": {
+    "slides": 20,
+    "pdf_fonts": [
+      "Pretendard-Bold",
+      "Pretendard-Regular"
+    ],
+    "embedded_font_parts": [
+      "ppt/fonts/font2.fntdata",
+      "ppt/fonts/font1.fntdata"
+    ],
+    "native_text_overflows": [],
+    "offslide_shapes": [],
+    "empty_notes": [],
+    "pdf_outside_text": []
+  },
+  "full": {
+    "slides": 31,
+    "pdf_fonts": [
+      "Pretendard-Bold",
+      "Pretendard-Regular"
+    ],
+    "embedded_font_parts": [
+      "ppt/fonts/font1.fntdata",
+      "ppt/fonts/font2.fntdata"
+    ],
+    "native_text_overflows": [],
+    "offslide_shapes": [],
+    "empty_notes": [],
+    "pdf_outside_text": []
+  },
+  "frozen_artifacts_preserved": true,
+  "older_presentations_preserved": true,
+  "visually_reviewed": true,
+  "review_scope": "All 20 detail pages; integrated overview/results/appendices and section transitions; full-size donut, masking, attention, model overview and table."
+}

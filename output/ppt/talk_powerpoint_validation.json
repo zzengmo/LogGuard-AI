@@ -1,0 +1,49 @@
+{
+  "rendering_engine": "Microsoft PowerPoint",
+  "slide_count": 19,
+  "native_text_overflows": [],
+  "source_opened_read_only": true,
+  "fonts_embedded_requested": true,
+  "font_family": "Pretendard",
+  "training_performed": false,
+  "inference_during_export": false,
+  "visually_reviewed": true,
+  "visual_review_scope": {
+    "slide_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "script_pdf_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "methods": [
+      "all-page rendered contact sheets",
+      "full-resolution dense pages and final demo layout"
+    ],
+    "finding": "No text clipping; the app crop and step cards are separated; chart scales and labels match saved values."
+  }
+}

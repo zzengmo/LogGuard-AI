@@ -1,0 +1,28 @@
+{
+  "archive": "dist\\LogGuard_AI_20min_presentation.zip",
+  "archive_sha256": "631734ef8003a3faa1a465481a5a014faefd57219156f6c3983b2e65e0e6238e",
+  "archive_bytes": 4438045,
+  "file_count": 16,
+  "artifacts": {
+    "output\\ppt\\LogGuard_AI_20분_4인_발표.pptx": "d602f4f5db416bee244ccd28b7c5cc8b9a0a63c969aa2181d01d6626e5faf6c9",
+    "output\\ppt\\LogGuard_AI_20분_4인_미리보기.pdf": "732c3766f317602437455e086c1dd9a369043ba16aedf87220774082b00ad01d",
+    "output\\ppt\\LogGuard_AI_20분_발표대본.pdf": "ad7d46b50048e603c2d99b61e42b47c7f31cf10f521583461d4bccdf4489e938",
+    "output\\ppt\\LogGuard_AI_20분_발표대본.txt": "2575f58512c215674485e501b6b0ae3640217c5f3e4b97df80b204dd0d7cf9ce",
+    "output\\ppt\\LogGuard_AI_발표자료_사용안내.txt": "2abb3c56ccfac7a78d7ce570d33abf76a921ab1de3592f3f8d9b79a5dd62d2d3",
+    "work\\ppt_talk\\fonts\\Pretendard-Regular.ttf": "6d0af5258997aec7354a6e340fc2325ba321c410ca48b3af858c8c3d6e92a324",
+    "work\\ppt_talk\\fonts\\Pretendard-Bold.ttf": "c16b88c670d23e83fa1170c954cbc4822d3b8dad3c3cde15d798a94b43d97985",
+    "work\\ppt_talk\\fonts\\LICENSE.txt": "b04538c9abec39a3db75108cf0af0fd9c77032fe8aa2cf38345b4d250e98e38e",
+    "work\\ppt_talk\\fonts\\font_source.json": "92e6a8bc0115541640aff6c150b3a0fc0ff7935473a7aeecfdd6669051a5be2f",
+    "work\\ppt_talk\\demo\\public-detail.png": "e9f31c8dee1998a5739a452e5be6d4491b15bd5c55cd5ae125bcb37fccbc9a60",
+    "work\\ppt_talk\\demo\\public-overview.png": "335425725983c6edf0198b38c7eaf5b790071e13a88e7c3274176c55532aabab",
+    "work\\ppt_talk\\demo\\public-windows.png": "5099e077e207d8db93787cb7aaaeb1e80f06a3bddaecab9e6e2182316a499c44",
+    "work\\ppt_talk\\demo\\capture_manifest.json": "72d1fdb081c3a49dd3ae24df60bdb8563c36f11e487aaefa73115d54ac01f6d6",
+    "output\\ppt\\talk_manifest.json": "44a2b393b2292a3db1feef8d7ad6fcd3ee6920387eff10acfb6814742f087728",
+    "output\\ppt\\talk_content_validation.json": "36b75aa4a5e538cc8b167125c51f848c354bd8cf708c4cc02b94f3dbd9c9cc36",
+    "output\\ppt\\talk_powerpoint_validation.json": "20e8d0e096b89572d525415aeb215db796eae26090aebd109896c58d0b16944a"
+  },
+  "no_model_weights_or_private_logs": true,
+  "zip_crc_and_member_hashes_verified": true,
+  "visually_reviewed": true,
+  "training_performed": false
+}

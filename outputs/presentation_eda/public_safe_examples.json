@@ -1,0 +1,63 @@
+{
+  "source": "public DEDALE extracted cache",
+  "sanitization": "Host aliases; UID prefix; raw message/command/GUID values not exported",
+  "examples": [
+    {
+      "uid": "f4daeef0ff17…",
+      "timestamp": "2024-12-23T08:04:23.839Z",
+      "host": "Host A",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "provider": "Microsoft-Windows-Sysmon",
+      "event_code": "1",
+      "level": "information",
+      "process_name": "svchost.exe",
+      "parent_name": "services.exe",
+      "pid_present": 1,
+      "args_count": 4.0,
+      "label": 0,
+      "command": "<observed>",
+      "message": "<observed>",
+      "parent_command": "<observed>",
+      "entity": "<observed>",
+      "parent_entity": "<observed>"
+    },
+    {
+      "uid": "10f3f5db68bf…",
+      "timestamp": "2024-12-23T08:04:23.853Z",
+      "host": "Host A",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "provider": "Microsoft-Windows-Sysmon",
+      "event_code": "7",
+      "level": "information",
+      "process_name": "svchost.exe",
+      "parent_name": "",
+      "pid_present": 1,
+      "args_count": 0.0,
+      "label": 0,
+      "command": "<empty>",
+      "message": "<observed>",
+      "parent_command": "<empty>",
+      "entity": "<observed>",
+      "parent_entity": "<empty>"
+    },
+    {
+      "uid": "f74ce7c3faaf…",
+      "timestamp": "2024-12-23T08:04:23.869Z",
+      "host": "Host A",
+      "channel": "Microsoft-Windows-Sysmon/Operational",
+      "provider": "Microsoft-Windows-Sysmon",
+      "event_code": "7",
+      "level": "information",
+      "process_name": "svchost.exe",
+      "parent_name": "",
+      "pid_present": 1,
+      "args_count": 0.0,
+      "label": 0,
+      "command": "<empty>",
+      "message": "<observed>",
+      "parent_command": "<empty>",
+      "entity": "<observed>",
+      "parent_entity": "<empty>"
+    }
+  ]
+}

@@ -1,5 +1,26 @@
 # LogGuard AI
 
+## 최종 팀 통합본 — 추가 학습 없음
+
+**최신 설명서:** [프로젝트 종합 상세 PDF](output/pdf/LogGuard_AI_최종통합_설명서.pdf) — 43쪽, 17장·63절. **최신 로컬 실행 묶음:** `dist/LogGuard_AI_final_team_app.zip`.
+
+데이터·라벨·전처리, v1/v2 NLP 구조와 문맥, 사용자 학습·보정, 내부/외부 결과, 오탐·미탐 분석, 세 팀원 코드의 채택 근거, 수집·저장·사용법, 발표 질의응답과 용어를 설명합니다. 기존 18쪽 문서는 [통합 요약본](output/pdf/LogGuard_AI_최종통합_요약본.pdf)으로 보존했습니다. 상세판 생성은 `tools/build_project_report.py`, 근거 목록은 `outputs/final/detailed_report_manifest.json`입니다. 문서 보강으로 모델과 탐지 지표가 바뀌지는 않았습니다.
+
+사용자 v2를 탐지 기반으로 유지하고, 서우상 코드의 프로세스별 과거 문맥 설계를 **검토용 근거 연결**에, 김형민 코드의 호스트별 구간 설계를 **UTC 5분 요약**에 반영했습니다. 세 가중치를 합치거나 새 모델을 학습하지 않았습니다. 기존 v1/v2 점수·임계값·경보는 보존했습니다.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+# http://127.0.0.1:8765
+```
+
+- **전체 이벤트 / 사건 상세:** 같은 출처·호스트에서 이전 10분의 동일·부모·자식 프로세스 기록을 확인합니다. 식별자가 없으면 프로그램 이름만으로 연결하지 않습니다.
+- **5분 구간:** 모든 정상·경보 이벤트를 출처·호스트별 UTC 구간으로 모아 봅니다. 구간 수 감소를 오탐률 감소로 해석하지 않습니다.
+- **연구 결과:** 고정 외부 성능과 최종 PDF를 확인합니다. v2 외부 탐지율 **27.29%**, 실제 FPR **4.24%**는 기존 값 그대로입니다.
+
+Python 검사 22개·실제 브라우저 검사 9개 통과. 메인 노트북의 마지막 **최종 팀 통합** 섹션만 별도 실행했고 기존 66셀의 코드·출력을 보존했습니다. 새 PC에서는 [실행 안내](handoff/RUN_APP_OTHER_PC.md)를 따릅니다. 이전 GitHub Release는 이번 로컬 최종 묶음과 다른 버전입니다.
+
+근거: [통합 범위](outputs/final/integration_summary.json), [모델 동결](outputs/final/frozen_artifacts.json), [팀 코드 감사](outputs/final/team_audit.json). 아래는 기존 v2 학습·외부 검증의 보존 기록입니다.
+
 **다른 PC에서 바로 사용:** [검증 완료 실행 ZIP 받기](https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09) → 새 폴더에 압축 해제 → `setup.ps1` → `start.ps1`. [자세한 실행 순서](handoff/RUN_APP_OTHER_PC.md)를 따르세요. 학습된 모델이 포함되어 원본 데이터나 재학습 없이 CPU로 실행할 수 있습니다. **실행 ZIP은 별도 비공개 배포 저장소에 있으므로 접근 권한이 있는 GitHub 계정으로 로그인하세요.**
 
 > **최신: v2 학습 후 오탐 분석·미학습 외부 평가·앱 연결을 완료했습니다.** 사용자가 학습한 가중치를 그대로 사용했습니다. 앱은 기본 v2이며 화면에서 v1으로 전환할 수 있습니다.

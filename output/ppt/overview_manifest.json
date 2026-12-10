@@ -1,0 +1,61 @@
+{
+  "presentation": "output/ppt/LogGuard_AI_개요_발표자료.pptx",
+  "slides": 8,
+  "scope": "cover, contents, overview only",
+  "source_template_sha256": "ca276bec1de95f5b593caa97544b3030a985ce72834f2dc8bfaccc3a8a4c29f4",
+  "source_template_unchanged": true,
+  "training_performed": false,
+  "models_and_thresholds_unchanged": true,
+  "windows_notifications_status": "proposed, not yet implemented",
+  "schedule": "2026-12-04 to 2026-12-14; proposed presentation plan, not audited actual history",
+  "case": "NIKKE launcher compromise; application debug.log; not an evaluated Windows-model test",
+  "sources": [
+    {
+      "label": "MotherSphere · NIKKE PC launcher compromise",
+      "url": "https://gist.github.com/MotherSphere/d6c049a09ba8ac3085c51ee9df24a4e5",
+      "scope": "Launcher debug.log indicator; independent researcher analysis; November 2026."
+    },
+    {
+      "label": "BleepingComputer · 2026.11.04",
+      "url": "https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/",
+      "scope": "Corroborating reporting and distinction between agent execution and DLL loading."
+    },
+    {
+      "label": "Malwarebytes · 2026.11.05",
+      "url": "https://www.malwarebytes.com/blog/news/2026/11/nikke-pc-launcher-compromise-put-players-passwords-and-personal-files-at-risk",
+      "scope": "Supply-chain context and securing accounts from a clean device."
+    }
+  ],
+  "editable_text_and_diagrams": true,
+  "technology_icons": "original editable role pictograms, not vendor logos",
+  "slide_titles": [
+    "표지",
+    "목차",
+    "주제 선정",
+    "실제 사례",
+    "프로젝트 설명",
+    "일정표",
+    "개발 프로세스",
+    "사용 기술"
+  ],
+  "pptx_sha256": "e3627a5039bcd9ecb775457651c5816657977ba10aa47ad898e2e1a53db2e66a",
+  "validation": "Microsoft PowerPoint rendering, 8-slide visual review, notes/source links, native text bounds and 8-page PDF checks passed",
+  "visually_reviewed": true,
+  "files": [
+    {
+      "path": "output/ppt/LogGuard_AI_개요_미리보기.pdf",
+      "bytes": 364784,
+      "sha256": "461b448b6b5306a180e15975386d208f6bad246353b8b6d1110c99e12e2f9f01"
+    },
+    {
+      "path": "output/ppt/LogGuard_AI_개요_발표자료.pptx",
+      "bytes": 1180836,
+      "sha256": "e3627a5039bcd9ecb775457651c5816657977ba10aa47ad898e2e1a53db2e66a"
+    },
+    {
+      "path": "output/ppt/LogGuard_AI_사용기술.png",
+      "bytes": 54235,
+      "sha256": "0e52dcac22a5d919442b4d76e265a72ad3b3b82e0c6624c09e8948c939958266"
+    }
+  ]
+}

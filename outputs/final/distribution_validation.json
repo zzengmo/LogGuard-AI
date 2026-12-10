@@ -1,0 +1,17 @@
+{
+  "clean_copy_cpu_verified": true,
+  "runtime_core_sha256": "195423f58c59842937d82cc51220edc5104c8eceb7e997a1b34ec08dfefc59ab",
+  "runtime": {
+    "device": "cpu",
+    "v2_sample_rows": 3,
+    "v2_sample_alerts": 2,
+    "window_preserves_all_alerts": true,
+    "process_review_available": true,
+    "v1_v2_records_preserved": true,
+    "final_pdf_downloaded_over_local_http": true,
+    "training_performed": false,
+    "personal_logs_used": false
+  },
+  "training_performed": false,
+  "source_data_required_for_inference": false
+}

@@ -46,6 +46,13 @@ def handler_for(service,token):
             if path=='/api/posttrain':
                 from app_models import external_review
                 return self.respond(200,external_review())
+            if path=='/api/final':
+                file=ROOT/'outputs/final/integration_summary.json'
+                return self.respond(200,json.loads(file.read_text(encoding='utf-8')) if file.exists() else {})
+            if path=='/reports/final_report.pdf':
+                file=ROOT/'output/pdf/LogGuard_AI_최종통합_설명서.pdf'
+                if file.is_file():return self.respond(200,file.read_bytes(),'application/pdf')
+                return self.respond(404,{'error':'최종 설명서가 아직 없습니다.'})
             if path=='/api/research':
                 result={}
                 for name in ['operational_summary.json','research_complete.json','release_validation.json','nlp_contribution.json']:
@@ -79,6 +86,8 @@ def handler_for(service,token):
                 data=json.loads(self.rfile.read(length) or b'{}')
                 path=urlparse(self.path).path
                 if path=='/api/model':result=service.switch_model(str(data.get('model','')))
+                elif path=='/api/event-review':result=service.review_event(str(data.get('source','')),str(data.get('uid','')))
+                elif path=='/api/window-review':result=service.review_window(str(data.get('source','')),str(data.get('host','')),data.get('bucket'))
                 elif path in {'/api/demo','/api/replay'}:
                     file=ROOT/('outputs/release/demo_replay.jsonl' if path=='/api/replay' else 'outputs/full/demo/harmless_sample.jsonl')
                     events=[json.loads(line) for line in file.read_text(encoding='utf-8').splitlines() if line.strip()]

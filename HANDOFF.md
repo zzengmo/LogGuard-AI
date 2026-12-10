@@ -1,5 +1,21 @@
 # LogGuard AI 현재 인계
 
+## 최신: 추가 학습 없는 최종 팀 통합
+
+2026-12-10. 사용자는 세 구현의 장점을 활용해 **추가 학습 없이** 프로젝트와 PDF를 마무리하기로 했습니다. v2 입력·모델·학습 실행기·가중치·임계값은 보존했습니다. 서우상 모델 파일은 추가 요청하지 않습니다. 제공된 코드의 설계만 참고했고 세 모델의 공통 추론 순위를 확정하지 않았습니다.
+
+- 최신 PDF: `output/pdf/LogGuard_AI_최종통합_설명서.pdf` (43쪽 종합 상세판, 17장·63절). 기존 18쪽은 `LogGuard_AI_최종통합_요약본.pdf`로 보존했습니다.
+- 상세판은 데이터·라벨·입력·NLP·문맥·학습·보정·내부/외부 평가·오류 분석·팀원 코드·앱·재현·발표 질의응답·용어를 연결합니다. `tools/build_project_report.py`가 저장 결과만 읽어 생성하며 학습·모델 추론을 실행하지 않습니다. 제작·페이지 근거는 `outputs/final/detailed_report_manifest.json`, `pdf_validation.json`입니다.
+- 최신 로컬 묶음: `dist/LogGuard_AI_final_team_app.zip`. 기존 v2 GitHub Release와 다른 버전입니다.
+- 새 코드: `tools/full_review.py`. 엄격한 과거·같은 출처/호스트·프로세스 식별자로 검토 근거 연결, 고정 UTC 5분 요약.
+- `full_service.py`, `full_dashboard.py`, 화면에 연결했습니다. 검토 근거를 예측 입력으로 다시 넣지 않으며 원래 경보와 확인 상태를 보존합니다.
+- Python 검사 22개, 실제 Edge 검사 9개 통과. 기능 예시 163행은 독립 공격 성능 평가가 아닙니다.
+- 메인 노트북의 기존 66셀을 보존하고 새 10셀 중 코드 5셀만 학습 없이 실행했습니다.
+
+`outputs/final/`의 검사·동결 해시·통합 범위를 확인하세요. 외부 탐지율 27.29%, 실제 FPR 4.24%를 이번 기능 통합으로 개선했다고 표현하지 않습니다. 모델 구조·입력 변경과 재학습은 별도 사용자 요청이 필요합니다.
+
+이하 내용은 직전 v2 검증·배포 기록입니다.
+
 **다른 PC 실행본:** [v2 검증 완료 앱 Release](https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09)의 `LogGuard_AI_v2_validated_app.zip`을 사용한다. 설치·실행은 [RUN_APP_OTHER_PC.md](handoff/RUN_APP_OTHER_PC.md)를 따른다. 소스 저장소는 공개이고 모델이 포함된 실행 ZIP은 별도 비공개 저장소에 게시한다. 이번 사용자 요청은 현재 작업의 GitHub 커밋·push와 다른 PC 실행 배포를 명시적으로 허용했다.
 
 공개 저장소에 학습 산출물을 게시하는 동작은 자동 승인 검토에서 거부되었다. 공개 게시 권한을 추정하지 않고 비공개 `zzengmo/LogGuard-AI-Releases`를 만들었다. 이 저장소에 권한이 있는 계정으로 로그인해야 실행 ZIP을 받을 수 있다. 기존 소스 저장소의 공개 설정은 변경하지 않았다.

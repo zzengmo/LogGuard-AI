@@ -62,6 +62,8 @@ class LocalService:
           CREATE INDEX IF NOT EXISTS case_signature ON cases(signature,last_seen);
           CREATE INDEX IF NOT EXISTS event_time ON events(timestamp);
         ''')
+        from full_review import ensure_index
+        ensure_index(self.db)
 
     def switch_model(self,version):
         from app_models import available_models,model_info
@@ -148,7 +150,10 @@ class LocalService:
                 payload=json.dumps(row,ensure_ascii=False)
                 cursor=self.db.execute('INSERT OR IGNORE INTO events VALUES(?,?,?,?,?,?,?,?,?)',
                     (uid,source,str(row['timestamp']),row['host'],row['process_name'],int(row['alert']),int(is_late),payload,json.dumps(original,ensure_ascii=False)))
-                if cursor.rowcount and row['alert']: self._case(row,payload)
+                if cursor.rowcount:
+                    from full_review import add_event
+                    add_event(self.db,uid,row,original)
+                    if row['alert']: self._case(row,payload)
 
     def _fresh_detector(self):
         from app_models import make_detector
@@ -208,6 +213,7 @@ class LocalService:
 
     def snapshot(self):
         from app_models import model_info
+        from full_review import window_summary
         with self.lock:
             counts=self.db.execute('SELECT count(*) n,coalesce(sum(alert),0) alerts,coalesce(sum(late),0) late FROM events').fetchone()
             cases=self.db.execute('SELECT count(*) n,coalesce(sum(acknowledged=0),0) open FROM cases').fetchone()
@@ -216,12 +222,21 @@ class LocalService:
             case_rows=[dict(row) for row in self.db.execute('SELECT * FROM cases ORDER BY last_seen DESC LIMIT 100')]
             for row in case_rows: row['sample']=json.loads(row['sample'])
             version=self.model_version
+            windows=window_summary(self.db)
         return {'processed':counts['n'],'alert_events':counts['alerts'],'late_events':counts['late'],
             'cases':cases['n'],'open_cases':cases['open'],'process_coverage':coverage/max(counts['n'],1),
             'events':recent,'case_rows':case_rows,'watching':self.watching,'busy':self.busy,
             'queue':self.jobs.qsize(),'pending_jobs':self.jobs.unfinished_tasks,'activity':self.activity,'channels':self.channels,'last_poll':self.last_poll,
             'errors':list(self.errors),'budget':self.budget,'mode':'consensus' if version=='v1' else 'nlp_context',
-            'model':model_info(version),'last_job':self.last_job}
+            'model':model_info(version),'last_job':self.last_job,'five_minute_windows':windows}
+
+    def review_event(self,source,uid):
+        from full_review import related_events
+        with self.lock:return related_events(self.db,source,uid)
+
+    def review_window(self,source,host,bucket):
+        from full_review import window_events
+        with self.lock:return window_events(self.db,source,host,bucket)
 
     def acknowledge(self,case_id):
         with self.lock,self.db:

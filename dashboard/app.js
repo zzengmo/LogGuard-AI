@@ -26,6 +26,7 @@ function render(){
 }
 function empty(title,body){const div=node('div',undefined,'empty');div.append(node('div','◇','empty-symbol'),node('strong',title),node('p',body));return div;}
 function renderTable(){
+ if(tab==='windows'){renderWindows();return;}
  const area=$('results');area.replaceChildren();const rows=tab==='cases'?state.case_rows||[]:state.events||[];
  if(!rows.length){area.append(empty(tab==='cases'?'아직 확인할 사건이 없습니다.':'분석할 로그를 기다리고 있습니다.',state.processed?'수집 상태와 분석한 이벤트를 함께 확인하세요.':'샘플 분석 또는 JSONL 가져오기로 시작하세요.'));return;}
  const wrap=node('div',undefined,'table-scroll'),table=node('table'),head=node('thead'),tr=node('tr');
@@ -35,8 +36,8 @@ function renderTable(){
  if(item.source==='dataset-replay')row.lastElementChild.textContent='공개자료 재생';row.addEventListener('click',()=>detail(record));row.addEventListener('keydown',event=>{if(event.key==='Enter')detail(record);});body.append(row);}
  table.append(body);wrap.append(table);area.append(wrap);
 }
-function detail(record){const item=tab==='cases'?record.sample:record;const area=$('detail-body');area.replaceChildren();const fields=[['분석 모델',item.model_version||'v1'],['보정 근거',item.calibration_low_support?'해당 행위군의 보정 표본이 적음':'저장한 보정 기준 사용'],['호스트',item.host],['프로세스',item.process_name||'정보 없음'],['관측 시각',date(item.timestamp)],['과거 이벤트',`${item.past_event_count}개`],['부모 문맥',item.parent_context_available?'있음':'없음'],['문맥 상태',item.late_context?'지연 도착 · 별도 문맥':'시각 순서대로 분석']];const grid=node('dl',undefined,'detail-grid');for(const [key,value]of fields){const cell=node('div');cell.append(node('dt',key),node('dd',value));grid.append(cell);}area.append(grid,node('h2','관측된 명령·로그 텍스트'),node('pre',item.text||'텍스트가 없습니다.'));area.append(node('p',`모델 점수 ${Number(item.risk_score).toFixed(3)} · 경보 기준 ${Number(item.threshold).toFixed(3)}. 감염 확률을 의미하지 않습니다.`,'muted'));
- if(tab==='cases'&&!record.acknowledged){const button=node('button','확인 완료로 표시','button primary');button.addEventListener('click',()=>action(button,async()=>{await post('/api/ack',{id:record.id});$('detail').close();toast('사건을 확인 완료로 표시했습니다.');}));area.append(button);}$('detail').showModal();}
+function detail(record){const item=tab==='cases'?record.sample:record;const area=$('detail-body');area.replaceChildren();const fields=[['분석 모델',item.model_version||'v1'],['보정 근거',item.calibration_low_support?'해당 행위군의 보정 표본이 적음':'저장한 보정 기준 사용'],['호스트',item.host],['프로세스',item.process_name||'정보 없음'],['관측 시각',date(item.timestamp)],['모델의 과거 이벤트',`${item.past_event_count}개`],['부모 문맥',item.parent_context_available?'있음':'없음'],['문맥 상태',item.late_context?'지연 도착 · 별도 문맥':'시각 순서대로 분석']];const grid=node('dl',undefined,'detail-grid');for(const [key,value]of fields){const cell=node('div');cell.append(node('dt',key),node('dd',value));grid.append(cell);}area.append(grid,node('h2','관측된 명령·로그 텍스트'),node('pre',item.text||'텍스트가 없습니다.'));area.append(node('p',`모델 점수 ${Number(item.risk_score).toFixed(3)} · 경보 기준 ${Number(item.threshold).toFixed(3)}. 감염 확률을 의미하지 않습니다.`,'muted'));
+ if(tab==='cases'&&!record.acknowledged){const button=node('button','확인 완료로 표시','button primary');button.addEventListener('click',()=>action(button,async()=>{await post('/api/ack',{id:record.id});$('detail').close();toast('사건을 확인 완료로 표시했습니다.');}));area.append(button);}$('detail').showModal();appendReview(area,item);}
 function timeline(){const box=$('timeline');box.replaceChildren();const events=state.events||[];if(!events.length)return;const stamps=events.map(r=>Date.parse(r.timestamp)),start=Math.min(...stamps),stop=Math.max(...stamps),bins=Array.from({length:36},()=>({all:0,alerts:0}));events.forEach((r,i)=>{const k=Math.min(35,Math.floor(36*(stamps[i]-start)/Math.max(stop-start,1)));bins[k].all++;bins[k].alerts+=r.alert?1:0;});const max=Math.max(...bins.map(b=>b.all),1),svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 720 110');svg.setAttribute('preserveAspectRatio','none');bins.forEach((b,i)=>{for(const [count,color]of [[b.all,'#8fb6ac'],[b.alerts,'#c17b61']]){if(!count)continue;const rect=document.createElementNS(svg.namespaceURI,'rect');rect.setAttribute('x',i*20+4);rect.setAttribute('y',110-100*count/max);rect.setAttribute('width',12);rect.setAttribute('height',100*count/max);rect.setAttribute('rx',2);rect.setAttribute('fill',color);svg.append(rect);}});box.append(svg);$('time-start').textContent=date(start/1000);$('time-end').textContent=date(stop/1000);}
 async function refresh(){if(polling)return;polling=true;try{const response=await fetch('/api/status');if(!response.ok)throw Error('대시보드 연결을 확인하세요.');state=await response.json();render();}catch(error){$('activity').textContent='연결 끊김';$('coverage').textContent='대시보드 실행 창을 확인하고 다시 연결하세요.';}finally{polling=false;}}
 async function research(){const response=await fetch('/api/research');const data=await response.json(),summary=data['operational_summary.json'],area=$('research-summary');area.replaceChildren();if(summary){area.append(node('h2','기존 v1 합의 경보의 DEDALE 결과'),node('div',`탐지 ${fmt(summary.TP)}개 · 오탐 ${fmt(summary.FP)}개`,'highlight'),node('p',`재현율 ${(100*summary.recall).toFixed(2)}% · 정밀도 ${(100*summary.precision).toFixed(2)}% · 실제 테스트 오탐률 ${(100*summary.FPR).toFixed(4)}%`),node('p',`기존 메인 모델의 1% 보정 예산 설정(${fmt(summary.original_FP)}개 오탐)과 비교하면 오탐은 ${(100*summary.FP_reduction_vs_original_1pct).toFixed(2)}% 감소했고, 추가 누락은 ${summary.additional_missed_events_vs_original}개입니다. 두 설정의 보정 예산이 달라 운영상 절충으로 해석해야 합니다.`));}
@@ -46,7 +47,7 @@ $('demo').addEventListener('click',()=>action($('demo'),async()=>{await post('/a
 $('replay').addEventListener('click',()=>action($('replay'),async()=>{await post('/api/replay');toast('공개 데이터의 기록을 재생합니다. 기록의 명령은 실행하지 않습니다.');document.querySelector('[data-view="monitor"]').click();}));
 $('watch').addEventListener('click',()=>action($('watch'),async()=>{await post(`/api/watch/${state.watching?'stop':'start'}`);toast(state.watching?'실시간 수집을 중지했습니다.':'로그 채널을 확인하고 수집을 시작합니다.');}));
 $('upload').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>19*1024*1024)throw Error('화면에서는 19MB 이하 파일을 선택하세요. 더 큰 파일은 CLI로 분석할 수 있습니다.');const result=await post('/api/import',{jsonl:await file.text()});toast(`${fmt(result.accepted)}개 이벤트를 분석 대기열에 넣었습니다.`);await refresh();}catch(error){toast(error.message);}finally{event.target.value='';}});
-for(const name of ['cases','events'])$(`tab-${name}`).addEventListener('click',()=>{tab=name;for(const other of ['cases','events']){$(`tab-${other}`).classList.toggle('active',other===name);$(`tab-${other}`).setAttribute('aria-selected',String(other===name));}renderTable();});
+for(const name of ['cases','events','windows'])$(`tab-${name}`).addEventListener('click',()=>{tab=name;for(const other of ['cases','events','windows']){$(`tab-${other}`).classList.toggle('active',other===name);$(`tab-${other}`).setAttribute('aria-selected',String(other===name));}renderTable();});
 $('close-detail').addEventListener('click',()=>$('detail').close());
 async function init(){try{token=(await(await fetch('/api/session')).json()).token;await refresh();setInterval(refresh,2000);}catch(error){toast('실행 중인 로컬 서버에 연결하지 못했습니다.');}}init();
 
@@ -66,3 +67,39 @@ async function externalResearch(){
  if(data.diagnostics)area.append(node('p',`문맥 오탐 점검: 무해한 시연 ${data.diagnostics.synthetic_probe_rows}건 중 경보 ${data.diagnostics.synthetic_context_alerts}건. 시연 비율을 실제 오탐률로 해석하지 않습니다.`));
 }
 $('model-select').addEventListener('change',()=>action($('model-select'),async()=>{await post('/api/model',{model:$('model-select').value});toast('모델을 연결했습니다. 모델별 분석 기록을 불러왔습니다.');}));
+
+let reviewRequest=0;
+async function appendReview(area,item){
+ const request=++reviewRequest,section=node('section',undefined,'review-evidence');
+ section.append(node('h2','관련 프로세스 기록'),node('p','같은 출처·호스트의 이전 10분 기록을 확인합니다.','muted'));area.append(section);
+ try{
+  const data=await post('/api/event-review',{source:item.source,uid:item.uid});
+  if(request!==reviewRequest||!section.isConnected)return;
+  const labels={command_available:'명령줄',script_available:'스크립트',process_identity_available:'프로세스 식별자',parent_identity_available:'부모 식별자',parent_text_available:'부모 텍스트'};
+  section.append(node('p',Object.entries(labels).map(([key,label])=>`${label} ${data.quality[key]?'있음':'없음'}`).join(' · '),'muted'));
+  if(!data.related_events.length)section.append(node('p','연결 가능한 과거 기록이 없습니다. 같은 프로그램 이름만으로 다른 프로세스를 연결하지 않습니다.'));
+  const relation={same_process:'같은 프로세스',parent_process:'부모 프로세스',child_process:'자식 프로세스'};
+  for(const row of data.related_events){const entry=node('article',undefined,'evidence-entry');entry.append(node('strong',`${relation[row.relationship]} · ${date(row.timestamp)} · ${row.process_name||'이름 없음'}`),node('pre',row.text));section.append(entry);}
+  section.append(node('p','이 연결은 검토용 근거입니다. 저장한 모델 점수와 경보 판정은 바꾸지 않습니다.','muted'));
+ }catch(error){if(section.isConnected)section.append(node('p',error.message,'muted'));}
+}
+function renderWindows(){
+ const area=$('results');area.replaceChildren();const data=state.five_minute_windows||{},rows=data.rows||[];
+ if(!rows.length){area.append(empty('아직 5분 구간이 없습니다.','로그를 분석하면 호스트·입력 출처별 UTC 5분 구간을 모읍니다.'));return;}
+ area.append(node('p',`경보 이벤트 ${fmt(data.preserved_alert_events)}개를 경보 포함 구간 ${fmt(data.alert_windows)}개에서 검토합니다. 원본 판정은 모두 보존합니다.`,'window-summary'));
+ const wrap=node('div',undefined,'table-scroll'),table=node('table'),head=node('tr');
+ for(const text of ['UTC 구간 시작','호스트','전체 이벤트','경보 이벤트','입력 출처'])head.append(node('th',text));table.append(head);
+ const body=node('tbody');
+ for(const row of rows){const tr=node('tr',undefined,'clickable');tr.tabIndex=0;
+  for(const value of [row.start_utc.replace('T',' ').replace('+00:00','Z'),row.host,fmt(row.event_count),fmt(row.alert_count),row.source])tr.append(node('td',value));
+  tr.addEventListener('click',()=>showWindow(row));tr.addEventListener('keydown',event=>{if(event.key==='Enter')showWindow(row);});body.append(tr);}
+ table.append(body);wrap.append(table);area.append(wrap);
+}
+async function showWindow(row){
+ try{
+  const data=await post('/api/window-review',{source:row.source,host:row.host,bucket:row.bucket}),area=$('detail-body');area.replaceChildren();++reviewRequest;
+  area.append(node('h2','UTC 5분 구간의 저장 기록'),node('p',`${row.host} · ${row.start_utc} · 전체 ${fmt(row.event_count)}개 / 경보 ${fmt(row.alert_count)}개`));
+  for(const item of data.events){const entry=node('article',undefined,'evidence-entry');entry.append(node('strong',`${item.alert?'경보':'기록'} · ${date(item.timestamp)} · ${item.process_name||'이름 없음'}`),node('pre',item.text||'텍스트 없음'));area.append(entry);}
+  area.append(node('p',data.truncated?'처음 200개를 표시합니다. 모든 원본은 로컬에 보관합니다.':'모든 경보·정상 판정을 보존한 표시용 묶음입니다.','muted'));$('detail').showModal();
+ }catch(error){toast(error.message);}
+}

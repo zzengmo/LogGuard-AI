@@ -1,5 +1,17 @@
 # LogGuard AI 작업 지침
 
+## 상세 설명서 보강
+
+2026-12-10 사용자는 18쪽 PDF의 설명이 부족하다고 지적했다. `tools/project_report_content.py`와 `tools/build_project_report.py`는 저장 결과만 읽는 종합 상세판을 생성한다. 현재 최종통합 설명서는 43쪽·17장·63절이고, 기존 18쪽은 `LogGuard_AI_최종통합_요약본.pdf`로 보존한다. 모델·점수·정책은 변경하지 않았다. 제작 근거는 `outputs/final/detailed_report_manifest.json`, 페이지별 시각 검수는 `pdf_validation.json`이다. `build_final_report.py`는 요약본을 생성하므로 상세판을 만드는 명령과 구분한다. 새 문서를 로컬 실행 ZIP에도 반영하며, 기존 GitHub Release가 자동 갱신된 것으로 표현하지 않는다.
+
+## 최신 제약: 추가 학습 없이 팀 통합 완료
+
+2026-12-10 사용자는 세 구현의 장점을 활용해 추가 학습 없이 최종 PDF와 프로젝트를 마무리하도록 요청했다. `outputs/final/`, 최종통합 PDF, `dist/LogGuard_AI_final_team_app.zip`이 현재 결과다. 기존 v2의 입력·모델·학습 코드·가중치·보정 임계값은 보존한다. 서우상 저장 모델은 필요 없다고 했으므로 다시 요청하지 않는다.
+
+`tools/full_review.py`는 검토용 프로세스 관계와 UTC 5분 요약을 제공한다. 예측 점수에 반영하는 새 문맥이 아니다. 구간 수 감소를 오탐 감소로, 문서·앱 통합을 새 탐지 성능 향상으로 표현하지 않는다. 현재 외부 탐지율 27.29%와 실제 FPR 4.24%는 유지된다. 새 학습·대규모 전처리·optimizer/backward는 계속 실행하지 않는다.
+
+최신 완료 근거는 `outputs/final/completion.json`, `integration_summary.json`, `frozen_artifacts.json`이다. 기존 v1/v2 결과와 팀 원본을 보존한다. 아래는 이전 단계의 기록이다.
+
 ## 현재 작업 상태: v2 사용자 학습 및 후속 검증 완료
 
 최신 사용자 요청은 **오탐 분석 → 미학습 외부 로그에서 v1/v2 비교 → 결과에 따른 앱 연결**을 전부 진행하되 모델 학습은 사용자가 직접 실행하는 것이다. v2 학습은 사용자가 완료했다. 이후 에이전트는 저장 가중치 추론과 문서·앱 작업만 수행했다. optimizer/backward·추가 모델 학습은 계속 실행하지 않는다.

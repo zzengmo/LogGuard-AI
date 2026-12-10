@@ -1,0 +1,151 @@
+{
+  "detail_slides": 20,
+  "full_slides": 31,
+  "main_slides": 29,
+  "appendix_slides": 2,
+  "font": "Pretendard",
+  "timing": {
+    "speaker_1_seconds": 300,
+    "speaker_2_seconds": 300,
+    "speaker_3_seconds": 300,
+    "speaker_4_seconds": 300
+  },
+  "detail_topics": [
+    {
+      "slide": 1,
+      "section": "03 데이터 소개",
+      "title": "세 자료의 역할을 먼저 나눴습니다",
+      "source": "outputs/v2/data_plan.json · outputs/posttrain/external_data_audit.json"
+    },
+    {
+      "slide": 2,
+      "section": "03 데이터 소개",
+      "title": "로그 한 건에는 실행 내용과 연결 정보가 있습니다",
+      "source": "tools/full_extract.py · tools/full_windows.py · tools/v2_input.py"
+    },
+    {
+      "slide": 3,
+      "section": "03 데이터 소개",
+      "title": "제공 정답과 이벤트 키로 라벨을 연결했습니다",
+      "source": "outputs/full/dedale_join_audit.json · tools/full_extract.py"
+    },
+    {
+      "slide": 4,
+      "section": "04 EDA·전처리",
+      "title": "라벨 범위에 맞춰 대상을 좁혔습니다",
+      "source": "outputs/full/archive_coverage.json · outputs/full/dedale_split_counts.csv"
+    },
+    {
+      "slide": 5,
+      "section": "04 EDA·전처리",
+      "title": "공격 표시의 로그 유형도 편중돼 있습니다",
+      "source": "outputs/v2/training_weights.json · tools/v2_pipeline.py:family"
+    },
+    {
+      "slide": 6,
+      "section": "04 EDA·전처리",
+      "title": "배경만 맞혀도 정확도는 높아집니다",
+      "source": "outputs/full/dedale_split_counts.csv · outputs/v2/training_weights.json"
+    },
+    {
+      "slide": 7,
+      "section": "04 EDA·전처리",
+      "title": "서로 다른 필드를 공통 관측으로 모았습니다",
+      "source": "tools/v2_input.py:canonical_event"
+    },
+    {
+      "slide": 8,
+      "section": "04 EDA·전처리",
+      "title": "같은 실행 표현을 정리하고 식별 흔적을 줄였습니다",
+      "source": "tools/v2_input.py:clean · work/ppt_visual/examples.json"
+    },
+    {
+      "slide": 9,
+      "section": "04 EDA·전처리",
+      "title": "시간순 분할로 배움과 시험의 역할을 분리했습니다",
+      "source": "outputs/full/dedale_split_counts.csv · outputs/v2/data_plan.json"
+    },
+    {
+      "slide": 10,
+      "section": "04 EDA·전처리",
+      "title": "텍스트는 512바이트, 관측 상태는 별도 수치로 준비합니다",
+      "source": "tools/v2_input.py:byte_tokens/window · configs/v2.json"
+    },
+    {
+      "slide": 11,
+      "section": "05 모델 실행",
+      "title": "현재 텍스트와 과거 실행 문맥을 합쳐 판단합니다",
+      "source": "tools/v2_model.py · tools/v2_pipeline.py"
+    },
+    {
+      "slide": 12,
+      "section": "05 모델 실행",
+      "title": "바이트 임베딩이 문자열을 숫자 벡터로 바꿉니다",
+      "source": "tools/v2_model.py:ByteAttentionEncoder · work/ppt_visual/examples.json"
+    },
+    {
+      "slide": 13,
+      "section": "05 모델 실행",
+      "title": "CNN은 가까운 7개 바이트의 패턴을 추출합니다",
+      "source": "tools/v2_model.py:conv"
+    },
+    {
+      "slide": 14,
+      "section": "05 모델 실행",
+      "title": "Transformer는 떨어진 위치의 정보를 함께 참고합니다",
+      "source": "tools/v2_model.py:ByteAttentionEncoder.forward"
+    },
+    {
+      "slide": 15,
+      "section": "05 모델 실행",
+      "title": "텍스트에 이벤트 종류와 관측 상태를 더합니다",
+      "source": "tools/v2_input.py:categorical_ids/numeric · tools/v2_model.py:node"
+    },
+    {
+      "slide": 16,
+      "section": "05 모델 실행",
+      "title": "GRU는 현재보다 앞선 다섯 기록을 누적합니다",
+      "source": "tools/v2_pipeline.py:build_store · tools/v2_model.py:history"
+    },
+    {
+      "slide": 17,
+      "section": "05 모델 실행",
+      "title": "부모 정보와 이력의 보유 상태로 문맥 비중을 조절합니다",
+      "source": "tools/v2_model.py:context_gate · tools/v2_pipeline.py:parent/hint"
+    },
+    {
+      "slide": 18,
+      "section": "05 모델 실행",
+      "title": "가중 손실로 불균형을 반영해 3회 학습했습니다",
+      "source": "outputs/v2/models/nlp_context_audit.json · outputs/v2/training_weights.json · configs/v2.json"
+    },
+    {
+      "slide": 19,
+      "section": "05 모델 실행",
+      "title": "세 비교군으로 바뀐 요소를 구분했습니다",
+      "source": "outputs/v2/deployment.json · tools/v2_model.py · outputs/release/operational_policy.json"
+    },
+    {
+      "slide": 20,
+      "section": "05 모델 실행",
+      "title": "학습한 점수가 고정 기준을 넘으면 경보합니다",
+      "source": "outputs/v2/deployment.json · tools/v2_pipeline.py:calibrate"
+    }
+  ],
+  "style": "Open editorial layout; no filled rectangle card containers in the new sections; shapes only for quantitative bars and diagrams.",
+  "generated_assets": [
+    "logstream.png",
+    "normalization.png",
+    "representation.png"
+  ],
+  "generated_assets_directory": "output/ppt/visual_assets",
+  "prompt_file": "output/ppt/visual_assets/prompts.json",
+  "training_performed": false,
+  "inference_performed": false,
+  "bulk_preprocessing_performed": false,
+  "frozen_artifacts_preserved": true,
+  "previous_presentations_preserved": true,
+  "synthetic_examples_verified_with_frozen_clean_function": true,
+  "visually_reviewed": true,
+  "review_scope": "All 20 detail pages; integrated overview/results/appendices and section transitions; full-size donut, masking, attention, model overview and table."
+}

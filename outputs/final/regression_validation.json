@@ -1,0 +1,10 @@
+{
+  "all_passed": true,
+  "legacy_service_collection_saved_model_tests": 8,
+  "model_switch_and_saved_v2_tests": 5,
+  "new_review_integration_tests": 9,
+  "total_python_tests": 22,
+  "javascript_syntax_checked": true,
+  "training_performed": false,
+  "excluded_suite": "Raw external prediction recomputation requires other-PC source cache; existing metrics were arithmetically checked instead."
+}

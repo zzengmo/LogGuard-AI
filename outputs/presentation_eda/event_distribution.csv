@@ -1,0 +1,134 @@
+﻿channel,provider,event_code,rows,command_missing,message_missing,parent_command_missing,entity_missing,parent_entity_missing,process_name_missing
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,7,4035094,4035094,0,4035094,0,4035094,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,11,3862378,3862378,0,3862378,0,3862378,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,26,3227734,3227734,0,3227734,3227734,3227734,3227734
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,10,2497439,2497439,0,2497439,0,2497439,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,22,527956,527956,0,527956,0,527956,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,18,140473,140473,0,140473,0,140473,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,17,72285,72285,0,72285,0,72285,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,1,71785,0,0,0,0,0,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,5,69842,69842,0,69842,0,69842,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,9,40238,40238,0,40238,0,40238,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,2,26359,26359,0,26359,0,26359,0
+Security,Microsoft-Windows-Security-Auditing,4624,11169,11169,0,11169,11169,11169,11169
+Security,Microsoft-Windows-Security-Auditing,4672,10984,10984,0,10984,10984,10984,10984
+Windows PowerShell,PowerShell,800,10209,0,0,10209,0,10209,10209
+Microsoft-Windows-PowerShell/Operational,Microsoft-Windows-PowerShell,4103,10209,0,0,10209,0,10209,10209
+Security,Microsoft-Windows-Security-Auditing,5379,4883,4883,0,4883,4883,4883,4883
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,6,4555,4555,0,4555,4555,4555,4555
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,8,3632,3632,0,3632,0,3632,0
+System,Microsoft-Windows-DNS-Client,8019,983,983,0,983,983,983,983
+Application,Microsoft-Windows-Security-SPP,16394,867,867,0,867,867,867,867
+Application,Microsoft-Windows-Security-SPP,16384,867,867,0,867,867,867,867
+Security,Microsoft-Windows-Security-Auditing,4799,797,797,0,797,797,797,797
+Security,Microsoft-Windows-Security-Auditing,4634,752,752,0,752,752,752,752
+Windows PowerShell,PowerShell,600,582,0,0,582,0,582,582
+Security,Microsoft-Windows-Security-Auditing,4688,528,528,0,528,528,528,528
+System,Microsoft-Windows-FilterManager,6,480,480,0,480,480,480,480
+System,Service Control Manager,7040,464,464,0,464,464,464,464
+Security,Microsoft-Windows-Security-Auditing,4798,398,398,0,398,398,398,398
+Security,Microsoft-Windows-Security-Auditing,4648,335,335,0,335,335,335,335
+Application,Microsoft-Windows-Security-SPP,1003,296,296,0,296,296,296,296
+System,Microsoft-Windows-WindowsUpdateClient,44,258,258,0,258,258,258,258
+System,Microsoft-Windows-GroupPolicy,1501,257,257,0,257,257,257,257
+System,Microsoft-Windows-GroupPolicy,1500,256,256,0,256,256,256,256
+System,Microsoft-Windows-Kernel-General,16,215,215,0,215,215,215,215
+Microsoft-Windows-PowerShell/Operational,Microsoft-Windows-PowerShell,4104,195,195,0,195,195,195,195
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,15,182,182,0,182,0,182,0
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,255,147,147,0,147,147,147,147
+System,Microsoft-Windows-DistributedCOM,10016,145,145,0,145,145,145,145
+Application,Microsoft-Windows-Winlogon,6000,144,144,0,144,144,144,144
+Application,Microsoft-Windows-Security-SPP,8198,124,124,0,124,124,124,124
+Security,Microsoft-Windows-Security-Auditing,5058,97,97,0,97,97,97,97
+Security,Microsoft-Windows-Security-Auditing,5061,97,97,0,97,97,97,97
+Windows PowerShell,PowerShell,400,97,0,0,97,0,97,97
+Windows PowerShell,PowerShell,403,97,0,0,97,0,97,97
+System,Microsoft-Windows-Kernel-Processor-Power,55,96,96,0,96,96,96,96
+System,EventLog,6013,96,96,0,96,96,96,96
+System,Service Control Manager,7000,96,96,0,96,96,96,96
+Security,Microsoft-Windows-Security-Auditing,5059,96,96,0,96,96,96,96
+Application,Microsoft-Windows-Security-SPP,900,94,94,0,94,94,94,94
+Application,Microsoft-Windows-Search,10023,74,74,0,74,74,74,74
+System,Microsoft-Windows-WindowsUpdateClient,19,50,50,0,50,50,50,50
+System,Microsoft-Windows-WindowsUpdateClient,43,49,49,0,49,49,49,49
+System,Microsoft-Windows-Kernel-General,12,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,153,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,18,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,20,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,25,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,27,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Boot,32,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-General,20,48,48,0,48,48,48,48
+System,Microsoft-Windows-HAL,16,48,48,0,48,48,48,48
+System,Microsoft-Windows-Ntfs,98,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,4826,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,4696,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Power,172,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-General,24,48,48,0,48,48,48,48
+System,Microsoft-Windows-Wininit,14,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,4608,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,4902,48,48,0,48,48,48,48
+System,Microsoft-Windows-Directory-Services-SAM,16962,48,48,0,48,48,48,48
+System,Microsoft-Windows-Directory-Services-SAM,16977,48,48,0,48,48,48,48
+System,EventLog,6005,48,48,0,48,48,48,48
+System,EventLog,6009,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50036,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50103,48,48,0,48,48,48,48
+System,Microsoft-Windows-DHCPv6-Client,51046,48,48,0,48,48,48,48
+Application,Microsoft-Windows-User Profiles Service,1531,48,48,0,48,48,48,48
+System,Microsoft-Windows-FilterManager,1,48,48,0,48,48,48,48
+Application,Microsoft-Windows-EventSystem,4625,48,48,0,48,48,48,48
+Application,Microsoft-Windows-WMI,5615,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,5033,48,48,0,48,48,48,48
+System,Service Control Manager,7026,48,48,0,48,48,48,48
+Application,Microsoft-Windows-WMI,5617,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,5024,48,48,0,48,48,48,48
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,4,48,48,0,48,48,48,48
+System,Microsoft-Windows-Winlogon,7001,48,48,0,48,48,48,48
+Application,Microsoft-Windows-Winlogon,6003,48,48,0,48,48,48,48
+Application,Microsoft-Windows-Security-SPP,1066,48,48,0,48,48,48,48
+Application,Microsoft-Windows-Security-SPP,902,48,48,0,48,48,48,48
+Application,ESENT,102,48,48,0,48,48,48,48
+Application,ESENT,105,48,48,0,48,48,48,48
+Application,ESENT,326,48,48,0,48,48,48,48
+Application,Microsoft-Windows-Search,1003,48,48,0,48,48,48,48
+Application,Microsoft-Windows-Security-SPP,903,48,48,0,48,48,48,48
+System,Microsoft-Windows-WinRM,10148,48,48,0,48,48,48,48
+System,Microsoft-Windows-WinRM,10121,48,48,0,48,48,48,48
+Application,SecurityCenter,1,48,48,0,48,48,48,48
+Microsoft-Windows-Sysmon/Operational,Microsoft-Windows-Sysmon,25,48,48,0,48,48,48,48
+System,Microsoft-Windows-Time-Service,24,48,48,0,48,48,48,48
+System,User32,1074,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Security-Auditing,4647,48,48,0,48,48,48,48
+System,Microsoft-Windows-Winlogon,7002,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50104,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50105,48,48,0,48,48,48,48
+System,Microsoft-Windows-DHCPv6-Client,51047,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50106,48,48,0,48,48,48,48
+Application,Microsoft-Windows-User Profiles Service,1532,48,48,0,48,48,48,48
+Security,Microsoft-Windows-Eventlog,1100,48,48,0,48,48,48,48
+System,EventLog,6006,48,48,0,48,48,48,48
+System,Microsoft-Windows-Dhcp-Client,50037,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-Power,109,48,48,0,48,48,48,48
+System,Microsoft-Windows-Kernel-General,13,48,48,0,48,48,48,48
+System,Microsoft-Windows-WinRM,10149,42,42,0,42,42,42,42
+Security,Microsoft-Windows-Security-Auditing,5382,39,39,0,39,39,39,39
+System,Microsoft-Windows-DNS-Client,1014,35,35,0,35,35,35,35
+System,Service Control Manager,7034,16,16,0,16,16,16,16
+Application,Windows Error Reporting,1001,15,15,0,15,15,15,15
+System,Microsoft-Windows-Kernel-General,15,12,12,0,12,12,12,12
+Application,Application Error,1000,11,11,0,11,11,11,11
+Application,VSS,13,11,11,0,11,11,11,11
+Application,VSS,8193,10,10,0,10,10,10,10
+System,Service Control Manager,7023,3,3,0,3,3,3,3
+System,NETLOGON,5719,2,2,0,2,2,2,2
+Application,Microsoft-Windows-CAPI2,4097,2,2,0,2,2,2,2
+Application,SecurityCenter,2,2,2,0,2,2,2,2
+System,Microsoft-Windows-DNS-Client,8020,2,2,0,2,2,2,2
+System,Microsoft-Windows-GroupPolicy,1030,1,1,0,1,1,1,1
+System,Microsoft-Windows-Resource-Exhaustion-Detector,2004,1,1,0,1,1,1,1
+System,Application Popup,26,1,1,0,1,1,1,1
+Application,Dwminit,0,1,1,0,1,1,1,1
+Application,Desktop Window Manager,9027,1,1,0,1,1,1,1
+System,LsaSrv,6038,1,1,0,1,1,1,1
+System,Service Control Manager,7031,1,1,0,1,1,1,1

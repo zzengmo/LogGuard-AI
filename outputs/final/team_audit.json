@@ -1,0 +1,136 @@
+{
+  "date_kst": "2026-12-10",
+  "review_mode": "Static source, notebook outputs, stored reports, complete bounded cache scan; no project code execution",
+  "scope": {
+    "seo_archive_files": 1,
+    "seo_notebook_cells": 28,
+    "seo_code_cells": 12,
+    "kim_archive_files": 699,
+    "kim_python_sources": 8,
+    "kim_cache_shards": 672,
+    "kim_embedded_pdfs": 3
+  },
+  "archive_crc_checks_passed": true,
+  "all_python_and_notebook_code_syntax_checked": true,
+  "seo": {
+    "models": [
+      "Structured_LR",
+      "TFIDF_Current_LR",
+      "TFIDF_Context_LR",
+      "Embedding_GRU_Context"
+    ],
+    "prediction_unit": "event",
+    "training_normal_cap": 300000,
+    "training_positives": 8055,
+    "training_rows": 308055,
+    "test_rows": 4082967,
+    "test_positives": 507,
+    "best_gru_epoch": 5,
+    "gru_epochs_observed": 7,
+    "device_in_notebook": "cpu",
+    "context": "same host/module/process entity, strict past 600 seconds, up to 2 records, parent lookup",
+    "artifacts_in_zip": {
+      "notebook": true,
+      "trained_models": false,
+      "requirements": false,
+      "external_evaluation_scripts": false,
+      "separate_results_files": false
+    },
+    "notebook_save_cell_contains_kernel_crash_record": true,
+    "same_cell_contains_completion_stream": true,
+    "conclusion_on_save": "Actual saved models and final output files cannot be confirmed from this ZIP. Training/metrics outputs exist; do not claim training never completed.",
+    "missing_for_frozen_comparison": [
+      "outputs/logguard_full_period/models/linear_baselines.joblib",
+      "outputs/logguard_full_period/models/embedding_gru_context.pt",
+      "outputs/logguard_full_period/run_summary.json",
+      "requirements-logguard.txt",
+      "evaluate_rulepilot.py",
+      "evaluate_rulepilot_export.ps1"
+    ],
+    "portability_issues": [
+      "Absolute source/label/project paths",
+      "Top-level notebook code trains models when run all",
+      "Missing frozen runtime bundle"
+    ],
+    "next_reuse_candidate": "Process-specific causal text context and structured/current/context/GRU baselines"
+  },
+  "kim": {
+    "active_entrypoint": "Run_LogGuard_Demo.cmd -> src/logguard_demo.py -> CascadeLogGuard",
+    "active_models": [
+      "shared-field TF-IDF + LinearSVC",
+      "CNN + bidirectional GRU via NumPy inference"
+    ],
+    "stage2_weight": 1.0,
+    "stage2_gate": "Only stage-one non-alert rows; OR final decision",
+    "prediction_unit": "host / UTC 5-minute window",
+    "cache_shards_scanned": 672,
+    "cache_empty_shards": 364,
+    "cache_unique_windows": 5734,
+    "cache_training_windows": 4047,
+    "cache_training_positive_windows": 28,
+    "calibration_windows": 117,
+    "calibration_positive_windows": 3,
+    "test_windows": 1444,
+    "test_positive_windows": 2,
+    "cache_original_lines": 188115925,
+    "cache_target_events": 14640624,
+    "stored_confusion_metric_dictionaries_checked": 85,
+    "inconsistent_rates": 0,
+    "rulepilot": {
+      "windows": 33,
+      "positive": 25,
+      "background": 8,
+      "stage1_TP": 5,
+      "stage1_FP": 0,
+      "cascade_TP": 6,
+      "cascade_FP": 2,
+      "cascade_FN": 19,
+      "cascade_TN": 6,
+      "stage2_added_TP": 1,
+      "stage2_added_FP": 2
+    },
+    "dedale": {
+      "stage1_TP": 2,
+      "stage1_FP": 55,
+      "cascade_TP": 2,
+      "cascade_FP": 79,
+      "stage2_added_TP": 0,
+      "stage2_added_FP": 24
+    },
+    "active_inference_weight_files_present": true,
+    "inference_reproduced": false,
+    "joblib_models_deserialized": false,
+    "requirements_file_present": false,
+    "expected_environment": ".venv311",
+    "saved_sklearn_version_from_static_metadata": "1.5.1",
+    "missing_legacy_model_paths": [
+      "models/logguard_nlp.joblib",
+      "models/logguard_weighted_char_commands.joblib",
+      "models/logguard_weighted_char.joblib",
+      "models/logguard_boost_confirmation.joblib"
+    ],
+    "notebook_cells": 3,
+    "notebook_code_cells": 1,
+    "notebook_has_saved_execution_outputs": false,
+    "report_version_mismatch": "Embedded PDF describes basic default model and older full notebook; current ZIP launches two-stage cascade with a 3-cell notebook.",
+    "host_transfer_result": {
+      "TP": 22,
+      "FP": 3,
+      "FN": 3,
+      "TN": 5,
+      "recall": 0.88,
+      "FPR": 0.375,
+      "requires_labelled_reference_host": true,
+      "uses_full_target_batch_score_rank": true,
+      "is_streaming_test": false
+    },
+    "next_reuse_candidate": "Independent text-only baseline and 5-minute case presentation, not an assumed improvement from OR cascade"
+  },
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "large_v2_preprocessing_performed": false,
+  "model_integration_performed": false,
+  "existing_v2_source_or_weights_modified": false,
+  "next_step_requires_seo_trained_artifacts": true,
+  "comparison_caution": "Different event/window units, data splits and threshold conditions; no cross-project performance ranking from these stored figures."
+}

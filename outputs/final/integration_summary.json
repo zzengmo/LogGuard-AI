@@ -1,0 +1,46 @@
+{
+  "version": "final-no-retraining-1",
+  "date_kst": "2026-12-10",
+  "state": "validated_no_retraining_integration",
+  "default_model": "v2",
+  "training_performed": false,
+  "model_score_or_threshold_changed": false,
+  "detection_performance_improvement_claimed": false,
+  "team_integration": [
+    {
+      "source": "사용자 v2",
+      "adopted": "고정 NLP 탐지·실시간 수집·모델 전환·저장·배포 기반"
+    },
+    {
+      "source": "서우상 코드",
+      "adopted": "동일 프로세스·부모 관계와 엄격한 과거 문맥을 검토 근거로 연결",
+      "boundary": "사후 검토용이며 학습된 v2 입력·가중치를 변경하지 않음"
+    },
+    {
+      "source": "김형민 코드",
+      "adopted": "호스트별 UTC 5분 구간 경보 요약",
+      "boundary": "경보와 정상 판정을 보존하며 두 모델 OR 결합은 채택하지 않음"
+    }
+  ],
+  "features": [
+    "observed_process_evidence",
+    "utc_five_minute_summary",
+    "original_prediction_preservation",
+    "old_database_migration",
+    "separate_v1_v2_records",
+    "final_pdf"
+  ],
+  "evidence": {
+    "implementation": "outputs/final/implementation_checks.json",
+    "model_freeze": "outputs/final/frozen_artifacts.json",
+    "source_audit": "outputs/final/team_audit.json",
+    "external_metrics": "outputs/final/frozen_external_metrics.csv"
+  },
+  "limits": [
+    "v2 external recall remains 27.29%, actual FPR remains 4.24%.",
+    "No unified three-person predictive-model ranking; Seo weights were not supplied.",
+    "Previously observed external data is development/regression evidence.",
+    "Process/window views are review features, not additional classifier decisions."
+  ],
+  "notebook": "outputs/final/notebook_validation.json"
+}

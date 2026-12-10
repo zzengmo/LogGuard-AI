@@ -1,0 +1,947 @@
+{
+  "report": "output/pdf/LogGuard_AI_최종통합_설명서.pdf",
+  "summary_preserved": "output/pdf/LogGuard_AI_최종통합_요약본.pdf",
+  "date_kst": "2026-12-10",
+  "pages": 43,
+  "chapters": 17,
+  "sections": 63,
+  "narrative_characters": 31758,
+  "extracted_text_characters": 66238,
+  "outline_entries": 80,
+  "tables": 31,
+  "figures": 10,
+  "pdf_bytes": 1340059,
+  "pdf_sha256": "b5462d29da09bddf61b997e49937c2a3a7d8439c3136a76c63510ba1cfab2b5c",
+  "summary_sha256": "f9aca8db57edac544c1842d6a393c44bcc0b6d5f1878cae6718a84df46654396",
+  "training_performed": false,
+  "model_scoring_performed_for_report": false,
+  "frozen_artifact_hashes_verified": true,
+  "source_hash_scope": "Snapshot at PDF build time; packaging/validation receipts can subsequently be refreshed.",
+  "source_files": [
+    {
+      "path": ".gitignore",
+      "sha256": "abebd524ccaf5b7bb57336f834a5d694641062b88262f24c72aa02c71aaff623"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "13ea21468f9709fae5edcea573508a40da77abfa91e979e1fc47ed6c55bbba20"
+    },
+    {
+      "path": "HANDOFF.md",
+      "sha256": "cc75c00a5be258bb46d71cfd141af66f9473124c15d8bca188fcd89a6bb602cc"
+    },
+    {
+      "path": "LogGuard_AI.ipynb",
+      "sha256": "988d7e2275c0743e7e87cae8e94ebbbe92d6eecb56c71e1570be886e32c402de"
+    },
+    {
+      "path": "README.md",
+      "sha256": "533854163d5131df08c177011cf4f7e106d948cac4b6e8261868a092b4a689a1"
+    },
+    {
+      "path": "configs/v2.json",
+      "sha256": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751"
+    },
+    {
+      "path": "dashboard/app.js",
+      "sha256": "9f663ca96203630c1a4ba35ae3c0a31b4d4cb0a5752f25a73840eb83ff7c3d8f"
+    },
+    {
+      "path": "handoff/RUN_APP_OTHER_PC.md",
+      "sha256": "18a56a813e4e39cab17f3480063909db143e61c4cbcae4925ffa9ed03c954257"
+    },
+    {
+      "path": "handoff/data_manifest.json",
+      "sha256": "9880913c8852bbe352ca58d0fa72a8fd3b780fc3fbf5ed0561ad01de7e140cde"
+    },
+    {
+      "path": "handoff/status.json",
+      "sha256": "c69b3a0f697fbcac358480760b01c950bfcf8df49d736d74b167cdbc4dbfac04"
+    },
+    {
+      "path": "outputs/external/metrics.csv",
+      "sha256": "1107d837402893e8549029cce2e08bd87d48bf65944bef51fd867f1113e626e3"
+    },
+    {
+      "path": "outputs/external/protocol.json",
+      "sha256": "562076bf75ccbb844941887f3d68684e24f4b64e3136a68d056a8fa611997f9f"
+    },
+    {
+      "path": "outputs/external/summary.json",
+      "sha256": "4a1854b7ba869ae39f5e58f91d231634f92ea709757c3b773688dcb25875e838"
+    },
+    {
+      "path": "outputs/final/browser_validation.json",
+      "sha256": "db5ca171536ad8036dd6cb3f8637498f46ad88ba2bb7b9a94e5da01547e344bf"
+    },
+    {
+      "path": "outputs/final/completion.json",
+      "sha256": "822b29078d64673a0b2887c25ffc02fa8c58e0275bb15fb85b73e52f61941658"
+    },
+    {
+      "path": "outputs/final/distribution_manifest.json",
+      "sha256": "7cb810fc0f3554042609157718835570b63e07a6159d4bc8898084e0e748f493"
+    },
+    {
+      "path": "outputs/final/distribution_validation.json",
+      "sha256": "43f72834197b31bf68c1eee517e7d6c081123158e6b85272f0033b60947ebf59"
+    },
+    {
+      "path": "outputs/final/frozen_artifacts.json",
+      "sha256": "789d3cbc88463c2d511ce8962ca4872e038e69863e18ed09242486c2afc4a894"
+    },
+    {
+      "path": "outputs/final/frozen_external_metrics.csv",
+      "sha256": "bf6f689f3effa984a0c7f7e043160da36989b071a71e3cdcc82b233e24d5edc2"
+    },
+    {
+      "path": "outputs/final/functional_examples.json",
+      "sha256": "3fab875d74feb4a946096061a33a703833414c543dba05cf0bf4375b026214e4"
+    },
+    {
+      "path": "outputs/final/implementation_checks.json",
+      "sha256": "b38b5a6d11dce412be90c3bbcd797a77009ba6a0b3822922ba5919341f036f15"
+    },
+    {
+      "path": "outputs/final/integration_summary.json",
+      "sha256": "407d8d24979195b9b06cbf03e3ce5c4750d0c09ebbb53b963338019be6540879"
+    },
+    {
+      "path": "outputs/final/notebook_validation.json",
+      "sha256": "fc4a1e3f86db3e0432825b7d5b23ce7d4a59ab43b99c017187dcbaa8142df314"
+    },
+    {
+      "path": "outputs/final/regression_validation.json",
+      "sha256": "2ac28d0310233f682e122c91d0194c4e729d88034c22001906c47e44d722d474"
+    },
+    {
+      "path": "outputs/final/team_audit.json",
+      "sha256": "b026b92f253333deecec5c32a53883161abc4de4cda091f174da84ce1102afff"
+    },
+    {
+      "path": "outputs/full/acme_complete.json",
+      "sha256": "d5f508b40a969527e01f16cc00abd0d28b09cdf410c0a52a3543fba82c8ed215"
+    },
+    {
+      "path": "outputs/full/acme_inventory.json",
+      "sha256": "ab5b04ce7d58f10e83677438120457384b904ef1aa27ccbf6ecbd59014b3490b"
+    },
+    {
+      "path": "outputs/full/acme_metrics.csv",
+      "sha256": "28d8e0f36625e06a67ac6f2a84da1951ab3c6e18cbe3e40e440964a92402b7b3"
+    },
+    {
+      "path": "outputs/full/archive_coverage.json",
+      "sha256": "6b1f7b46daf6e8eecc08b6e2db6efef7af58a2147b285431ab17d64f1bb6e65a"
+    },
+    {
+      "path": "outputs/full/dedale_extraction_audit.csv",
+      "sha256": "b05cdd621266040c6a72bef6fe041670d997dc588731915185a4024207cd51e8"
+    },
+    {
+      "path": "outputs/full/dedale_join_audit.json",
+      "sha256": "bdb48aeca5f14933405ddb15122ded2cd70dceb80e9455a366bb962943c8abbf"
+    },
+    {
+      "path": "outputs/full/dedale_metrics.csv",
+      "sha256": "357e4e615dbe33f3648ab18f7f635b4b5a04d270b0149ee46ca83c5ee14a715c"
+    },
+    {
+      "path": "outputs/full/dedale_split_counts.csv",
+      "sha256": "6c6769873108a8fe2f56edacbb84cfff8249c5821804f558a4ee0ca45fd255a6"
+    },
+    {
+      "path": "outputs/full/demo/harmless_sample.jsonl",
+      "sha256": "fea98859f417406e22497d70468f06343311b22cfd762a8d25804f80a2e724bb"
+    },
+    {
+      "path": "outputs/full/extraction_progress.json",
+      "sha256": "411e1c1642b2937b0a0a4fa63b6df3004f1a3425d8af963a26f9e9af706b6885"
+    },
+    {
+      "path": "outputs/full/feature_audit.json",
+      "sha256": "6178761a805fa047b6033124e5f010cf945c8a71fda9724f39bcfdc0fc051a46"
+    },
+    {
+      "path": "outputs/full/preprocessing_audit.json",
+      "sha256": "7a6d13696db3823310e962e83e4863f8c25d6fb3af0df563b3e5865cd163d317"
+    },
+    {
+      "path": "outputs/posttrain/benign_context_probe.csv",
+      "sha256": "3aa5a53f22275901325526cb13fd9965076e1653d7915dbceee891bd94b34aba"
+    },
+    {
+      "path": "outputs/posttrain/dedale_error_cases.csv",
+      "sha256": "d681558d0ff6f5de3d255c126c4ede928e689b59082c7f786f7578c4f52fb457"
+    },
+    {
+      "path": "outputs/posttrain/diagnostics.json",
+      "sha256": "1ac27c4cd3abb305e09bde0939de12fafd151c998bc0a847031a7246f6eb2285"
+    },
+    {
+      "path": "outputs/posttrain/external_by_host.csv",
+      "sha256": "752e514e9beba07e465c0b9483b0bb9f6f988d2f87f020fb75999dfe555a7082"
+    },
+    {
+      "path": "outputs/posttrain/external_data_audit.json",
+      "sha256": "52afbea6c974e2f5cb2b27fadfa262f363237442ae9f69b5abee09a631bfd806"
+    },
+    {
+      "path": "outputs/posttrain/external_metrics.csv",
+      "sha256": "d6aee331e7d6f5a896170c39eee0d4d8640d5650be6b52c9a71ffe35c23aa5f5"
+    },
+    {
+      "path": "outputs/posttrain/external_protocol.json",
+      "sha256": "abb79cf05f8f25a01f86bd06777c5dbdc63f5a347ed363e5c471eabb7ce704cb"
+    },
+    {
+      "path": "outputs/posttrain/external_retrospective_roc.csv",
+      "sha256": "0f02f9296300a9106a695dddd132bbd1fb7b6d3a8d31d8c704da06f33353b316"
+    },
+    {
+      "path": "outputs/posttrain/external_summary.json",
+      "sha256": "c464e61857949527e00d1e57ee5b9d6f5d976e3ea2da542f8dd36ece5533a18f"
+    },
+    {
+      "path": "outputs/posttrain/false_positive_summary.json",
+      "sha256": "e3f82dab026b5dc753f9670a8c5455cd30e5e0231873828cc35271d039f58f1d"
+    },
+    {
+      "path": "outputs/release/host_holdout_metrics.csv",
+      "sha256": "eeb6a2c851abf9a8273f8b2f0b313b18980411e4b100a20cec4b6080426c6dac"
+    },
+    {
+      "path": "outputs/release/live_collection_validation.json",
+      "sha256": "b94d15826fd1f611b7d7abbfc6b7755b4705bc233c2ba609f26fcf9e763978f0"
+    },
+    {
+      "path": "outputs/release/nlp_contribution.json",
+      "sha256": "a2ee8155a5c715b146bcd00f34ccfcf746434a28dbfb6702f185567696443a6c"
+    },
+    {
+      "path": "outputs/release/nlp_novelty_metrics.csv",
+      "sha256": "c9aec03211dc1b7760734df5f3b2164326891705e7e09ee5e6def49fc601d489"
+    },
+    {
+      "path": "outputs/release/operational_policy.json",
+      "sha256": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd"
+    },
+    {
+      "path": "outputs/release/operational_summary.json",
+      "sha256": "c90737cae86a66f621d6c30b7f642dec3368fe65f9af77bda36f9fb8a98096a1"
+    },
+    {
+      "path": "outputs/release/research_complete.json",
+      "sha256": "409d5dce97f14d643f6b4e38294ad477c189f549a004b8722b9b7ab19b66445e"
+    },
+    {
+      "path": "outputs/release/research_protocol.json",
+      "sha256": "c43a0c504fae596cc1c5b7ad306ebad62780deaba55032baba3d51362d6a9162"
+    },
+    {
+      "path": "outputs/v2/data_plan.json",
+      "sha256": "c79671800270d3b30e66d238af50bd43a9ef837b19381c66ed510b3d61822781"
+    },
+    {
+      "path": "outputs/v2/implementation_checks.json",
+      "sha256": "de51961d216c011427495d47157cc6243c9b307aa30ee62aadd08c1672c58af2"
+    },
+    {
+      "path": "outputs/v2/models/nlp_context_audit.json",
+      "sha256": "bdf3f188965c1c093daadb5e1d7452971b791d0af8e38798113f92084f85b93e"
+    },
+    {
+      "path": "outputs/v2/models/nlp_context_calibration.json",
+      "sha256": "5dad3fee17071e2806506053f7e80b1ccf750c9d2c2b1f65e0c49a2ed6c8c7ca"
+    },
+    {
+      "path": "outputs/v2/models/no_text_context_audit.json",
+      "sha256": "87ae7bcccc76d7bc4763874dbeb1eadddc0b16c5a95ef90920e812515ccc09d4"
+    },
+    {
+      "path": "outputs/v2/training_protocol.json",
+      "sha256": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b"
+    },
+    {
+      "path": "outputs/v2/training_weights.json",
+      "sha256": "99139b3761f2052c127ed76d307ce60b1c12a78f59cb7158967e0f93e7962df1"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "fed347655eea14c50fed8b455a37dd63728eae340c8fc3c21fbf636c9e67173c"
+    },
+    {
+      "path": "setup.ps1",
+      "sha256": "8863c43ca4a167a5c933294b38d6f8073df069f871b5319076601dd4c4dbdfaa"
+    },
+    {
+      "path": "start.ps1",
+      "sha256": "5c5f5fa854c1dbc8a4d154f841e8c7943762555bbfbf82387020c61e7250c092"
+    },
+    {
+      "path": "tools/full_dashboard.py",
+      "sha256": "f2b9859050a50915d27fbe17f9dd2b1f75eace01f98893be4e1badfa3ddd9a2a"
+    },
+    {
+      "path": "tools/full_evaluate.py",
+      "sha256": "a5e9e49485726c7118060de369f17a7c3346a20167d9a017f3bd3ceb786c5aff"
+    },
+    {
+      "path": "tools/full_extract.py",
+      "sha256": "9250e877ff290118015ef5d0f6db062dfeaec9c601e03e49254357450f0b34cd"
+    },
+    {
+      "path": "tools/full_features.py",
+      "sha256": "03853affb7aa355a43a2146fe510765f95648cbaae348e841483a35e45cc941d"
+    },
+    {
+      "path": "tools/full_operational.py",
+      "sha256": "3e7b021b877b9e4c8595870f9d18bbf688fc6f9fcbb2be335cbd4a5303a975af"
+    },
+    {
+      "path": "tools/full_predict.py",
+      "sha256": "b7099fe80f932b84c812eb50bef288d1592896b87461fbffafcd080fd55eda08"
+    },
+    {
+      "path": "tools/full_prepare.py",
+      "sha256": "46f5483598174fd9334038e161b08d79aef1885c1d3de20ca3be8eedb4a4d40f"
+    },
+    {
+      "path": "tools/full_review.py",
+      "sha256": "e5f415a2d9cbe82d021fd934d135d645efebc0265b949eeaa73a0b478e2a669a"
+    },
+    {
+      "path": "tools/full_service.py",
+      "sha256": "b7f29e306a67f5f6cd2bfa23c337429e4f27cc1e26cabb42bc5fe5dbe3d72f5d"
+    },
+    {
+      "path": "tools/full_train.py",
+      "sha256": "1b19d60715f5eaab7ae61fad421e6cbd3bc22c785a2acfbedbbf8c1f764db4d6"
+    },
+    {
+      "path": "tools/full_windows.py",
+      "sha256": "1509e384ebf2e8d01cc088364a9e578c15e81a6657c2e0e2f2a810efd95d5235"
+    },
+    {
+      "path": "tools/package_final_team.py",
+      "sha256": "914d187d525cccc93e153968696383bbb03ad66af006f230a98196894d5ce36e"
+    },
+    {
+      "path": "tools/posttrain_external.py",
+      "sha256": "7de7322c0caf1adf73a0b324127772b7b9e2a176e18024b2a02426ecea22f6f5"
+    },
+    {
+      "path": "tools/posttrain_fp_audit.py",
+      "sha256": "e58db900073bbdd665440dc482af4296a221170614ebee720e7ef33121620691"
+    },
+    {
+      "path": "tools/posttrain_prepare_external.py",
+      "sha256": "82f15aeb1926c4f731400cfd6ea7a394730339a2d6a4ad2d4122a25bd6f30a10"
+    },
+    {
+      "path": "tools/project_status.py",
+      "sha256": "52a4035a2b6d913b92151fa6805561652faf620ccbe7ea6151002e1f5ee00d97"
+    },
+    {
+      "path": "tools/test_v2.py",
+      "sha256": "9790adb260671cbfa73a68f572fe158c8222ed27a686fe4aca650d9425866d38"
+    },
+    {
+      "path": "tools/update_final_notebook.py",
+      "sha256": "425e35c7fc17e1359e1e25ed4184e0f58fb234c74512d50a8255e6cef46a6e48"
+    },
+    {
+      "path": "tools/v2_input.py",
+      "sha256": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c"
+    },
+    {
+      "path": "tools/v2_model.py",
+      "sha256": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c"
+    },
+    {
+      "path": "tools/v2_pipeline.py",
+      "sha256": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05"
+    },
+    {
+      "path": "tools/v2_predict.py",
+      "sha256": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add"
+    },
+    {
+      "path": "verify_v2.ps1",
+      "sha256": "50e5a662656ff46e3ad872408510cbdddcf981ed57ffb3069799c2874b5636fd"
+    }
+  ],
+  "content_source_sha256": "442a171f5688ed214bbd77d1da4e20768dfaf7a9cdb68960a4a4be2797d208b0",
+  "builder_source_sha256": "60af787a029725b9db47149ae7829042a5c0936c3292d261614810413fcd8035",
+  "headings": [
+    {
+      "level": 0,
+      "title": "1. 프로젝트의 목표와 현재 범위",
+      "page": 6,
+      "anchor": "chapter-1"
+    },
+    {
+      "level": 1,
+      "title": "1.1 어떤 문제를 해결하려는가",
+      "page": 6,
+      "anchor": "section-0"
+    },
+    {
+      "level": 1,
+      "title": "1.2 연구 질문을 어떻게 검증하는가",
+      "page": 6,
+      "anchor": "section-1"
+    },
+    {
+      "level": 1,
+      "title": "1.3 v1, v2, 최종 팀 통합은 무엇이 다른가",
+      "page": 7,
+      "anchor": "section-2"
+    },
+    {
+      "level": 0,
+      "title": "2. Windows 로그와 공개 데이터",
+      "page": 7,
+      "anchor": "chapter-2"
+    },
+    {
+      "level": 1,
+      "title": "2.1 Windows 원본 로그가 필요한 이유",
+      "page": 7,
+      "anchor": "section-3"
+    },
+    {
+      "level": 1,
+      "title": "2.2 DEDALE: 원본 범위와 두 호스트의 라벨",
+      "page": 8,
+      "anchor": "section-4"
+    },
+    {
+      "level": 1,
+      "title": "2.3 RulePilot, Cerberus, ACME의 역할",
+      "page": 9,
+      "anchor": "section-5"
+    },
+    {
+      "level": 0,
+      "title": "3. 원본에서 학습 입력까지",
+      "page": 9,
+      "anchor": "chapter-3"
+    },
+    {
+      "level": 1,
+      "title": "3.1 시간별 스트리밍·중복 제거·재시작",
+      "page": 9,
+      "anchor": "section-6"
+    },
+    {
+      "level": 1,
+      "title": "3.2 시간순 네 분할과 전처리 누출 통제",
+      "page": 10,
+      "anchor": "section-7"
+    },
+    {
+      "level": 1,
+      "title": "3.3 수집 형식이 달라도 같은 관측 필드로",
+      "page": 10,
+      "anchor": "section-8"
+    },
+    {
+      "level": 1,
+      "title": "3.4 마스킹·길이 제한·바이트 선택의 실제 영향",
+      "page": 11,
+      "anchor": "section-9"
+    },
+    {
+      "level": 0,
+      "title": "4. NLP 특징과 모델의 발전",
+      "page": 12,
+      "anchor": "chapter-4"
+    },
+    {
+      "level": 1,
+      "title": "4.1 로그 텍스트를 자연어 처리로 다루는 이유",
+      "page": 12,
+      "anchor": "section-10"
+    },
+    {
+      "level": 1,
+      "title": "4.2 v1: 해시 TF-IDF와 64차원 투영",
+      "page": 12,
+      "anchor": "section-11"
+    },
+    {
+      "level": 1,
+      "title": "4.3 v1 비교군과 합의 경보의 의미",
+      "page": 12,
+      "anchor": "section-12"
+    },
+    {
+      "level": 0,
+      "title": "5. 현재 v2 NLP 모델을 깊이 읽기",
+      "page": 13,
+      "anchor": "chapter-5"
+    },
+    {
+      "level": 1,
+      "title": "5.1 전체 입력과 출력: 하나의 이벤트가 점수가 되기까지",
+      "page": 13,
+      "anchor": "section-13"
+    },
+    {
+      "level": 1,
+      "title": "5.2 바이트 임베딩과 CNN은 무엇을 배우는가",
+      "page": 14,
+      "anchor": "section-14"
+    },
+    {
+      "level": 1,
+      "title": "5.3 Transformer attention과 현재 모델의 한계",
+      "page": 15,
+      "anchor": "section-15"
+    },
+    {
+      "level": 1,
+      "title": "5.4 관측 수치와 게이트 결합을 수식으로",
+      "page": 15,
+      "anchor": "section-16"
+    },
+    {
+      "level": 0,
+      "title": "6. 시간·프로세스 문맥의 실제 구현",
+      "page": 16,
+      "anchor": "chapter-6"
+    },
+    {
+      "level": 1,
+      "title": "6.1 과거 5개 이벤트와 시간 간격",
+      "page": 16,
+      "anchor": "section-17"
+    },
+    {
+      "level": 1,
+      "title": "6.2 같은 시각과 배치 경계를 처리하는 이유",
+      "page": 16,
+      "anchor": "section-18"
+    },
+    {
+      "level": 1,
+      "title": "6.3 부모 프로세스와 결측 힌트",
+      "page": 17,
+      "anchor": "section-19"
+    },
+    {
+      "level": 0,
+      "title": "7. 사용자 학습과 모델 선택",
+      "page": 18,
+      "anchor": "chapter-7"
+    },
+    {
+      "level": 1,
+      "title": "7.1 학습 자료 추가와 출처·시나리오 분리",
+      "page": 18,
+      "anchor": "section-20"
+    },
+    {
+      "level": 1,
+      "title": "7.2 손실 가중치가 필요한 이유와 한계",
+      "page": 18,
+      "anchor": "section-21"
+    },
+    {
+      "level": 1,
+      "title": "7.3 최적화·증강·체크포인트",
+      "page": 19,
+      "anchor": "section-22"
+    },
+    {
+      "level": 1,
+      "title": "7.4 학습 곡선과 최종 가중치 선택",
+      "page": 19,
+      "anchor": "section-23"
+    },
+    {
+      "level": 0,
+      "title": "8. 점수와 경보 기준",
+      "page": 20,
+      "anchor": "chapter-8"
+    },
+    {
+      "level": 1,
+      "title": "8.1 Logit은 감염 확률이 아니다",
+      "page": 20,
+      "anchor": "section-24"
+    },
+    {
+      "level": 1,
+      "title": "8.2 정상 보정 점수로 임계값을 계산하는 과정",
+      "page": 20,
+      "anchor": "section-25"
+    },
+    {
+      "level": 1,
+      "title": "8.3 보정 표본 수와 low_support 표시",
+      "page": 21,
+      "anchor": "section-26"
+    },
+    {
+      "level": 0,
+      "title": "9. 성능 지표와 연구 결과를 읽는 법",
+      "page": 21,
+      "anchor": "chapter-9"
+    },
+    {
+      "level": 1,
+      "title": "9.1 혼동행렬·재현율·정밀도·FPR",
+      "page": 21,
+      "anchor": "section-27"
+    },
+    {
+      "level": 1,
+      "title": "9.2 AP·ROC와 단위가 다른 수치의 비교",
+      "page": 22,
+      "anchor": "section-28"
+    },
+    {
+      "level": 1,
+      "title": "9.3 DEDALE 내부 결과와 v1/v2의 절충",
+      "page": 22,
+      "anchor": "section-29"
+    },
+    {
+      "level": 1,
+      "title": "9.4 호스트 제외·미학습 문자열 실험",
+      "page": 23,
+      "anchor": "section-30"
+    },
+    {
+      "level": 0,
+      "title": "10. 외부 평가와 일반화 실패",
+      "page": 24,
+      "anchor": "chapter-10"
+    },
+    {
+      "level": 1,
+      "title": "10.1 RulePilot에서 확인한 초기 외부 실패",
+      "page": 24,
+      "anchor": "section-31"
+    },
+    {
+      "level": 1,
+      "title": "10.2 Cerberus 정답 연결과 평가 모집단",
+      "page": 24,
+      "anchor": "section-32"
+    },
+    {
+      "level": 1,
+      "title": "10.3 고정 v1/v2 외부 결과를 수치로 해석",
+      "page": 25,
+      "anchor": "section-33"
+    },
+    {
+      "level": 1,
+      "title": "10.4 텍스트 제외 비교군과 NLP 기여의 범위",
+      "page": 25,
+      "anchor": "section-34"
+    },
+    {
+      "level": 1,
+      "title": "10.5 임계값 완화의 교환과 호스트별 차이",
+      "page": 26,
+      "anchor": "section-35"
+    },
+    {
+      "level": 0,
+      "title": "11. 오탐·미탐의 원인 분석",
+      "page": 27,
+      "anchor": "chapter-11"
+    },
+    {
+      "level": 1,
+      "title": "11.1 무해한 3행에서도 경보가 나는 사례",
+      "page": 27,
+      "anchor": "section-36"
+    },
+    {
+      "level": 1,
+      "title": "11.2 문맥 제거 점검이 해결책 자체는 아닌 이유",
+      "page": 28,
+      "anchor": "section-37"
+    },
+    {
+      "level": 1,
+      "title": "11.3 다음 성능 개선에서 무엇을 먼저 검증해야 하는가",
+      "page": 28,
+      "anchor": "section-38"
+    },
+    {
+      "level": 0,
+      "title": "12. 세 사람의 코드 검토와 채택 판단",
+      "page": 28,
+      "anchor": "chapter-12"
+    },
+    {
+      "level": 1,
+      "title": "12.1 세 구현은 같은 실험이 아니었다",
+      "page": 28,
+      "anchor": "section-39"
+    },
+    {
+      "level": 1,
+      "title": "12.2 서우상 구현에서 확인한 것과 확인하지 않은 것",
+      "page": 29,
+      "anchor": "section-40"
+    },
+    {
+      "level": 1,
+      "title": "12.3 김형민 구현에서 두 단계 OR 결합을 채택하지 않은 이유",
+      "page": 29,
+      "anchor": "section-41"
+    },
+    {
+      "level": 1,
+      "title": "12.4 추가 학습 없이 통합한 경계",
+      "page": 30,
+      "anchor": "section-42"
+    },
+    {
+      "level": 0,
+      "title": "13. 앱의 동작과 데이터 보존",
+      "page": 31,
+      "anchor": "chapter-13"
+    },
+    {
+      "level": 1,
+      "title": "13.1 입력에서 경보 화면까지의 경로",
+      "page": 31,
+      "anchor": "section-43"
+    },
+    {
+      "level": 1,
+      "title": "13.2 모델별 DB·출처 분리·늦게 도착한 이벤트",
+      "page": 31,
+      "anchor": "section-44"
+    },
+    {
+      "level": 1,
+      "title": "13.3 읽기 전용 Windows 수집과 권한의 영향",
+      "page": 32,
+      "anchor": "section-45"
+    },
+    {
+      "level": 1,
+      "title": "13.4 프로세스 근거를 읽는 방법",
+      "page": 32,
+      "anchor": "section-46"
+    },
+    {
+      "level": 1,
+      "title": "13.5 사건·5분 구간·경보 이벤트 수는 서로 다르다",
+      "page": 33,
+      "anchor": "section-47"
+    },
+    {
+      "level": 1,
+      "title": "13.6 로컬 접근·입력 제한·개인 기록",
+      "page": 34,
+      "anchor": "section-48"
+    },
+    {
+      "level": 1,
+      "title": "13.7 실제 입력 JSON 한 건을 읽어보기",
+      "page": 34,
+      "anchor": "section-49"
+    },
+    {
+      "level": 0,
+      "title": "14. 실행·재현·검증",
+      "page": 35,
+      "anchor": "chapter-14"
+    },
+    {
+      "level": 1,
+      "title": "14.1 새 PC에서 앱을 사용하는 순서",
+      "page": 35,
+      "anchor": "section-50"
+    },
+    {
+      "level": 1,
+      "title": "14.2 결과 확인·외부 재평가·전체 재현의 차이",
+      "page": 36,
+      "anchor": "section-51"
+    },
+    {
+      "level": 1,
+      "title": "14.3 검사에서 통과한 범위와 남은 범위",
+      "page": 36,
+      "anchor": "section-52"
+    },
+    {
+      "level": 1,
+      "title": "14.4 노트북·가중치·실행 묶음을 추적하는 법",
+      "page": 37,
+      "anchor": "section-53"
+    },
+    {
+      "level": 1,
+      "title": "14.5 파일 추론과 자주 만나는 오류",
+      "page": 37,
+      "anchor": "section-54"
+    },
+    {
+      "level": 0,
+      "title": "15. 보조 실험 ACME와 전체 결론",
+      "page": 38,
+      "anchor": "chapter-15"
+    },
+    {
+      "level": 1,
+      "title": "15.1 ACME4에서 얻은 다른 형태의 부정적 결과",
+      "page": 38,
+      "anchor": "section-55"
+    },
+    {
+      "level": 1,
+      "title": "15.2 연구 질문에 대한 최종 답",
+      "page": 39,
+      "anchor": "section-56"
+    },
+    {
+      "level": 0,
+      "title": "16. 발표·인계에 바로 쓰는 설명",
+      "page": 39,
+      "anchor": "chapter-16"
+    },
+    {
+      "level": 1,
+      "title": "16.1 발표의 논리와 시연 순서",
+      "page": 39,
+      "anchor": "section-57"
+    },
+    {
+      "level": 1,
+      "title": "16.2 예상 질문: NLP와 모델 선택",
+      "page": 40,
+      "anchor": "section-58"
+    },
+    {
+      "level": 1,
+      "title": "16.3 예상 질문: 성능·실사용·완료 기준",
+      "page": 41,
+      "anchor": "section-59"
+    },
+    {
+      "level": 0,
+      "title": "17. 용어·파일·출처 사전",
+      "page": 41,
+      "anchor": "chapter-17"
+    },
+    {
+      "level": 1,
+      "title": "17.1 처음 보는 팀원을 위한 용어",
+      "page": 41,
+      "anchor": "section-60"
+    },
+    {
+      "level": 1,
+      "title": "17.2 코드를 읽을 때 시작할 파일",
+      "page": 42,
+      "anchor": "section-61"
+    },
+    {
+      "level": 1,
+      "title": "17.3 데이터와 설명의 출처를 구분하기",
+      "page": 43,
+      "anchor": "section-62"
+    }
+  ],
+  "figures_inventory": [
+    {
+      "key": "architecture",
+      "path": "outputs/final/report_figures/architecture.png",
+      "caption": "그림 1. 현재 v2의 예측 경로. 512는 글자 수가 아닌 바이트 수이며, 텍스트와 이벤트 순서는 서로 다른 인코더가 처리한다.",
+      "sources": [
+        "tools/v2_input.py",
+        "tools/v2_model.py"
+      ]
+    },
+    {
+      "key": "causal_timeline",
+      "path": "outputs/final/report_figures/causal_timeline.png",
+      "caption": "그림 2. 과거 문맥의 시간 경계. 같은 시각 기록을 배치 경계 때문에 먼저 넣으면 처리 방식에 따라 미래 정보가 섞일 수 있다.",
+      "sources": [
+        "tools/v2_pipeline.py",
+        "tools/v2_predict.py"
+      ]
+    },
+    {
+      "key": "learning_curves",
+      "path": "outputs/final/report_figures/learning_curves.png",
+      "caption": "그림 3. 사용자가 완료한 학습의 저장 이력. 텍스트 모델은 3 epoch, 텍스트 제외 모델은 1 epoch가 선택됐다. 이 그림을 위해 재학습하지 않았다.",
+      "sources": [
+        "outputs/v2/models/nlp_context_audit.json",
+        "outputs/v2/models/no_text_context_audit.json"
+      ]
+    },
+    {
+      "key": "external_confusion",
+      "path": "outputs/final/report_figures/external_confusion.png",
+      "caption": "그림 4. 같은 Cerberus 이벤트의 혼동행렬. 고정 보정 예산 0.01%이며 v2도 양성 12,031개를 놓쳤다. 두 모델의 실제 FPR은 서로 다르다.",
+      "sources": [
+        "outputs/posttrain/external_metrics.csv"
+      ]
+    },
+    {
+      "key": "retrospective",
+      "path": "outputs/final/report_figures/retrospective.png",
+      "caption": "그림 5. 세 실제 FPR 목표에서의 사후 진단. 시험 정답으로 읽은 곡선상의 점이며 앱 기준으로 적용하지 않았다. 아주 낮은 FPR 구간에서는 v1이 더 높은 경우도 있다.",
+      "sources": [
+        "outputs/posttrain/external_retrospective_roc.csv"
+      ]
+    },
+    {
+      "key": "operating_points",
+      "path": "outputs/final/report_figures/operating_points.png",
+      "caption": "그림 6. 보정 예산을 완화하면 정탐과 배경 경보가 함께 늘어난다. 0.01% 보정 예산의 실제 외부 FPR도 4.24%이므로 예산과 실측을 구분한다.",
+      "sources": [
+        "outputs/posttrain/external_metrics.csv"
+      ]
+    },
+    {
+      "key": "runtime_architecture",
+      "path": "outputs/final/report_figures/runtime_architecture.png",
+      "caption": "그림 7. 예측과 검토 계층의 경계. 아래 두 검토 기능은 원래 경보를 보존하며 모델 점수로 되돌아가지 않는다.",
+      "sources": [
+        "tools/full_service.py",
+        "tools/full_review.py"
+      ]
+    },
+    {
+      "key": "process_screenshot",
+      "path": "outputs/final/report_figures/process-evidence.png",
+      "caption": "그림 8. 합성 테스트 DB의 프로세스 근거 화면. 실시간 개인 로그나 실제 해킹 성공을 보여주는 화면이 아니다.",
+      "sources": [
+        "outputs/final/browser_validation.json"
+      ]
+    },
+    {
+      "key": "window_screenshot",
+      "path": "outputs/final/report_figures/window-desktop.png",
+      "caption": "그림 9. 호스트·출처별 UTC 5분 구간 화면. 묶음 수와 원래 경보 수가 모두 표시된다.",
+      "sources": [
+        "outputs/final/browser_validation.json"
+      ]
+    },
+    {
+      "key": "research_screenshot",
+      "path": "outputs/final/report_figures/research-desktop.png",
+      "caption": "그림 10. 고정 평가 결과 화면. 현재 PDF는 문서를 확장한 것이며 화면의 고정 탐지 지표는 유지된다.",
+      "sources": [
+        "outputs/final/browser_validation.json"
+      ]
+    }
+  ],
+  "qa_state": "layout and full rendered-page visual inspection passed",
+  "publication": "local PDF and local execution bundle; no external upload",
+  "qa_evidence": "outputs/final/pdf_validation.json"
+}

@@ -1,0 +1,11 @@
+{
+  "archive": "dist/LogGuard_AI_final_team_app.zip",
+  "bytes": 13452305,
+  "sha256": "d70607b993f2ac9ab5a96b5de2f40777f4d7bcda728b392bf4a240bbe12ef597",
+  "file_count": 280,
+  "runtime_core_sha256": "195423f58c59842937d82cc51220edc5104c8eceb7e997a1b34ec08dfefc59ab",
+  "all_member_hashes_verified": true,
+  "isolated_cpu_core_verified": true,
+  "contains_model_weights": true,
+  "external_upload": false
+}

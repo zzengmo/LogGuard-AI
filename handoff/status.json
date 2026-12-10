@@ -1,7 +1,7 @@
 {
-  "date_kst": "2026-12-09",
-  "state": "v2_user_trained_external_reviewed_app_connected",
-  "latest_user_request": "Complete false-positive analysis, unseen external comparison and app integration; all new model training remains user-run.",
+  "date_kst": "2026-12-10",
+  "state": "final_no_retraining_integration_validated",
+  "latest_user_request": "Finalize the three-person project without additional training; preserve learned predictions and integrate review/grouping features.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -32,7 +32,7 @@
   "full_notebook_execution_complete": true,
   "full_report_complete": true,
   "existing_pdf": "current full-data and research/application report",
-  "next_stage": "Use start.ps1; new model training only at explicit user action.",
+  "next_stage": "Use start.ps1, final PDF and local final team app bundle; no new training.",
   "checkpoint": "work/full/features/checkpoint.joblib",
   "active_sessions": {},
   "restore_instructions": "handoff/RUN_APP_OTHER_PC.md",
@@ -57,10 +57,19 @@
   "posttrain_results": "outputs/posttrain",
   "default_app_model": "v2",
   "app_version_switching": true,
-  "local_app_archive": "dist/LogGuard_AI_v2_validated_app.zip",
+  "local_app_archive": "dist/LogGuard_AI_final_team_app.zip",
   "github_app_release": "https://github.com/zzengmo/LogGuard-AI-Releases/releases/tag/v2-validated-app-2026-12-09",
   "github_publication_verification": "handoff/app_release.json is recorded after server-side upload verification",
   "github_runtime_repository": "https://github.com/zzengmo/LogGuard-AI-Releases",
   "runtime_release_private": true,
-  "current_posttrain_published_to_github": true
+  "current_posttrain_published_to_github": true,
+  "final_pdf": "output/pdf/LogGuard_AI_최종통합_설명서.pdf",
+  "final_results": "outputs/final",
+  "new_training_performed": false,
+  "review_features_change_predictions": false,
+  "current_final_published_to_github": false,
+  "final_pdf_pages": 43,
+  "final_pdf_sections": 63,
+  "detailed_report_manifest": "outputs/final/detailed_report_manifest.json",
+  "summary_pdf": "output/pdf/LogGuard_AI_최종통합_요약본.pdf"
 }

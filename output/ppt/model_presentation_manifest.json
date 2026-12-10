@@ -1,0 +1,117 @@
+{
+  "presentation": "output/ppt/LogGuard_AI_모델_발표자료.pptx",
+  "slides": 10,
+  "scope": "model section only; no cover, overview or application demonstration slides",
+  "reference_pages_used_for_structure": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "reference_pdf_sha256": "67fb4936649f5999f07910ef7d2866f6201704649119c198371db62f18f9d61b",
+  "reference_content_reused": false,
+  "existing_overview_sha256": "e3627a5039bcd9ecb775457651c5816657977ba10aa47ad898e2e1a53db2e66a",
+  "existing_overview_unchanged": true,
+  "training_performed": false,
+  "inference_performed": false,
+  "frozen_models_and_thresholds_verified": true,
+  "slide_titles": [
+    "데이터 소개",
+    "데이터 분할",
+    "EDA 및 전처리",
+    "NLP 입력 구성",
+    "모델 탐색 및 비교",
+    "메인 모델링",
+    "학습과 모델 선택",
+    "경보 판정 및 평가",
+    "모델 사용 효과",
+    "기대효과와 한계"
+  ],
+  "source_artifacts": [
+    {
+      "path": "outputs/full/dedale_split_counts.csv",
+      "sha256": "6c6769873108a8fe2f56edacbb84cfff8249c5821804f558a4ee0ca45fd255a6"
+    },
+    {
+      "path": "outputs/full/dedale_join_audit.json",
+      "sha256": "bdb48aeca5f14933405ddb15122ded2cd70dceb80e9455a366bb962943c8abbf"
+    },
+    {
+      "path": "outputs/v2/training_weights.json",
+      "sha256": "99139b3761f2052c127ed76d307ce60b1c12a78f59cb7158967e0f93e7962df1"
+    },
+    {
+      "path": "configs/v2.json",
+      "sha256": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751"
+    },
+    {
+      "path": "tools/v2_input.py",
+      "sha256": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c"
+    },
+    {
+      "path": "tools/v2_model.py",
+      "sha256": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c"
+    },
+    {
+      "path": "tools/v2_pipeline.py",
+      "sha256": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05"
+    },
+    {
+      "path": "outputs/v2/models/nlp_context_audit.json",
+      "sha256": "bdf3f188965c1c093daadb5e1d7452971b791d0af8e38798113f92084f85b93e"
+    },
+    {
+      "path": "outputs/v2/models/no_text_context_audit.json",
+      "sha256": "87ae7bcccc76d7bc4763874dbeb1eadddc0b16c5a95ef90920e812515ccc09d4"
+    },
+    {
+      "path": "outputs/posttrain/benign_context_probe.csv",
+      "sha256": "3aa5a53f22275901325526cb13fd9965076e1653d7915dbceee891bd94b34aba"
+    },
+    {
+      "path": "outputs/posttrain/external_metrics.csv",
+      "sha256": "d6aee331e7d6f5a896170c39eee0d4d8640d5650be6b52c9a71ffe35c23aa5f5"
+    },
+    {
+      "path": "outputs/posttrain/external_data_audit.json",
+      "sha256": "52afbea6c974e2f5cb2b27fadfa262f363237442ae9f69b5abee09a631bfd806"
+    },
+    {
+      "path": "outputs/posttrain/external_summary.json",
+      "sha256": "c464e61857949527e00d1e57ee5b9d6f5d976e3ea2da542f8dd36ece5533a18f"
+    },
+    {
+      "path": "outputs/posttrain/external_retrospective_roc.csv",
+      "sha256": "0f02f9296300a9106a695dddd132bbd1fb7b6d3a8d31d8c704da06f33353b316"
+    },
+    {
+      "path": "outputs/release/operational_summary.json",
+      "sha256": "c90737cae86a66f621d6c30b7f642dec3368fe65f9af77bda36f9fb8a98096a1"
+    },
+    {
+      "path": "outputs/final/frozen_artifacts.json",
+      "sha256": "789d3cbc88463c2d511ce8962ca4872e038e69863e18ed09242486c2afc4a894"
+    }
+  ],
+  "pptx_sha256": "bc6c002dd7ef2cf51b01bdbdf173f0bcef5c6955e9ffab19687722dc462bb26b",
+  "visual_review_complete": true,
+  "editable_charts": true,
+  "validation": "PowerPoint rendering, native text bounds, chart data, notes and all 10 PDF pages verified",
+  "files": [
+    {
+      "path": "output/ppt/LogGuard_AI_모델_발표자료.pptx",
+      "bytes": 91867,
+      "sha256": "bc6c002dd7ef2cf51b01bdbdf173f0bcef5c6955e9ffab19687722dc462bb26b"
+    },
+    {
+      "path": "output/ppt/LogGuard_AI_모델_미리보기.pdf",
+      "bytes": 266739,
+      "sha256": "156a2a0df33c05335a7502001e87cc9fd3edea2472b4ab7f060bccc828ffeafc"
+    }
+  ]
+}

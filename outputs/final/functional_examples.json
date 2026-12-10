@@ -1,0 +1,28 @@
+{
+  "examples": [
+    {
+      "model": "v1",
+      "input_events": 163,
+      "preserved_alert_events": 24,
+      "repeated_action_cases": 24,
+      "all_five_minute_windows": 2,
+      "alert_five_minute_windows": 1,
+      "summary_preserves_all_alerts": true,
+      "performance_evaluation": false,
+      "sample_scope": "3 harmless synthetic rows + 160 reconstructed public rows; not an independent attack evaluation"
+    },
+    {
+      "model": "v2",
+      "input_events": 163,
+      "preserved_alert_events": 26,
+      "repeated_action_cases": 25,
+      "all_five_minute_windows": 2,
+      "alert_five_minute_windows": 2,
+      "summary_preserves_all_alerts": true,
+      "performance_evaluation": false,
+      "sample_scope": "3 harmless synthetic rows + 160 reconstructed public rows; not an independent attack evaluation"
+    }
+  ],
+  "training_performed": false,
+  "personal_logs_used": false
+}
