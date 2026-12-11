@@ -1,0 +1,1058 @@
+{
+  "created_kst": "2026-12-11T17:48:03+09:00",
+  "source_pptx": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요.pptx",
+  "source_sha256": "8e5135570aa8b832a82693af39867453b313404f4ef12e05d15e169c2f0319e8",
+  "source_pptx_unchanged": true,
+  "source_slides": 42,
+  "output": "C:\\Users\\kdt66\\Desktop\\LOG Trapic\\output\\pdf\\LogGuard_AI_PPT맞춤_팀원학습가이드.pdf",
+  "output_sha256": "8222077989f1ca47f7b4723d47dfb4ba7b3e426607652700ba5ab73f69aff7c6",
+  "pdf_pages": 42,
+  "content_scope": "PPT-aligned instructional guide, concepts, implementation, examples, QA and self-assessment",
+  "question_answers": 24,
+  "self_assessment_questions": 12,
+  "source_files": {
+    "configs/v2_dedale_only.json": "e04c66c830daeda00cda9b9ed96a98eeb2019bf33ed7824d156a8a417acd89cf",
+    "desktop/LogGuardWindow.cs": "512aaf81a49f14127529dd2d10736156272304418eedb09c240af069a56d34d0",
+    "handoff/REALTIME_APP.md": "c3549e01ea73be8fea4a7f3dae9111bb29f8111ea7e19776cc7036bdb78a0870",
+    "handoff/data_manifest.json": "9880913c8852bbe352ca58d0fa72a8fd3b780fc3fbf5ed0561ad01de7e140cde",
+    "output/ppt/full_presentation_script_manifest.json": "48d2958ffc5dfae249717be6ceffd4f791f91e218cdf63a070199d210a3a9cc2",
+    "output/ppt/nlp_presentation_manifest.json": "2759c1c7990dc943f6cabe7835a83364ae41ffe2427abba9a165918549585371",
+    "outputs/full/archive_coverage.json": "6b1f7b46daf6e8eecc08b6e2db6efef7af58a2147b285431ab17d64f1bb6e65a",
+    "outputs/full/dedale_join_audit.json": "bdb48aeca5f14933405ddb15122ded2cd70dceb80e9455a366bb962943c8abbf",
+    "outputs/full/models/deep_full_seed42.json": "2f3c7099d4c6e81750103b5862d9583e0b82eec7fc51dd6570de7f1d79a9c8dc",
+    "outputs/posttrain/app_deployment.json": "e351dd1bdbf06c2dce4015da35c2cda6cd43ae47a7d5db39468d8ffaffa3c58e",
+    "outputs/posttrain/external_metrics.csv": "d6aee331e7d6f5a896170c39eee0d4d8640d5650be6b52c9a71ffe35c23aa5f5",
+    "outputs/presentation_eda/column_dictionary.csv": "9985eb3235e370f79439e4ee7f9719865844e65d15dcf0e30cfc23166da683f8",
+    "outputs/presentation_eda/column_quality.csv": "878db1187a6a620cebe0f2f320e61da0d412b6b812359ce4adcaa3c857972c67",
+    "outputs/presentation_eda/event_distribution.csv": "b7454f72fe9b257ba52fa668f875e094674a776d8fdc6c359174535c52ffb06a",
+    "outputs/presentation_eda/summary.json": "8eb1c3ab4787949712bea2176704dcaba4754c28ba44fcefd6584d507f0a4328",
+    "outputs/release/operational_comparison.csv": "a247932742c1e62f97a00fb6cd4b4ec82d891c4f5d551f23cfc6a0fddd53d835",
+    "outputs/v2_dedale_only/dataset_audit.json": "1454c38d1e7a37ff5415ca534b43c1a520a6d7cd9d7ff93c9c111d955fd43427",
+    "outputs/v2_dedale_only/external/external_data_audit.json": "52afbea6c974e2f5cb2b27fadfa262f363237442ae9f69b5abee09a631bfd806",
+    "outputs/v2_dedale_only/external/external_metrics.csv": "669eba5ea69441858985901bbd736a0f6cf7bdce20ebbaedbb3446a3f1a99488",
+    "outputs/v2_dedale_only/external/external_protocol.json": "2a454e0b2eacfa564a32f06757066c14c68239359e88c554745391718c7d99ec",
+    "outputs/v2_dedale_only/external/retrospective_roc.csv": "af4f3705980cf1d20a6c6a483f9fc7159548abf976e70d87200f65246c374ea6",
+    "outputs/v2_dedale_only/metrics.csv": "feb2371165e983fd8ee61206c61bc50073f70c8294d84b3f03286758e3dcd7fb",
+    "outputs/v2_dedale_only/models/nlp_context_audit.json": "035a389438f85326009b26663d09afe86c9d99652fdf58d527c942f08751a6fc",
+    "outputs/v2_dedale_only/training_complete.json": "505042b61da5ca951ab3ec3f353acbbcb017ae04a853881ace2af1cc4e571a6c",
+    "outputs/v2_dedale_only/training_weights.json": "8d962592a48b5c3252026fc86e2fd19c71216ba72dee2f4fdc80f94f156b4dfd",
+    "tools/app_models.py": "4f44021af18a13b20b1ef896c1d1877cbb011c85a171fb6c72d10c1fc2e4c342",
+    "tools/full_evaluate.py": "a5e9e49485726c7118060de369f17a7c3346a20167d9a017f3bd3ceb786c5aff",
+    "tools/full_extract.py": "9250e877ff290118015ef5d0f6db062dfeaec9c601e03e49254357450f0b34cd",
+    "tools/full_features.py": "03853affb7aa355a43a2146fe510765f95648cbaae348e841483a35e45cc941d",
+    "tools/full_prepare.py": "46f5483598174fd9334038e161b08d79aef1885c1d3de20ca3be8eedb4a4d40f",
+    "tools/full_review.py": "e5f415a2d9cbe82d021fd934d135d645efebc0265b949eeaa73a0b478e2a669a",
+    "tools/full_train.py": "1b19d60715f5eaab7ae61fad421e6cbd3bc22c785a2acfbedbbf8c1f764db4d6",
+    "tools/monitor_details.py": "a907436ebd094ffc79822772b02e1cc96d408cfd1851e98311d75ecf954e9417",
+    "tools/monitor_server.py": "82037057b3d755e0356ffbec0a1d34b0c89084a64b2e5a0cf38eda5a58cffd02",
+    "tools/monitor_service.py": "29effe1e93b982dd8ef741781cb0a46d87bee797a8bf99b2b6ebbb8a1c7a7faf",
+    "tools/v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools/v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools/v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "tools/v2_predict.py": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add",
+    "work/full/prepared_manifest.json": "066c25539643f581edfa9590e2301e3a50e40c9ebc8185ab9cdc9856a0d104a6"
+  },
+  "guide_code_sha256": "f2276fd4a1cefd1f2af8307564bf5a9608f867d9a5b0b8b03dc4442be61ad041",
+  "content_code_sha256": "f8ebcea723328decaa4c4946bd4c88dea0378ca87b5f570ad7e4b62e7c8253f0",
+  "metrics_verified": [
+    {
+      "model": "deep_full",
+      "split": "test",
+      "budget": "0.0001",
+      "n": "4329738",
+      "positive": "703",
+      "negative": "4329035",
+      "TP": "701",
+      "FP": "5905",
+      "FN": "2",
+      "TN": "4323130",
+      "accuracy": "0.998635714216426",
+      "all_normal_accuracy": "0.9998376345173772",
+      "recall": "0.9971550497866288",
+      "precision": "0.1061156524371783",
+      "FPR": "0.0013640453357387",
+      "FP_per_10000": "13.640453357387964",
+      "threshold": "1.147303104400635",
+      "FPR_Wilson_low": "0.0013297171211296",
+      "FPR_Wilson_high": "0.0013992585319586",
+      "AP": "0.9630438121963494",
+      "ROC_AUC": "0.999986060250968",
+      "retrospective_recall_at_budget": "0.9871977240398292"
+    },
+    {
+      "model": "nlp_context",
+      "role": "test",
+      "source": "dedale",
+      "budget": "0.0001",
+      "n": "4329738",
+      "positive": "703",
+      "negative": "4329035",
+      "TP": "641",
+      "FP": "280",
+      "FN": "62",
+      "TN": "4328755",
+      "accuracy": "0.9999210113868322",
+      "all_normal_accuracy": "0.9998376345173773",
+      "recall": "0.9118065433854907",
+      "precision": "0.6959826275787188",
+      "FPR": "6.467954174544673e-05",
+      "FP_per_10000": "0.6467954174544673",
+      "threshold": "0.0",
+      "FPR_Wilson_low": "5.7534384905017996e-05",
+      "FPR_Wilson_high": "7.271198631756168e-05",
+      "AP": "0.9230445951738705",
+      "ROC_AUC": "0.9991246060720095",
+      "retrospective_recall_at_budget": "0.918918918918919"
+    },
+    {
+      "model": "v1_nlp_single",
+      "budget": "0.0001",
+      "n": "64538",
+      "positive": "16547",
+      "negative": "47991",
+      "TP": "2283",
+      "FP": "3407",
+      "FN": "14264",
+      "TN": "44584",
+      "recall": "0.13797062911706048",
+      "precision": "0.40123022847100176",
+      "FPR": "0.07099247775624597",
+      "FP_per_10000": "709.9247775624597",
+      "AP_raw_score": "0.30059400071338754",
+      "ROC_AUC_raw_score": "0.5245497132120382",
+      "threshold_fit_on_external": "False"
+    },
+    {
+      "model": "v2_dedale_only",
+      "budget": "0.0001",
+      "n": "64538",
+      "positive": "16547",
+      "negative": "47991",
+      "TP": "4983",
+      "FP": "5755",
+      "FN": "11564",
+      "TN": "42236",
+      "recall": "0.301142201003203",
+      "precision": "0.4640528962562861",
+      "FPR": "0.1199183180179617",
+      "FP_per_10000": "1199.183180179617",
+      "AP_raw_score": "0.4124309238212538",
+      "ROC_AUC_raw_score": "0.6407121309410015",
+      "threshold_fit_on_external": "False"
+    }
+  ],
+  "toy_tfidf_verified": {
+    "idf": 1.2876820724517808,
+    "rare_normalized": 0.46609584262774545,
+    "common_normalized": 0.3619650009883935
+  },
+  "protected_before": {
+    "outputs\\v2\\models\\nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "outputs\\v2\\models\\no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+    "tools\\v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools\\v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools\\v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+    "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "outputs/v2_dedale_only/models/nlp_context.pt": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a"
+  },
+  "protected_after": {
+    "outputs\\v2\\models\\nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "outputs\\v2\\models\\no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+    "tools\\v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools\\v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools\\v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+    "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "outputs/v2_dedale_only/models/nlp_context.pt": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a"
+  },
+  "models_and_policies_preserved": true,
+  "training_performed": false,
+  "inference_performed": false,
+  "preprocessing_performed": false,
+  "ppt_modified": false,
+  "published": false,
+  "page_layout": [
+    {
+      "page": 1,
+      "title": "LogGuard AI\n팀원 학습 가이드",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 470.9,
+      "available_height": 687.3897637795277,
+      "bottom": 288.9897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 2,
+      "title": "공부 순서와 PPT 연결표",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 397.8,
+      "available_height": 687.3897637795277,
+      "bottom": 362.0897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 3,
+      "title": "먼저 알아야 할 보안·로그 용어",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 429.3,
+      "available_height": 687.3897637795277,
+      "bottom": 330.58976377952763,
+      "minimum": 72.5
+    },
+    {
+      "page": 4,
+      "title": "왜 NLP와 문맥을 함께 사용하는가",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 413.3,
+      "available_height": 687.3897637795277,
+      "bottom": 346.58976377952763,
+      "minimum": 72.5
+    },
+    {
+      "page": 5,
+      "title": "DEDALE 데이터의 실제 분석 범위",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 460.0,
+      "available_height": 687.3897637795277,
+      "bottom": 299.8897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 6,
+      "title": "17개 컬럼: 식별·분할·정답",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 458.5,
+      "available_height": 687.3897637795277,
+      "bottom": 301.38976377952764,
+      "minimum": 72.5
+    },
+    {
+      "page": 7,
+      "title": "17개 컬럼: 텍스트·관계·보조 수치",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 503.8,
+      "available_height": 687.3897637795277,
+      "bottom": 256.08976377952763,
+      "minimum": 72.5
+    },
+    {
+      "page": 8,
+      "title": "EDA: 중복·결측치를 정확히 읽기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 429.3,
+      "available_height": 687.3897637795277,
+      "bottom": 330.58976377952763,
+      "minimum": 72.5
+    },
+    {
+      "page": 9,
+      "title": "CLASS2를 문맥 입력으로 쓴다는 뜻",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 415.8,
+      "available_height": 687.3897637795277,
+      "bottom": 344.0897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 10,
+      "title": "불균형과 분포: 큰 데이터의 함정",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 467.17738828376116,
+      "available_height": 687.3897637795277,
+      "bottom": 292.7123754957666,
+      "minimum": 72.5
+    },
+    {
+      "page": 11,
+      "title": "원본을 순서대로 읽는 공통 전처리",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 465.6,
+      "available_height": 687.3897637795277,
+      "bottom": 294.2897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 12,
+      "title": "시간 분할과 데이터 누출 방지",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 384.5,
+      "available_height": 687.3897637795277,
+      "bottom": 375.3897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 13,
+      "title": "V1 정규화: 무엇을 없애고 남기는가",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 461.40000000000003,
+      "available_height": 687.3897637795277,
+      "bottom": 298.4897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 14,
+      "title": "TF-IDF를 작은 예제로 계산하기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 489.40000000000003,
+      "available_height": 687.3897637795277,
+      "bottom": 270.4897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 15,
+      "title": "64 + 339 + 2 = V1 입력 405",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 397.8,
+      "available_height": 687.3897637795277,
+      "bottom": 362.0897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 16,
+      "title": "과거·부모 문맥을 연결하는 규칙",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 513.7,
+      "available_height": 687.3897637795277,
+      "bottom": 246.18976377952765,
+      "minimum": 72.5
+    },
+    {
+      "page": 17,
+      "title": "GRU와 MLP를 처음 이해하기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 518.9,
+      "available_height": 687.3897637795277,
+      "bottom": 240.9897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 18,
+      "title": "V1 신경망 구조를 끝까지 따라가기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 524.7,
+      "available_height": 687.3897637795277,
+      "bottom": 235.18976377952765,
+      "minimum": 72.5
+    },
+    {
+      "page": 19,
+      "title": "학습과 임계값 보정은 다른 작업",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 450.20000000000005,
+      "available_height": 687.3897637795277,
+      "bottom": 309.68976377952765,
+      "minimum": 72.5
+    },
+    {
+      "page": 20,
+      "title": "평가 지표: 분모부터 확인하기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 417.8,
+      "available_height": 687.3897637795277,
+      "bottom": 342.0897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 21,
+      "title": "V1 내부 결과와 보정 예산",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 381.5,
+      "available_height": 687.3897637795277,
+      "bottom": 378.3897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 22,
+      "title": "Cerberus 외부 정답 연결과 범위",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 425.4,
+      "available_height": 687.3897637795277,
+      "bottom": 334.48976377952766,
+      "minimum": 72.5
+    },
+    {
+      "page": 23,
+      "title": "V1 외부 실패에서 V2 가설로",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 413.9,
+      "available_height": 687.3897637795277,
+      "bottom": 345.9897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 24,
+      "title": "V2 공통 입력 계약과 재추출",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 469.0,
+      "available_height": 687.3897637795277,
+      "bottom": 290.8897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 25,
+      "title": "512바이트 입력과 앞·뒤 보존",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 535.5999999999999,
+      "available_height": 687.3897637795277,
+      "bottom": 224.28976377952773,
+      "minimum": 72.5
+    },
+    {
+      "page": 26,
+      "title": "바이트 임베딩·CNN·Transformer",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 576.7,
+      "available_height": 687.3897637795277,
+      "bottom": 183.1897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 27,
+      "title": "V2의 범주·수치와 이벤트 96차원",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 422.6,
+      "available_height": 687.3897637795277,
+      "bottom": 337.2897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 28,
+      "title": "현재 점수 + gate × 문맥 보정값",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 566.4,
+      "available_height": 687.3897637795277,
+      "bottom": 193.48976377952766,
+      "minimum": 72.5
+    },
+    {
+      "page": 29,
+      "title": "V1·V2 학습 전략의 실제 차이",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 469.0,
+      "available_height": 676.8897637795277,
+      "bottom": 290.8897637795277,
+      "minimum": 83.0
+    },
+    {
+      "page": 30,
+      "title": "내부·외부 결과를 함께 읽기",
+      "scale": 0.94,
+      "body_font_pt": 9.87,
+      "content_height": 676.1060488448251,
+      "available_height": 687.3897637795277,
+      "bottom": 83.78371493470272,
+      "minimum": 72.5
+    },
+    {
+      "page": 31,
+      "title": "추가·상실 탐지와 같은 FP 상한",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 393.8,
+      "available_height": 687.3897637795277,
+      "bottom": 366.0897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 32,
+      "title": "발표 모델과 시연 앱 모델 구분",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 444.6,
+      "available_height": 676.8897637795277,
+      "bottom": 315.2897637795277,
+      "minimum": 83.0
+    },
+    {
+      "page": 33,
+      "title": "실시간 시스템의 실제 구성",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 577.2,
+      "available_height": 687.3897637795277,
+      "bottom": 182.68976377952768,
+      "minimum": 72.5
+    },
+    {
+      "page": 34,
+      "title": "경보·경로·근거를 읽는 방법",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 485.7,
+      "available_height": 687.3897637795277,
+      "bottom": 274.18976377952765,
+      "minimum": 72.5
+    },
+    {
+      "page": 35,
+      "title": "결론과 개선방안을 방어하는 법",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 459.6,
+      "available_height": 687.3897637795277,
+      "bottom": 300.2897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 36,
+      "title": "예상 질문 ① 데이터·전처리",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 458.59999999999997,
+      "available_height": 687.3897637795277,
+      "bottom": 301.2897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 37,
+      "title": "예상 질문 ② NLP·모델",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 458.6,
+      "available_height": 687.3897637795277,
+      "bottom": 301.2897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 38,
+      "title": "예상 질문 ③ 평가·시스템",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 504.7,
+      "available_height": 687.3897637795277,
+      "bottom": 255.18976377952765,
+      "minimum": 72.5
+    },
+    {
+      "page": 39,
+      "title": "자가 점검: 답을 가리고 풀기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 488.1,
+      "available_height": 687.3897637795277,
+      "bottom": 271.7897637795276,
+      "minimum": 72.5
+    },
+    {
+      "page": 40,
+      "title": "자가 점검 정답과 수치 읽기",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 504.6,
+      "available_height": 687.3897637795277,
+      "bottom": 255.28976377952762,
+      "minimum": 72.5
+    },
+    {
+      "page": 41,
+      "title": "발표 직전 한 장 복습",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 500.59999999999997,
+      "available_height": 687.3897637795277,
+      "bottom": 259.2897637795277,
+      "minimum": 72.5
+    },
+    {
+      "page": 42,
+      "title": "근거를 찾아가는 지도",
+      "scale": 1,
+      "body_font_pt": 10.5,
+      "content_height": 585.1000000000001,
+      "available_height": 687.3897637795277,
+      "bottom": 174.78976377952773,
+      "minimum": 72.5
+    }
+  ],
+  "validation": {
+    "page_count": 42,
+    "all_content_visible": true,
+    "text_coverage": [
+      {
+        "page": 1,
+        "expected_text_items": 6,
+        "missing_items": 0,
+        "extracted_chars": 724
+      },
+      {
+        "page": 2,
+        "expected_text_items": 24,
+        "missing_items": 0,
+        "extracted_chars": 775
+      },
+      {
+        "page": 3,
+        "expected_text_items": 24,
+        "missing_items": 0,
+        "extracted_chars": 829
+      },
+      {
+        "page": 4,
+        "expected_text_items": 16,
+        "missing_items": 0,
+        "extracted_chars": 848
+      },
+      {
+        "page": 5,
+        "expected_text_items": 20,
+        "missing_items": 0,
+        "extracted_chars": 869
+      },
+      {
+        "page": 6,
+        "expected_text_items": 32,
+        "missing_items": 0,
+        "extracted_chars": 842
+      },
+      {
+        "page": 7,
+        "expected_text_items": 35,
+        "missing_items": 0,
+        "extracted_chars": 859
+      },
+      {
+        "page": 8,
+        "expected_text_items": 24,
+        "missing_items": 0,
+        "extracted_chars": 869
+      },
+      {
+        "page": 9,
+        "expected_text_items": 19,
+        "missing_items": 0,
+        "extracted_chars": 914
+      },
+      {
+        "page": 10,
+        "expected_text_items": 7,
+        "missing_items": 0,
+        "extracted_chars": 694
+      },
+      {
+        "page": 11,
+        "expected_text_items": 7,
+        "missing_items": 0,
+        "extracted_chars": 859
+      },
+      {
+        "page": 12,
+        "expected_text_items": 26,
+        "missing_items": 0,
+        "extracted_chars": 769
+      },
+      {
+        "page": 13,
+        "expected_text_items": 17,
+        "missing_items": 0,
+        "extracted_chars": 801
+      },
+      {
+        "page": 14,
+        "expected_text_items": 33,
+        "missing_items": 0,
+        "extracted_chars": 915
+      },
+      {
+        "page": 15,
+        "expected_text_items": 18,
+        "missing_items": 0,
+        "extracted_chars": 806
+      },
+      {
+        "page": 16,
+        "expected_text_items": 9,
+        "missing_items": 0,
+        "extracted_chars": 836
+      },
+      {
+        "page": 17,
+        "expected_text_items": 28,
+        "missing_items": 0,
+        "extracted_chars": 1006
+      },
+      {
+        "page": 18,
+        "expected_text_items": 9,
+        "missing_items": 0,
+        "extracted_chars": 896
+      },
+      {
+        "page": 19,
+        "expected_text_items": 23,
+        "missing_items": 0,
+        "extracted_chars": 916
+      },
+      {
+        "page": 20,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 803
+      },
+      {
+        "page": 21,
+        "expected_text_items": 20,
+        "missing_items": 0,
+        "extracted_chars": 686
+      },
+      {
+        "page": 22,
+        "expected_text_items": 18,
+        "missing_items": 0,
+        "extracted_chars": 816
+      },
+      {
+        "page": 23,
+        "expected_text_items": 19,
+        "missing_items": 0,
+        "extracted_chars": 879
+      },
+      {
+        "page": 24,
+        "expected_text_items": 21,
+        "missing_items": 0,
+        "extracted_chars": 949
+      },
+      {
+        "page": 25,
+        "expected_text_items": 19,
+        "missing_items": 0,
+        "extracted_chars": 859
+      },
+      {
+        "page": 26,
+        "expected_text_items": 19,
+        "missing_items": 0,
+        "extracted_chars": 999
+      },
+      {
+        "page": 27,
+        "expected_text_items": 18,
+        "missing_items": 0,
+        "extracted_chars": 759
+      },
+      {
+        "page": 28,
+        "expected_text_items": 16,
+        "missing_items": 0,
+        "extracted_chars": 907
+      },
+      {
+        "page": 29,
+        "expected_text_items": 28,
+        "missing_items": 0,
+        "extracted_chars": 1065
+      },
+      {
+        "page": 30,
+        "expected_text_items": 31,
+        "missing_items": 0,
+        "extracted_chars": 743
+      },
+      {
+        "page": 31,
+        "expected_text_items": 24,
+        "missing_items": 0,
+        "extracted_chars": 821
+      },
+      {
+        "page": 32,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 980
+      },
+      {
+        "page": 33,
+        "expected_text_items": 20,
+        "missing_items": 0,
+        "extracted_chars": 1017
+      },
+      {
+        "page": 34,
+        "expected_text_items": 21,
+        "missing_items": 0,
+        "extracted_chars": 962
+      },
+      {
+        "page": 35,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 944
+      },
+      {
+        "page": 36,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 834
+      },
+      {
+        "page": 37,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 785
+      },
+      {
+        "page": 38,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 904
+      },
+      {
+        "page": 39,
+        "expected_text_items": 29,
+        "missing_items": 0,
+        "extracted_chars": 852
+      },
+      {
+        "page": 40,
+        "expected_text_items": 29,
+        "missing_items": 0,
+        "extracted_chars": 894
+      },
+      {
+        "page": 41,
+        "expected_text_items": 28,
+        "missing_items": 0,
+        "extracted_chars": 939
+      },
+      {
+        "page": 42,
+        "expected_text_items": 22,
+        "missing_items": 0,
+        "extracted_chars": 1275
+      }
+    ],
+    "bounds_issues": [],
+    "embedded_fonts": [
+      [
+        "AAAAAA+MalgunGothic",
+        69296
+      ],
+      [
+        "AAAAAA+MalgunGothicBold",
+        79208
+      ],
+      [
+        "AAAAAB+MalgunGothic",
+        91624
+      ],
+      [
+        "AAAAAB+MalgunGothicBold",
+        83748
+      ],
+      [
+        "AAAAAC+MalgunGothic",
+        32060
+      ],
+      [
+        "Helvetica",
+        0
+      ],
+      [
+        "Times-Roman",
+        0
+      ]
+    ],
+    "used_fonts": [
+      "MalgunGothic",
+      "MalgunGothicBold"
+    ],
+    "external_links": [
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.GRU.html",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.TransformerEncoderLayer.html",
+      "https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.random_projection.SparseRandomProjection.html",
+      "https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/"
+    ],
+    "render_directory": "C:\\Users\\kdt66\\Desktop\\LOG Trapic\\work\\ppt_study_guide",
+    "visual_review_complete": true,
+    "visually_reviewed_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42
+    ],
+    "contact_sheets_reviewed": [
+      "contact_01_06.jpg",
+      "contact_07_12.jpg",
+      "contact_13_18.jpg",
+      "contact_19_24.jpg",
+      "contact_25_30.jpg",
+      "contact_31_36.jpg",
+      "contact_37_42.jpg"
+    ],
+    "full_size_reviewed_pages": [
+      14,
+      16,
+      28,
+      30,
+      32,
+      42
+    ],
+    "visual_findings": "All 42 pages inspected. No clipping, overlap or missing Korean glyphs; diagrams, chart labels, source notes and hyperlinks legible.",
+    "unsupported_glyphs_found": false,
+    "bookmark_count": 42,
+    "render_sha256": {
+      "page_01.png": "3cd68056c35564430cde7894bbeffd6e04317ad797b91bae2f1d1301a9574cd5",
+      "page_02.png": "ffaa5b52b4a330ad80511085273639e0b3f027403dfdb4ee02bec4e9e308cc4a",
+      "page_03.png": "25e796fdf9e9fabdad2c27384918c4e753012a5ec346a34afa43cde8a730427f",
+      "page_04.png": "6bb65e5cc96e54020d5f5675302a4d436ea64f3dce0b63c3df1182087a651a7b",
+      "page_05.png": "1ecfc67e16f95de6890cb9ae8f65b9c39717db6e45f9bf8b02c57ffc098bf845",
+      "page_06.png": "c673912411fb30e8bdbbebc377105f30370eb6e2836ed672783dd09a128feb94",
+      "page_07.png": "e738505ffd2dc63cfbf64ff358a1679beba3af996def24ddb27399550b83c389",
+      "page_08.png": "89f542b787ccee088ef1d3b4f848662d01c6999f1c284cbb9d092370ddb91d71",
+      "page_09.png": "e2f1a0d4ab41bc35217d9eeed97210a1a8ad4d19165e2daf784d70aae2684f81",
+      "page_10.png": "d0df33a8d67fd90828ff78892cc38982ff930bf000d63eca688c16a00f0d7606",
+      "page_11.png": "27d70947602f3e56d095e75233a3137cb2b843f00c2f539e59bf29aaa2de1aad",
+      "page_12.png": "1ff9fb8c85c5ebb97c551159c1348a4f296cbbe29943a9970c15f804b6b147b4",
+      "page_13.png": "429572a7e1d56d93a21bfd9d24b7644ea729632a7fd88d35af24592bed3edc70",
+      "page_14.png": "3c5caf16c986b1ad5cf33d6092f602bcf172369968a6409329f2a1af4c9633ce",
+      "page_15.png": "cd06e256c3cbe615f38750130bff54f0aab9201c68fa2b810dbc5be9937b5340",
+      "page_16.png": "5ba47538d1507d3302e872a3fe70f1a7df144709de18234e5c819efbffc8dc14",
+      "page_17.png": "322e43d58c910023d3f984e8e2076925502403e769e65f88fb1f6e88a1c8752d",
+      "page_18.png": "7de58758482abb2454518fe9b70dceed037a169ee327b9824bfd14d41464c787",
+      "page_19.png": "b1d5fea26f2c0fae6c327f5587153b9b5792bff9219dbfdeeccb124accc95dc2",
+      "page_20.png": "371e5303f37d1604bd2229d47d3abdeba4cd7fc60d3f9de6a5593f2a4ba7ade7",
+      "page_21.png": "9c067f2ad1ead13f06f7740a6c7bfc822502085d125435b68f8ceebab6cba4c9",
+      "page_22.png": "01ea8875096f2f95ffcbf590d8cdfb2628a0eb9185facdc19d6d742e0cc94939",
+      "page_23.png": "e0a7e3152ad22070a733ee90105be31ea697c0dc093c3cb994a609d5d0e50b55",
+      "page_24.png": "8b2b6ae8dc9ad4f8efbe23ff050e45657aca001c443be233a3f32b9f43d6d334",
+      "page_25.png": "8f6f13f6f2b83ca01abe8e117df39f841ec31d9fd7ecb8d40a9b91ae539c35d8",
+      "page_26.png": "cddfc60f295cda10bb3beffff10fbac6a6a58963ff75e68655810b1c4bc2ba22",
+      "page_27.png": "5e14a6415399352950a8e7bf0681e1ef703b2cfec399dfb0265a32f72a633430",
+      "page_28.png": "61c677414aa7adc3012fa4a74e7be61181fd3aa52a9fc281e80f676a55942df8",
+      "page_29.png": "aa65160b52008bb31e92bcb24219987e8f0f89903b65c3743bb9ccdc9dbd23db",
+      "page_30.png": "dc08f61f6290321957abe4833b263021363004819f3acae509b6a1f2a9a76d70",
+      "page_31.png": "7888b6b181ffb2b7a0e50fb3c26d3cf3886f08646039c8c9abd7d064218ce2d0",
+      "page_32.png": "75a65aad576766b085f6628b970815c83ebe242d1d3802c2b47fe94462c225a2",
+      "page_33.png": "79306a9e1e9caa0dc71b42529f539025a06e9581cdda6fa837c7377bde8f1f38",
+      "page_34.png": "fe18c082fe55a7246fd3dd2dd3f3104c149e9704b70b60dfcbf22194f11c5b92",
+      "page_35.png": "ced04236919c5e9fa70e2be52e9c0cb54a6d3756fd8d850337608efbe8341390",
+      "page_36.png": "479ad1f217aa3a9f90d6f1019122c699832fa0e924bf7150d27ff6cdedd57907",
+      "page_37.png": "e2770364ea652dbbbc71fcada65ae6002e259aedaaadd7248ef952ae214f5951",
+      "page_38.png": "e1cfdc9d98663af09be2f535ac8f74c8616ffd9dff96ddbda5f89b98ebd43731",
+      "page_39.png": "2b6218e30f3e7d587b3863fbe12aafc33d9ab8c396a18fdaf171620201ee414b",
+      "page_40.png": "7110f772370ae8967f0438d26234e9d26067df29156773145e74e8bbc1abdbac",
+      "page_41.png": "979a7ca63949b5347e909e1c8f0f126478897f684f5beba0b1dd302ef5138c7d",
+      "page_42.png": "24aa5328f7782b8bc900ee140aff45891fe0a83f45da5836c906cb9a1e6af453"
+    }
+  },
+  "external_sources": [
+    [
+      "W1",
+      "Microsoft · Windows Event Log",
+      "https://learn.microsoft.com/en-us/windows/win32/wes/windows-event-log"
+    ],
+    [
+      "W2",
+      "scikit-learn · HashingVectorizer",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.HashingVectorizer.html"
+    ],
+    [
+      "W3",
+      "scikit-learn · TF-IDF",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.feature_extraction.text.TfidfTransformer.html"
+    ],
+    [
+      "W4",
+      "scikit-learn · SparseRandomProjection",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.random_projection.SparseRandomProjection.html"
+    ],
+    [
+      "W5",
+      "PyTorch · GRU",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.GRU.html"
+    ],
+    [
+      "W6",
+      "PyTorch · TransformerEncoderLayer",
+      "https://docs.pytorch.org/docs/2.15/generated/torch.nn.TransformerEncoderLayer.html"
+    ],
+    [
+      "W7",
+      "BleepingComputer · NIKKE 런처 침해 분석 보도",
+      "https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/"
+    ]
+  ]
+}
