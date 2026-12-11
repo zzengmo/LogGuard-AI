@@ -1,0 +1,25 @@
+{
+  "state": "trained_and_internal_evaluated",
+  "signature": "e661bfe2f2bee59cce95b8116515ce986bc1bcab39e18376a7dc953995effcfa",
+  "models": {
+    "nlp_context": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a"
+  },
+  "training_sources": [
+    "dedale"
+  ],
+  "rulepilot_rows": 0,
+  "cerberus_rows": 0,
+  "auto_deployed": false,
+  "new_blind_test_completed": false,
+  "comparison": {
+    "state": "written",
+    "file": "v1_comparison.csv",
+    "v1_metrics_sha256": "a247932742c1e62f97a00fb6cd4b4ec82d891c4f5d551f23cfc6a0fddd53d835",
+    "same_calibration_budget_not_same_actual_test_FPR": true,
+    "architecture_only_ablation": false,
+    "test_already_observed": true,
+    "external_test_performed_in_this_run": false,
+    "note": "Compare recall AND actual FPR/FP/precision; input and training methods also differ."
+  },
+  "performance_improvement_verified": false
+}

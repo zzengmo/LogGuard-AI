@@ -1,0 +1,54 @@
+{
+  "all_passed": true,
+  "native_powerpoint_opened": true,
+  "native_overflows_in_changed_slides": 0,
+  "original_slide_count": 10,
+  "result_slide_count": 10,
+  "visually_reviewed": true,
+  "preserved_slide_xml": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10
+  ],
+  "preserved_slide_render_pixels": {
+    "1": true,
+    "2": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true
+  },
+  "comic_shape_and_media_preserved": true,
+  "main_case_slide": 5,
+  "hidden_reference_slides": [
+    4,
+    6
+  ],
+  "preview_pages": 7,
+  "only_blank_source_slide_10_omitted_from_pdf": true,
+  "fonts_in_changed_visible_pdf_pages": [
+    "Pretendard-Bold",
+    "Pretendard-Regular"
+  ],
+  "source_file_unchanged": true,
+  "pptx": "output\\ppt\\LogGuard_AI_개요_수정본.pptx",
+  "pdf": "output\\ppt\\LogGuard_AI_개요_수정본.pdf",
+  "pptx_sha256": "add636e7cdb48805831188ca76f5e849536969796b82dd93aab2eaca9d8341df",
+  "pdf_sha256": "c8d03c513ac8b2b2692a43843b48bfdc629cc55a4b27e92b8a18553a506b4feb",
+  "training_performed": false,
+  "visually_reviewed_slides": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "visual_review_files": [
+    "work/ppt_user_overview/after/Slide3.PNG",
+    "work/ppt_user_overview/after/Slide4.PNG",
+    "work/ppt_user_overview/after/Slide5.PNG",
+    "work/ppt_user_overview/after/Slide6.PNG"
+  ]
+}

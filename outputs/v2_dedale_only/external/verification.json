@@ -1,0 +1,118 @@
+{
+  "all_passed": true,
+  "metric_rows_independently_recomputed": [
+    {
+      "model": "v1_consensus",
+      "budget": 0.01,
+      "TP": 6336,
+      "FP": 28532,
+      "FN": 10211,
+      "TN": 19459
+    },
+    {
+      "model": "v1_consensus",
+      "budget": 0.001,
+      "TP": 3833,
+      "FP": 18871,
+      "FN": 12714,
+      "TN": 29120
+    },
+    {
+      "model": "v1_consensus",
+      "budget": 0.0001,
+      "TP": 1288,
+      "FP": 7285,
+      "FN": 15259,
+      "TN": 40706
+    },
+    {
+      "model": "v1_nlp_single",
+      "budget": 0.01,
+      "TP": 9216,
+      "FP": 27797,
+      "FN": 7331,
+      "TN": 20194
+    },
+    {
+      "model": "v1_nlp_single",
+      "budget": 0.001,
+      "TP": 5950,
+      "FP": 16436,
+      "FN": 10597,
+      "TN": 31555
+    },
+    {
+      "model": "v1_nlp_single",
+      "budget": 0.0001,
+      "TP": 2283,
+      "FP": 3407,
+      "FN": 14264,
+      "TN": 44584
+    },
+    {
+      "model": "v1_no_text_context",
+      "budget": 0.01,
+      "TP": 4725,
+      "FP": 25605,
+      "FN": 11822,
+      "TN": 22386
+    },
+    {
+      "model": "v1_no_text_context",
+      "budget": 0.001,
+      "TP": 3336,
+      "FP": 16749,
+      "FN": 13211,
+      "TN": 31242
+    },
+    {
+      "model": "v1_no_text_context",
+      "budget": 0.0001,
+      "TP": 1393,
+      "FP": 6968,
+      "FN": 15154,
+      "TN": 41023
+    },
+    {
+      "model": "v2_dedale_only",
+      "budget": 0.01,
+      "TP": 12426,
+      "FP": 26916,
+      "FN": 4121,
+      "TN": 21075
+    },
+    {
+      "model": "v2_dedale_only",
+      "budget": 0.001,
+      "TP": 6478,
+      "FP": 14488,
+      "FN": 10069,
+      "TN": 33503
+    },
+    {
+      "model": "v2_dedale_only",
+      "budget": 0.0001,
+      "TP": 4983,
+      "FP": 5755,
+      "FN": 11564,
+      "TN": 42236
+    }
+  ],
+  "confusion_matrix_library": "sklearn.metrics.confusion_matrix",
+  "all_events_per_model": 81568,
+  "unique_labeled_events": 64538,
+  "positive": 16547,
+  "negative": 47991,
+  "source_labels_match_historical_population": true,
+  "thresholds_match_frozen_policies": true,
+  "host_totals_match_global": true,
+  "paired_changes_verified": true,
+  "ROC_FP_caps_verified": true,
+  "v1_counts_match_previous_all_budgets": true,
+  "previous_results_and_weights_unchanged": true,
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "external_threshold_fit": false,
+  "chart_visually_verified": true,
+  "completion_sha256": "07372016e720a8edfd51625c793a1c6d8363f4add45ad0f1f205def7eb713c34"
+}

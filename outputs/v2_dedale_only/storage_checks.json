@@ -1,0 +1,10 @@
+{
+  "tests": 8,
+  "all_passed": true,
+  "failures": 0,
+  "errors": 0,
+  "actual_windows_lock_test": true,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "training_started_by_agent": false
+}

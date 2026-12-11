@@ -1,0 +1,332 @@
+{
+  "all_passed": true,
+  "slide_count": 38,
+  "pdf_pages": 38,
+  "source_file_unchanged": true,
+  "body_paragraphs_preserved": 765,
+  "all_original_body_text_preserved": true,
+  "all_original_latin_east_asian_complex_font_bindings_preserved": true,
+  "original_master_layout_theme_media_chart_workbook_and_notes_bytes_preserved": true,
+  "uniform_rules_and_page_numbers_all_slides": true,
+  "native_text_overflows": 0,
+  "pdf_character_coverage_complete": true,
+  "pdf_fonts": [
+    "Pretendard-Bold",
+    "Pretendard-Regular"
+  ],
+  "visually_reviewed": true,
+  "pptx": "output\\ppt\\LogGuard_AI_전체_디자인정리.pptx",
+  "pptx_sha256": "401363db3b6a25b4949c366e6e8173372d3bf721d832f205efa9a0d896f8f733",
+  "pdf": "output\\ppt\\LogGuard_AI_전체_디자인정리.pdf",
+  "pdf_sha256": "543d5312a20eefb5303cfed4df8f6da25f35c35120de16c9123b47841e6afa2f",
+  "training_performed": false,
+  "per_slide": [
+    {
+      "slide": 1,
+      "original_body_paragraphs": 3,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 2,
+      "original_body_paragraphs": 13,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 3,
+      "original_body_paragraphs": 19,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 4,
+      "original_body_paragraphs": 24,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 5,
+      "original_body_paragraphs": 22,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 6,
+      "original_body_paragraphs": 21,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 7,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 8,
+      "original_body_paragraphs": 15,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 9,
+      "original_body_paragraphs": 31,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 10,
+      "original_body_paragraphs": 33,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 11,
+      "original_body_paragraphs": 35,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 12,
+      "original_body_paragraphs": 22,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 13,
+      "original_body_paragraphs": 10,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 14,
+      "original_body_paragraphs": 11,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 15,
+      "original_body_paragraphs": 21,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 16,
+      "original_body_paragraphs": 33,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 17,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 18,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 19,
+      "original_body_paragraphs": 43,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 20,
+      "original_body_paragraphs": 23,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 21,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 22,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 23,
+      "original_body_paragraphs": 23,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 24,
+      "original_body_paragraphs": 21,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 25,
+      "original_body_paragraphs": 30,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 26,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 27,
+      "original_body_paragraphs": 20,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 28,
+      "original_body_paragraphs": 17,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 29,
+      "original_body_paragraphs": 19,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 30,
+      "original_body_paragraphs": 24,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 31,
+      "original_body_paragraphs": 17,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 32,
+      "original_body_paragraphs": 27,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 33,
+      "original_body_paragraphs": 23,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 34,
+      "original_body_paragraphs": 14,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 35,
+      "original_body_paragraphs": 16,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 36,
+      "original_body_paragraphs": 13,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 37,
+      "original_body_paragraphs": 13,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    },
+    {
+      "slide": 38,
+      "original_body_paragraphs": 13,
+      "body_text_retained": true,
+      "latin_and_east_asian_font_faces_retained": true,
+      "uniform_footer": true
+    }
+  ],
+  "visually_reviewed_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "visual_review": "All slides inspected in native PNG contact sheets; full-size checks and final rechecks of changed results and model diagrams."
+}

@@ -1,5 +1,17 @@
 # LogGuard AI
 
+## DEDALE 전용 v2 외부 평가 완료 (2026-12-11)
+
+사용자가 새 DEDALE 전용 모델의 학습을 완료했고 고정 Cerberus Trace 외부 평가도 마쳤다. 원본 81,568개 전수 추론·유일 정답 64,538개 비교. 같은 보정 예산 0.01%에서 **v1 기본 합의: 재현율 7.78%·실제 FPR 15.18%, 새 v2: 재현율 30.11%·실제 FPR 11.99%**다. 실제 FP를 같게 맞춘 결과는 아니며, 엄격한 오탐 조건에서는 v1이 더 높은 경우도 있다. 현재 앱·가중치·임계값·기존 결과는 보존했다.
+
+[외부 비교 전체 설명](handoff/V2_DEDALE_EXTERNAL.md) · [실제 성능 CSV](outputs/v2_dedale_only/external/external_metrics.csv) · [추가/상실 탐지](outputs/v2_dedale_only/external/paired_changes.csv). 이전 RulePilot 포함 v2의 27.29%·FPR 4.24%는 별도의 과거 결과다. 아래 준비 문구는 역사적 기록이다.
+
+## DEDALE 전용 v2 비교 실험 준비 (2026-12-11)
+
+v1과 같은 DEDALE 데이터 분할로 v2를 직접 학습하려면 [DEDALE 전용 실행 가이드](handoff/V2_DEDALE_ONLY.md)를 따른다. RulePilot은 학습·선택·보정·내부 평가에서 제외한다. **상태 확인은 `train_v2_dedale.ps1`, 실제 시작은 `train_v2_dedale.ps1 -Run`**이다. 기존 `train_v2.ps1`과 다르다.
+
+새 결과는 `outputs/v2_dedale_only`, 캐시는 `work/v2_dedale_only`에 저장한다. 기존 앱과 모델은 보존한다. 실제 학습은 사용자가 수행하며 아직 새 성능 결과가 없다. 아래에 기록된 기존 v2의 외부 지표는 새 실험 결과가 아니다.
+
 ## 실시간 감시 결과물
 
 **`LogGuard_AI_실시간감시.cmd`를 더블클릭**하면 Windows 로그를 자동 감시하는 새 화면이 열립니다. 새 PC는 모델 포함 `dist/LogGuard_AI_realtime_app.zip`을 풀고 `LogGuard_AI_설치.cmd`부터 실행하세요. [실시간 프로그램 사용법](handoff/REALTIME_APP.md).

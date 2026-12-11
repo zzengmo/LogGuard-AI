@@ -1,0 +1,9 @@
+{
+  "version": "dedale-storage-retry-1",
+  "scope": "file I/O only; input/model/loss/optimizer unchanged",
+  "original_training_protocol_is_preserved": true,
+  "runner_sha256": "370a6060e0c107f4865343b20fded21011680b5fba2b186ab92cfba24c572708",
+  "io_sha256": "39368aac558e093430945371fa27bb58f23197d1c85eb2fca90655e2b8996931",
+  "started_by_user": true,
+  "training_started_by_agent": false
+}

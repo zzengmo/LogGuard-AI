@@ -1,0 +1,21 @@
+{
+  "source": "https://github.com/bazz-066/cerberus-trace",
+  "csv_rows": 71017,
+  "csv_label_counts": {
+    "0": 53802,
+    "1": 17215
+  },
+  "raw_evtx_rows": 81568,
+  "unique_observed_events": 81568,
+  "csv_join_status": {
+    "matched": 64538,
+    "ambiguous": 6479
+  },
+  "unique_evaluation_events": 64538,
+  "evaluation_positive": 16547,
+  "evaluation_negative": 47991,
+  "unlabeled_events_used_only_as_context": 17030,
+  "labels_are_author_supplied_not_independently_reannotated": true,
+  "prediction_input_contains_no_labels": true,
+  "training_performed": false
+}

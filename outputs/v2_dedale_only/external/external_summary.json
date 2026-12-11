@@ -1,0 +1,89 @@
+{
+  "state": "external_evaluation_complete",
+  "source": "https://github.com/bazz-066/cerberus-trace",
+  "training_signature": "e661bfe2f2bee59cce95b8116515ce986bc1bcab39e18376a7dc953995effcfa",
+  "v2_model_sha256": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a",
+  "new_model_is_dedale_only": true,
+  "all_observed_events_scored_per_model": 81568,
+  "evaluated_labeled_events": 64538,
+  "positive": 16547,
+  "negative": 47991,
+  "default_budget": 0.0001,
+  "default_metrics": {
+    "v1_consensus": {
+      "TP": 1288,
+      "FP": 7285,
+      "FN": 15259,
+      "TN": 40706,
+      "recall": 0.07783888318124131,
+      "precision": 0.15023912282748164,
+      "FPR": 0.15179929570127731
+    },
+    "v1_nlp_single": {
+      "TP": 2283,
+      "FP": 3407,
+      "FN": 14264,
+      "TN": 44584,
+      "recall": 0.13797062911706048,
+      "precision": 0.40123022847100176,
+      "FPR": 0.07099247775624597
+    },
+    "v1_no_text_context": {
+      "TP": 1393,
+      "FP": 6968,
+      "FN": 15154,
+      "TN": 41023,
+      "recall": 0.08418444431014685,
+      "precision": 0.16660686520751106,
+      "FPR": 0.14519389052113937
+    },
+    "v2_dedale_only": {
+      "TP": 4983,
+      "FP": 5755,
+      "FN": 11564,
+      "TN": 42236,
+      "recall": 0.301142201003203,
+      "precision": 0.4640528962562861,
+      "FPR": 0.1199183180179617
+    }
+  },
+  "paired_default": {
+    "budget": 0.0001,
+    "extra_TP": 4160.0,
+    "lost_TP": 465.0,
+    "shared_TP": 823.0,
+    "removed_FP": 6597.0,
+    "added_FP": 5067.0,
+    "shared_FP": 688.0
+  },
+  "v2_TP_FP_dominates_v1_at_default": true,
+  "v1_replay": [
+    {
+      "budget": 0.01,
+      "counts_match": true
+    },
+    {
+      "budget": 0.001,
+      "counts_match": true
+    },
+    {
+      "budget": 0.0001,
+      "counts_match": true
+    }
+  ],
+  "inference_seconds": {
+    "v1": 57.281,
+    "v2": 37.516
+  },
+  "legacy_artifacts_unchanged": true,
+  "training_performed": false,
+  "external_threshold_fit": false,
+  "new_blind_test": false,
+  "app_changed": false,
+  "limitations": [
+    "Author-supplied process-associated labels; not independent attack counts.",
+    "Ambiguous CSV matches are excluded from metrics and remain unlabeled context.",
+    "Fixed calibration budget does not guarantee equal external FP or FPR.",
+    "This known benchmark does not establish performance in all new environments."
+  ]
+}

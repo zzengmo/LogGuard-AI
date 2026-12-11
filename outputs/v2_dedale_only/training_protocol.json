@@ -1,0 +1,3434 @@
+{
+  "experiment": "dedale-only-v1-data-comparison-1",
+  "config": {
+    "version": "logguard-v2-dedale-only-1",
+    "seed": 42,
+    "epochs": 3,
+    "batch_size": 256,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.001,
+    "gradient_clip": 1.0,
+    "checkpoint_every_batches": 200,
+    "token_length": 512,
+    "sequence_length": 5,
+    "horizon_seconds": 600,
+    "category_buckets": 512,
+    "process_identity_dropout": 0.3,
+    "history_dropout": 0.25,
+    "parent_dropout": 0.3,
+    "positive_group_weight_cap": 20.0,
+    "source_weight_cap": 10.0,
+    "positive_class_weight_cap": 100.0,
+    "background_confidence": {
+      "dedale": 0.5,
+      "rulepilot": 0.25
+    },
+    "fpr_budgets": [
+      0.01,
+      0.001,
+      0.0001
+    ],
+    "default_budget": 0.0001,
+    "default_model": "nlp_context",
+    "models": [
+      "nlp_context"
+    ],
+    "rulepilot_roles": {},
+    "rulepilot_use": "excluded from training, selection, calibration and internal evaluation",
+    "final_independent_test": "not_yet_supplied; RulePilot and Cerberus were previously observed",
+    "event_sampling": false,
+    "training_row_cap": null,
+    "source_raw_limit": "existing DEDALE cache messages were capped at 6000 characters; omitted text cannot be recovered",
+    "auto_deploy": false
+  },
+  "input_version": "canonical-observations-v2",
+  "code_sha256": {
+    "v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05"
+  },
+  "runner_sha256": "370a6060e0c107f4865343b20fded21011680b5fba2b186ab92cfba24c572708",
+  "dedale_prepared_manifest_sha256": "066c25539643f581edfa9590e2301e3a50e40c9ebc8185ab9cdc9856a0d104a6",
+  "raw_file_fingerprints": [
+    {
+      "path": "work/full/raw/2024-12-23T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996855184500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996886607100
+    },
+    {
+      "path": "work/full/raw/2024-12-23T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796779996885585700
+    },
+    {
+      "path": "work/full/raw/2024-12-23T08.parquet",
+      "bytes": 3206030,
+      "mtime_ns": 1796780091156069100
+    },
+    {
+      "path": "work/full/raw/2024-12-23T09.parquet",
+      "bytes": 6529835,
+      "mtime_ns": 1796780214435774400
+    },
+    {
+      "path": "work/full/raw/2024-12-23T10.parquet",
+      "bytes": 2639791,
+      "mtime_ns": 1796780088033636800
+    },
+    {
+      "path": "work/full/raw/2024-12-23T11.parquet",
+      "bytes": 6651262,
+      "mtime_ns": 1796780130849827500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T12.parquet",
+      "bytes": 12244660,
+      "mtime_ns": 1796780169856740500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T13.parquet",
+      "bytes": 5047435,
+      "mtime_ns": 1796780089933177600
+    },
+    {
+      "path": "work/full/raw/2024-12-23T14.parquet",
+      "bytes": 5379347,
+      "mtime_ns": 1796780300334980500
+    },
+    {
+      "path": "work/full/raw/2024-12-23T15.parquet",
+      "bytes": 6929352,
+      "mtime_ns": 1796780253423974900
+    },
+    {
+      "path": "work/full/raw/2024-12-23T16.parquet",
+      "bytes": 8621852,
+      "mtime_ns": 1796780330218295200
+    },
+    {
+      "path": "work/full/raw/2024-12-23T17.parquet",
+      "bytes": 7510364,
+      "mtime_ns": 1796780395293821800
+    },
+    {
+      "path": "work/full/raw/2024-12-23T18.parquet",
+      "bytes": 1034215,
+      "mtime_ns": 1796780192469883400
+    },
+    {
+      "path": "work/full/raw/2024-12-23T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192492012400
+    },
+    {
+      "path": "work/full/raw/2024-12-23T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192515397000
+    },
+    {
+      "path": "work/full/raw/2024-12-23T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192537343300
+    },
+    {
+      "path": "work/full/raw/2024-12-23T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192561378800
+    },
+    {
+      "path": "work/full/raw/2024-12-23T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192579031400
+    },
+    {
+      "path": "work/full/raw/2024-12-24T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192596179800
+    },
+    {
+      "path": "work/full/raw/2024-12-24T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192614401400
+    },
+    {
+      "path": "work/full/raw/2024-12-24T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192634243300
+    },
+    {
+      "path": "work/full/raw/2024-12-24T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192654623400
+    },
+    {
+      "path": "work/full/raw/2024-12-24T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192687584800
+    },
+    {
+      "path": "work/full/raw/2024-12-24T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192721086700
+    },
+    {
+      "path": "work/full/raw/2024-12-24T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192735420000
+    },
+    {
+      "path": "work/full/raw/2024-12-24T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780192752851500
+    },
+    {
+      "path": "work/full/raw/2024-12-24T08.parquet",
+      "bytes": 7513543,
+      "mtime_ns": 1796780514767305300
+    },
+    {
+      "path": "work/full/raw/2024-12-24T09.parquet",
+      "bytes": 9810350,
+      "mtime_ns": 1796780492699788900
+    },
+    {
+      "path": "work/full/raw/2024-12-24T10.parquet",
+      "bytes": 4294268,
+      "mtime_ns": 1796780412680662200
+    },
+    {
+      "path": "work/full/raw/2024-12-24T11.parquet",
+      "bytes": 6296602,
+      "mtime_ns": 1796780527814249000
+    },
+    {
+      "path": "work/full/raw/2024-12-24T12.parquet",
+      "bytes": 6597820,
+      "mtime_ns": 1796780575455422100
+    },
+    {
+      "path": "work/full/raw/2024-12-24T13.parquet",
+      "bytes": 5878059,
+      "mtime_ns": 1796780554214919400
+    },
+    {
+      "path": "work/full/raw/2024-12-24T14.parquet",
+      "bytes": 8031755,
+      "mtime_ns": 1796780643770012300
+    },
+    {
+      "path": "work/full/raw/2024-12-24T15.parquet",
+      "bytes": 3195523,
+      "mtime_ns": 1796780650629005500
+    },
+    {
+      "path": "work/full/raw/2024-12-24T16.parquet",
+      "bytes": 4971675,
+      "mtime_ns": 1796780737832846300
+    },
+    {
+      "path": "work/full/raw/2024-12-24T17.parquet",
+      "bytes": 6089090,
+      "mtime_ns": 1796780792010755000
+    },
+    {
+      "path": "work/full/raw/2024-12-24T18.parquet",
+      "bytes": 433704,
+      "mtime_ns": 1796780581064420700
+    },
+    {
+      "path": "work/full/raw/2024-12-24T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575474271100
+    },
+    {
+      "path": "work/full/raw/2024-12-24T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575487271400
+    },
+    {
+      "path": "work/full/raw/2024-12-24T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575499173100
+    },
+    {
+      "path": "work/full/raw/2024-12-24T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575511245600
+    },
+    {
+      "path": "work/full/raw/2024-12-24T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575522726900
+    },
+    {
+      "path": "work/full/raw/2024-12-25T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575532831200
+    },
+    {
+      "path": "work/full/raw/2024-12-25T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575544578800
+    },
+    {
+      "path": "work/full/raw/2024-12-25T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575555533000
+    },
+    {
+      "path": "work/full/raw/2024-12-25T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575586404500
+    },
+    {
+      "path": "work/full/raw/2024-12-25T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575601199800
+    },
+    {
+      "path": "work/full/raw/2024-12-25T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575612556400
+    },
+    {
+      "path": "work/full/raw/2024-12-25T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575623855600
+    },
+    {
+      "path": "work/full/raw/2024-12-25T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780575633694700
+    },
+    {
+      "path": "work/full/raw/2024-12-25T08.parquet",
+      "bytes": 5127085,
+      "mtime_ns": 1796780797748642300
+    },
+    {
+      "path": "work/full/raw/2024-12-25T09.parquet",
+      "bytes": 6385570,
+      "mtime_ns": 1796780827604550600
+    },
+    {
+      "path": "work/full/raw/2024-12-25T10.parquet",
+      "bytes": 1777805,
+      "mtime_ns": 1796780774212348700
+    },
+    {
+      "path": "work/full/raw/2024-12-25T11.parquet",
+      "bytes": 9132920,
+      "mtime_ns": 1796780894047975700
+    },
+    {
+      "path": "work/full/raw/2024-12-25T12.parquet",
+      "bytes": 4809931,
+      "mtime_ns": 1796780963283758100
+    },
+    {
+      "path": "work/full/raw/2024-12-25T13.parquet",
+      "bytes": 3484333,
+      "mtime_ns": 1796780915374330300
+    },
+    {
+      "path": "work/full/raw/2024-12-25T14.parquet",
+      "bytes": 7194166,
+      "mtime_ns": 1796781016693748000
+    },
+    {
+      "path": "work/full/raw/2024-12-25T15.parquet",
+      "bytes": 5586125,
+      "mtime_ns": 1796780958868814600
+    },
+    {
+      "path": "work/full/raw/2024-12-25T16.parquet",
+      "bytes": 6469141,
+      "mtime_ns": 1796781025222507400
+    },
+    {
+      "path": "work/full/raw/2024-12-25T17.parquet",
+      "bytes": 5853110,
+      "mtime_ns": 1796781059987430000
+    },
+    {
+      "path": "work/full/raw/2024-12-25T18.parquet",
+      "bytes": 643335,
+      "mtime_ns": 1796780932852841300
+    },
+    {
+      "path": "work/full/raw/2024-12-25T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932868840200
+    },
+    {
+      "path": "work/full/raw/2024-12-25T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932879850100
+    },
+    {
+      "path": "work/full/raw/2024-12-25T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932894169800
+    },
+    {
+      "path": "work/full/raw/2024-12-25T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932907194600
+    },
+    {
+      "path": "work/full/raw/2024-12-25T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932925229500
+    },
+    {
+      "path": "work/full/raw/2024-12-26T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932941986200
+    },
+    {
+      "path": "work/full/raw/2024-12-26T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932957838500
+    },
+    {
+      "path": "work/full/raw/2024-12-26T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932974178400
+    },
+    {
+      "path": "work/full/raw/2024-12-26T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780932990844400
+    },
+    {
+      "path": "work/full/raw/2024-12-26T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780933006862500
+    },
+    {
+      "path": "work/full/raw/2024-12-26T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780933092764300
+    },
+    {
+      "path": "work/full/raw/2024-12-26T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780933119085100
+    },
+    {
+      "path": "work/full/raw/2024-12-26T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796780933139103700
+    },
+    {
+      "path": "work/full/raw/2024-12-26T08.parquet",
+      "bytes": 4765881,
+      "mtime_ns": 1796781066583574200
+    },
+    {
+      "path": "work/full/raw/2024-12-26T09.parquet",
+      "bytes": 5516688,
+      "mtime_ns": 1796781087471462800
+    },
+    {
+      "path": "work/full/raw/2024-12-26T10.parquet",
+      "bytes": 5289241,
+      "mtime_ns": 1796781052987415400
+    },
+    {
+      "path": "work/full/raw/2024-12-26T11.parquet",
+      "bytes": 5643279,
+      "mtime_ns": 1796781116833507500
+    },
+    {
+      "path": "work/full/raw/2024-12-26T12.parquet",
+      "bytes": 9009791,
+      "mtime_ns": 1796781131433692900
+    },
+    {
+      "path": "work/full/raw/2024-12-26T13.parquet",
+      "bytes": 3077865,
+      "mtime_ns": 1796781128873402000
+    },
+    {
+      "path": "work/full/raw/2024-12-26T14.parquet",
+      "bytes": 4839400,
+      "mtime_ns": 1796781153255209400
+    },
+    {
+      "path": "work/full/raw/2024-12-26T15.parquet",
+      "bytes": 7685927,
+      "mtime_ns": 1796781141932803000
+    },
+    {
+      "path": "work/full/raw/2024-12-26T16.parquet",
+      "bytes": 5915122,
+      "mtime_ns": 1796781183677051100
+    },
+    {
+      "path": "work/full/raw/2024-12-26T17.parquet",
+      "bytes": 6496845,
+      "mtime_ns": 1796781221742875800
+    },
+    {
+      "path": "work/full/raw/2024-12-26T18.parquet",
+      "bytes": 421490,
+      "mtime_ns": 1796781138760812100
+    },
+    {
+      "path": "work/full/raw/2024-12-26T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131451793700
+    },
+    {
+      "path": "work/full/raw/2024-12-26T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131460344500
+    },
+    {
+      "path": "work/full/raw/2024-12-26T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131470106400
+    },
+    {
+      "path": "work/full/raw/2024-12-26T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131479735900
+    },
+    {
+      "path": "work/full/raw/2024-12-26T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131490610500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131498335200
+    },
+    {
+      "path": "work/full/raw/2024-12-27T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131509679500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131521681600
+    },
+    {
+      "path": "work/full/raw/2024-12-27T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131530677100
+    },
+    {
+      "path": "work/full/raw/2024-12-27T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131538950600
+    },
+    {
+      "path": "work/full/raw/2024-12-27T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131551047100
+    },
+    {
+      "path": "work/full/raw/2024-12-27T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131561043700
+    },
+    {
+      "path": "work/full/raw/2024-12-27T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781131569232200
+    },
+    {
+      "path": "work/full/raw/2024-12-27T08.parquet",
+      "bytes": 4512245,
+      "mtime_ns": 1796781217976313700
+    },
+    {
+      "path": "work/full/raw/2024-12-27T09.parquet",
+      "bytes": 5761041,
+      "mtime_ns": 1796781247441677500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T10.parquet",
+      "bytes": 4830501,
+      "mtime_ns": 1796781212932674100
+    },
+    {
+      "path": "work/full/raw/2024-12-27T11.parquet",
+      "bytes": 6898235,
+      "mtime_ns": 1796781264192498500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T12.parquet",
+      "bytes": 9946460,
+      "mtime_ns": 1796781285602366400
+    },
+    {
+      "path": "work/full/raw/2024-12-27T13.parquet",
+      "bytes": 1835445,
+      "mtime_ns": 1796781267346718400
+    },
+    {
+      "path": "work/full/raw/2024-12-27T14.parquet",
+      "bytes": 6385961,
+      "mtime_ns": 1796781352492534500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T15.parquet",
+      "bytes": 3169950,
+      "mtime_ns": 1796781297757324600
+    },
+    {
+      "path": "work/full/raw/2024-12-27T16.parquet",
+      "bytes": 8351756,
+      "mtime_ns": 1796781387582441000
+    },
+    {
+      "path": "work/full/raw/2024-12-27T17.parquet",
+      "bytes": 8748275,
+      "mtime_ns": 1796781411612411500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T18.parquet",
+      "bytes": 814525,
+      "mtime_ns": 1796781278819203600
+    },
+    {
+      "path": "work/full/raw/2024-12-27T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278829207700
+    },
+    {
+      "path": "work/full/raw/2024-12-27T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278837202400
+    },
+    {
+      "path": "work/full/raw/2024-12-27T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278846523500
+    },
+    {
+      "path": "work/full/raw/2024-12-27T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278854548800
+    },
+    {
+      "path": "work/full/raw/2024-12-27T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278862906500
+    },
+    {
+      "path": "work/full/raw/2024-12-28T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278871435500
+    },
+    {
+      "path": "work/full/raw/2024-12-28T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278879430100
+    },
+    {
+      "path": "work/full/raw/2024-12-28T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278890430000
+    },
+    {
+      "path": "work/full/raw/2024-12-28T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278901291500
+    },
+    {
+      "path": "work/full/raw/2024-12-28T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278912293400
+    },
+    {
+      "path": "work/full/raw/2024-12-28T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278922300000
+    },
+    {
+      "path": "work/full/raw/2024-12-28T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278933295500
+    },
+    {
+      "path": "work/full/raw/2024-12-28T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781278942458600
+    },
+    {
+      "path": "work/full/raw/2024-12-28T08.parquet",
+      "bytes": 1900888,
+      "mtime_ns": 1796781283344070600
+    },
+    {
+      "path": "work/full/raw/2024-12-28T09.parquet",
+      "bytes": 4932268,
+      "mtime_ns": 1796781292339370800
+    },
+    {
+      "path": "work/full/raw/2024-12-28T10.parquet",
+      "bytes": 1231020,
+      "mtime_ns": 1796781288391850200
+    },
+    {
+      "path": "work/full/raw/2024-12-28T11.parquet",
+      "bytes": 1464948,
+      "mtime_ns": 1796781291346689400
+    },
+    {
+      "path": "work/full/raw/2024-12-28T12.parquet",
+      "bytes": 3488197,
+      "mtime_ns": 1796781299434728200
+    },
+    {
+      "path": "work/full/raw/2024-12-28T13.parquet",
+      "bytes": 2740060,
+      "mtime_ns": 1796781298296939600
+    },
+    {
+      "path": "work/full/raw/2024-12-28T14.parquet",
+      "bytes": 3139582,
+      "mtime_ns": 1796781306567563600
+    },
+    {
+      "path": "work/full/raw/2024-12-28T15.parquet",
+      "bytes": 776770,
+      "mtime_ns": 1796781300482276000
+    },
+    {
+      "path": "work/full/raw/2024-12-28T16.parquet",
+      "bytes": 4570678,
+      "mtime_ns": 1796781311940515500
+    },
+    {
+      "path": "work/full/raw/2024-12-28T17.parquet",
+      "bytes": 3313534,
+      "mtime_ns": 1796781309160656000
+    },
+    {
+      "path": "work/full/raw/2024-12-28T18.parquet",
+      "bytes": 142864,
+      "mtime_ns": 1796781306984251700
+    },
+    {
+      "path": "work/full/raw/2024-12-28T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307002946700
+    },
+    {
+      "path": "work/full/raw/2024-12-28T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307021366400
+    },
+    {
+      "path": "work/full/raw/2024-12-28T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307036895000
+    },
+    {
+      "path": "work/full/raw/2024-12-28T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307048046700
+    },
+    {
+      "path": "work/full/raw/2024-12-28T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307067797100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307082248000
+    },
+    {
+      "path": "work/full/raw/2024-12-29T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307098863000
+    },
+    {
+      "path": "work/full/raw/2024-12-29T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307111464000
+    },
+    {
+      "path": "work/full/raw/2024-12-29T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307128105500
+    },
+    {
+      "path": "work/full/raw/2024-12-29T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307139761600
+    },
+    {
+      "path": "work/full/raw/2024-12-29T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307153761300
+    },
+    {
+      "path": "work/full/raw/2024-12-29T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307170071500
+    },
+    {
+      "path": "work/full/raw/2024-12-29T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781307185620200
+    },
+    {
+      "path": "work/full/raw/2024-12-29T08.parquet",
+      "bytes": 2221640,
+      "mtime_ns": 1796781315834289600
+    },
+    {
+      "path": "work/full/raw/2024-12-29T09.parquet",
+      "bytes": 4386018,
+      "mtime_ns": 1796781323141407100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T10.parquet",
+      "bytes": 3030135,
+      "mtime_ns": 1796781320994682300
+    },
+    {
+      "path": "work/full/raw/2024-12-29T11.parquet",
+      "bytes": 1675831,
+      "mtime_ns": 1796781321920898100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T12.parquet",
+      "bytes": 5630285,
+      "mtime_ns": 1796781335665442700
+    },
+    {
+      "path": "work/full/raw/2024-12-29T13.parquet",
+      "bytes": 2839712,
+      "mtime_ns": 1796781329573894800
+    },
+    {
+      "path": "work/full/raw/2024-12-29T14.parquet",
+      "bytes": 1622930,
+      "mtime_ns": 1796781328477802100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T15.parquet",
+      "bytes": 1388473,
+      "mtime_ns": 1796781332721755100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T16.parquet",
+      "bytes": 3774138,
+      "mtime_ns": 1796781339013577700
+    },
+    {
+      "path": "work/full/raw/2024-12-29T17.parquet",
+      "bytes": 3902697,
+      "mtime_ns": 1796781340862385500
+    },
+    {
+      "path": "work/full/raw/2024-12-29T18.parquet",
+      "bytes": 669514,
+      "mtime_ns": 1796781337349696800
+    },
+    {
+      "path": "work/full/raw/2024-12-29T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337382200600
+    },
+    {
+      "path": "work/full/raw/2024-12-29T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337401725500
+    },
+    {
+      "path": "work/full/raw/2024-12-29T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337423186100
+    },
+    {
+      "path": "work/full/raw/2024-12-29T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337441913300
+    },
+    {
+      "path": "work/full/raw/2024-12-29T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337456754300
+    },
+    {
+      "path": "work/full/raw/2024-12-30T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337467484700
+    },
+    {
+      "path": "work/full/raw/2024-12-30T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337479139100
+    },
+    {
+      "path": "work/full/raw/2024-12-30T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337491724900
+    },
+    {
+      "path": "work/full/raw/2024-12-30T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337502983800
+    },
+    {
+      "path": "work/full/raw/2024-12-30T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337512558100
+    },
+    {
+      "path": "work/full/raw/2024-12-30T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337527024200
+    },
+    {
+      "path": "work/full/raw/2024-12-30T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337538414400
+    },
+    {
+      "path": "work/full/raw/2024-12-30T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781337553955200
+    },
+    {
+      "path": "work/full/raw/2024-12-30T08.parquet",
+      "bytes": 4549769,
+      "mtime_ns": 1796781437385776900
+    },
+    {
+      "path": "work/full/raw/2024-12-30T09.parquet",
+      "bytes": 7814795,
+      "mtime_ns": 1796781472493267000
+    },
+    {
+      "path": "work/full/raw/2024-12-30T10.parquet",
+      "bytes": 5291618,
+      "mtime_ns": 1796781401346771500
+    },
+    {
+      "path": "work/full/raw/2024-12-30T11.parquet",
+      "bytes": 7195461,
+      "mtime_ns": 1796781454957731800
+    },
+    {
+      "path": "work/full/raw/2024-12-30T12.parquet",
+      "bytes": 7675562,
+      "mtime_ns": 1796781493557132400
+    },
+    {
+      "path": "work/full/raw/2024-12-30T13.parquet",
+      "bytes": 3115126,
+      "mtime_ns": 1796781460457632600
+    },
+    {
+      "path": "work/full/raw/2024-12-30T14.parquet",
+      "bytes": 8441053,
+      "mtime_ns": 1796781506569984200
+    },
+    {
+      "path": "work/full/raw/2024-12-30T15.parquet",
+      "bytes": 5495052,
+      "mtime_ns": 1796781512537469200
+    },
+    {
+      "path": "work/full/raw/2024-12-30T16.parquet",
+      "bytes": 7502526,
+      "mtime_ns": 1796781559675216600
+    },
+    {
+      "path": "work/full/raw/2024-12-30T17.parquet",
+      "bytes": 6447740,
+      "mtime_ns": 1796781568270263800
+    },
+    {
+      "path": "work/full/raw/2024-12-30T18.parquet",
+      "bytes": 562247,
+      "mtime_ns": 1796781483532372100
+    },
+    {
+      "path": "work/full/raw/2024-12-30T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483545374600
+    },
+    {
+      "path": "work/full/raw/2024-12-30T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483555372200
+    },
+    {
+      "path": "work/full/raw/2024-12-30T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483565582400
+    },
+    {
+      "path": "work/full/raw/2024-12-30T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483576574000
+    },
+    {
+      "path": "work/full/raw/2024-12-30T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483585724400
+    },
+    {
+      "path": "work/full/raw/2024-12-31T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483595916600
+    },
+    {
+      "path": "work/full/raw/2024-12-31T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483605915900
+    },
+    {
+      "path": "work/full/raw/2024-12-31T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483615935300
+    },
+    {
+      "path": "work/full/raw/2024-12-31T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483622933300
+    },
+    {
+      "path": "work/full/raw/2024-12-31T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483637466700
+    },
+    {
+      "path": "work/full/raw/2024-12-31T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483658642200
+    },
+    {
+      "path": "work/full/raw/2024-12-31T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483670932200
+    },
+    {
+      "path": "work/full/raw/2024-12-31T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781483681264400
+    },
+    {
+      "path": "work/full/raw/2024-12-31T08.parquet",
+      "bytes": 4216954,
+      "mtime_ns": 1796781560098386300
+    },
+    {
+      "path": "work/full/raw/2024-12-31T09.parquet",
+      "bytes": 3666793,
+      "mtime_ns": 1796781588772170300
+    },
+    {
+      "path": "work/full/raw/2024-12-31T10.parquet",
+      "bytes": 3036133,
+      "mtime_ns": 1796781566822087300
+    },
+    {
+      "path": "work/full/raw/2024-12-31T11.parquet",
+      "bytes": 6842951,
+      "mtime_ns": 1796781615559278000
+    },
+    {
+      "path": "work/full/raw/2024-12-31T12.parquet",
+      "bytes": 7824012,
+      "mtime_ns": 1796781688182310800
+    },
+    {
+      "path": "work/full/raw/2024-12-31T13.parquet",
+      "bytes": 2796430,
+      "mtime_ns": 1796781624750604000
+    },
+    {
+      "path": "work/full/raw/2024-12-31T14.parquet",
+      "bytes": 5973514,
+      "mtime_ns": 1796781721598682600
+    },
+    {
+      "path": "work/full/raw/2024-12-31T15.parquet",
+      "bytes": 6412234,
+      "mtime_ns": 1796781660216375900
+    },
+    {
+      "path": "work/full/raw/2024-12-31T16.parquet",
+      "bytes": 6736208,
+      "mtime_ns": 1796781757747576400
+    },
+    {
+      "path": "work/full/raw/2024-12-31T17.parquet",
+      "bytes": 7646256,
+      "mtime_ns": 1796781864428825800
+    },
+    {
+      "path": "work/full/raw/2024-12-31T18.parquet",
+      "bytes": 431330,
+      "mtime_ns": 1796781640009446400
+    },
+    {
+      "path": "work/full/raw/2024-12-31T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640027595100
+    },
+    {
+      "path": "work/full/raw/2024-12-31T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640037980600
+    },
+    {
+      "path": "work/full/raw/2024-12-31T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640052162000
+    },
+    {
+      "path": "work/full/raw/2024-12-31T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640062899600
+    },
+    {
+      "path": "work/full/raw/2024-12-31T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640074337200
+    },
+    {
+      "path": "work/full/raw/2025-01-01T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640086332900
+    },
+    {
+      "path": "work/full/raw/2025-01-01T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640099880900
+    },
+    {
+      "path": "work/full/raw/2025-01-01T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640117279500
+    },
+    {
+      "path": "work/full/raw/2025-01-01T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640134774900
+    },
+    {
+      "path": "work/full/raw/2025-01-01T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640151370000
+    },
+    {
+      "path": "work/full/raw/2025-01-01T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640169109300
+    },
+    {
+      "path": "work/full/raw/2025-01-01T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640186544500
+    },
+    {
+      "path": "work/full/raw/2025-01-01T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781640203155000
+    },
+    {
+      "path": "work/full/raw/2025-01-01T08.parquet",
+      "bytes": 3813498,
+      "mtime_ns": 1796781819177010300
+    },
+    {
+      "path": "work/full/raw/2025-01-01T09.parquet",
+      "bytes": 7609395,
+      "mtime_ns": 1796781877814093100
+    },
+    {
+      "path": "work/full/raw/2025-01-01T10.parquet",
+      "bytes": 3053493,
+      "mtime_ns": 1796781811967073200
+    },
+    {
+      "path": "work/full/raw/2025-01-01T11.parquet",
+      "bytes": 6864073,
+      "mtime_ns": 1796781978001326300
+    },
+    {
+      "path": "work/full/raw/2025-01-01T12.parquet",
+      "bytes": 3248592,
+      "mtime_ns": 1796781952209450500
+    },
+    {
+      "path": "work/full/raw/2025-01-01T13.parquet",
+      "bytes": 5900866,
+      "mtime_ns": 1796781933883748200
+    },
+    {
+      "path": "work/full/raw/2025-01-01T14.parquet",
+      "bytes": 7229865,
+      "mtime_ns": 1796782050450496700
+    },
+    {
+      "path": "work/full/raw/2025-01-01T15.parquet",
+      "bytes": 4286720,
+      "mtime_ns": 1796782004861831900
+    },
+    {
+      "path": "work/full/raw/2025-01-01T16.parquet",
+      "bytes": 7443711,
+      "mtime_ns": 1796782075558617700
+    },
+    {
+      "path": "work/full/raw/2025-01-01T17.parquet",
+      "bytes": 5335382,
+      "mtime_ns": 1796782157121309200
+    },
+    {
+      "path": "work/full/raw/2025-01-01T18.parquet",
+      "bytes": 1861334,
+      "mtime_ns": 1796781975530500700
+    },
+    {
+      "path": "work/full/raw/2025-01-01T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975556464100
+    },
+    {
+      "path": "work/full/raw/2025-01-01T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975576961700
+    },
+    {
+      "path": "work/full/raw/2025-01-01T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975599690300
+    },
+    {
+      "path": "work/full/raw/2025-01-01T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975624532400
+    },
+    {
+      "path": "work/full/raw/2025-01-01T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975648052700
+    },
+    {
+      "path": "work/full/raw/2025-01-02T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975668086400
+    },
+    {
+      "path": "work/full/raw/2025-01-02T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975693655100
+    },
+    {
+      "path": "work/full/raw/2025-01-02T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975722194300
+    },
+    {
+      "path": "work/full/raw/2025-01-02T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975752038800
+    },
+    {
+      "path": "work/full/raw/2025-01-02T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975773571400
+    },
+    {
+      "path": "work/full/raw/2025-01-02T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975787579000
+    },
+    {
+      "path": "work/full/raw/2025-01-02T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975810207600
+    },
+    {
+      "path": "work/full/raw/2025-01-02T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796781975842118000
+    },
+    {
+      "path": "work/full/raw/2025-01-02T08.parquet",
+      "bytes": 4009442,
+      "mtime_ns": 1796782155173237700
+    },
+    {
+      "path": "work/full/raw/2025-01-02T09.parquet",
+      "bytes": 8758311,
+      "mtime_ns": 1796782202983671700
+    },
+    {
+      "path": "work/full/raw/2025-01-02T10.parquet",
+      "bytes": 4026349,
+      "mtime_ns": 1796782113048793800
+    },
+    {
+      "path": "work/full/raw/2025-01-02T11.parquet",
+      "bytes": 8482386,
+      "mtime_ns": 1796782286701674800
+    },
+    {
+      "path": "work/full/raw/2025-01-02T12.parquet",
+      "bytes": 7224163,
+      "mtime_ns": 1796782275858184900
+    },
+    {
+      "path": "work/full/raw/2025-01-02T13.parquet",
+      "bytes": 3210297,
+      "mtime_ns": 1796782241387956100
+    },
+    {
+      "path": "work/full/raw/2025-01-02T14.parquet",
+      "bytes": 5166358,
+      "mtime_ns": 1796782307924930800
+    },
+    {
+      "path": "work/full/raw/2025-01-02T15.parquet",
+      "bytes": 5116204,
+      "mtime_ns": 1796782291633923200
+    },
+    {
+      "path": "work/full/raw/2025-01-02T16.parquet",
+      "bytes": 7266944,
+      "mtime_ns": 1796782326120072200
+    },
+    {
+      "path": "work/full/raw/2025-01-02T17.parquet",
+      "bytes": 5589988,
+      "mtime_ns": 1796782351474428800
+    },
+    {
+      "path": "work/full/raw/2025-01-02T18.parquet",
+      "bytes": 712738,
+      "mtime_ns": 1796782285046442600
+    },
+    {
+      "path": "work/full/raw/2025-01-02T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285057457600
+    },
+    {
+      "path": "work/full/raw/2025-01-02T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285070080300
+    },
+    {
+      "path": "work/full/raw/2025-01-02T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285079786300
+    },
+    {
+      "path": "work/full/raw/2025-01-02T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285090720700
+    },
+    {
+      "path": "work/full/raw/2025-01-02T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285102296200
+    },
+    {
+      "path": "work/full/raw/2025-01-03T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285111711400
+    },
+    {
+      "path": "work/full/raw/2025-01-03T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285121313000
+    },
+    {
+      "path": "work/full/raw/2025-01-03T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285131369500
+    },
+    {
+      "path": "work/full/raw/2025-01-03T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285142417900
+    },
+    {
+      "path": "work/full/raw/2025-01-03T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285152800600
+    },
+    {
+      "path": "work/full/raw/2025-01-03T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285160816700
+    },
+    {
+      "path": "work/full/raw/2025-01-03T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285172022700
+    },
+    {
+      "path": "work/full/raw/2025-01-03T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782285182036000
+    },
+    {
+      "path": "work/full/raw/2025-01-03T08.parquet",
+      "bytes": 3945019,
+      "mtime_ns": 1796782363116359500
+    },
+    {
+      "path": "work/full/raw/2025-01-03T09.parquet",
+      "bytes": 3689111,
+      "mtime_ns": 1796782366085247200
+    },
+    {
+      "path": "work/full/raw/2025-01-03T10.parquet",
+      "bytes": 2623152,
+      "mtime_ns": 1796782355046120500
+    },
+    {
+      "path": "work/full/raw/2025-01-03T11.parquet",
+      "bytes": 6958211,
+      "mtime_ns": 1796782436585841500
+    },
+    {
+      "path": "work/full/raw/2025-01-03T12.parquet",
+      "bytes": 7801543,
+      "mtime_ns": 1796782427640561200
+    },
+    {
+      "path": "work/full/raw/2025-01-03T13.parquet",
+      "bytes": 3845817,
+      "mtime_ns": 1796782410053818700
+    },
+    {
+      "path": "work/full/raw/2025-01-03T14.parquet",
+      "bytes": 7371445,
+      "mtime_ns": 1796782508255267200
+    },
+    {
+      "path": "work/full/raw/2025-01-03T15.parquet",
+      "bytes": 2875640,
+      "mtime_ns": 1796782430364108900
+    },
+    {
+      "path": "work/full/raw/2025-01-03T16.parquet",
+      "bytes": 6671990,
+      "mtime_ns": 1796782503680675600
+    },
+    {
+      "path": "work/full/raw/2025-01-03T17.parquet",
+      "bytes": 7650628,
+      "mtime_ns": 1796782616976931400
+    },
+    {
+      "path": "work/full/raw/2025-01-03T18.parquet",
+      "bytes": 553816,
+      "mtime_ns": 1796782443218881400
+    },
+    {
+      "path": "work/full/raw/2025-01-03T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430379620900
+    },
+    {
+      "path": "work/full/raw/2025-01-03T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430387694800
+    },
+    {
+      "path": "work/full/raw/2025-01-03T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430399445600
+    },
+    {
+      "path": "work/full/raw/2025-01-03T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430408456000
+    },
+    {
+      "path": "work/full/raw/2025-01-03T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430416883900
+    },
+    {
+      "path": "work/full/raw/2025-01-04T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430423543700
+    },
+    {
+      "path": "work/full/raw/2025-01-04T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430432721300
+    },
+    {
+      "path": "work/full/raw/2025-01-04T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430439926800
+    },
+    {
+      "path": "work/full/raw/2025-01-04T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430449963500
+    },
+    {
+      "path": "work/full/raw/2025-01-04T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430462584500
+    },
+    {
+      "path": "work/full/raw/2025-01-04T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430471295200
+    },
+    {
+      "path": "work/full/raw/2025-01-04T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430478854000
+    },
+    {
+      "path": "work/full/raw/2025-01-04T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782430487853900
+    },
+    {
+      "path": "work/full/raw/2025-01-04T08.parquet",
+      "bytes": 2031828,
+      "mtime_ns": 1796782434924045000
+    },
+    {
+      "path": "work/full/raw/2025-01-04T09.parquet",
+      "bytes": 3055188,
+      "mtime_ns": 1796782440905345500
+    },
+    {
+      "path": "work/full/raw/2025-01-04T10.parquet",
+      "bytes": 2302377,
+      "mtime_ns": 1796782441035294300
+    },
+    {
+      "path": "work/full/raw/2025-01-04T11.parquet",
+      "bytes": 3937038,
+      "mtime_ns": 1796782449909421700
+    },
+    {
+      "path": "work/full/raw/2025-01-04T12.parquet",
+      "bytes": 3393176,
+      "mtime_ns": 1796782448808434800
+    },
+    {
+      "path": "work/full/raw/2025-01-04T13.parquet",
+      "bytes": 2884719,
+      "mtime_ns": 1796782450963199700
+    },
+    {
+      "path": "work/full/raw/2025-01-04T14.parquet",
+      "bytes": 5227221,
+      "mtime_ns": 1796782462116403600
+    },
+    {
+      "path": "work/full/raw/2025-01-04T15.parquet",
+      "bytes": 2763859,
+      "mtime_ns": 1796782457249279600
+    },
+    {
+      "path": "work/full/raw/2025-01-04T16.parquet",
+      "bytes": 2749609,
+      "mtime_ns": 1796782458356551800
+    },
+    {
+      "path": "work/full/raw/2025-01-04T17.parquet",
+      "bytes": 3960563,
+      "mtime_ns": 1796782467409175500
+    },
+    {
+      "path": "work/full/raw/2025-01-04T18.parquet",
+      "bytes": 423293,
+      "mtime_ns": 1796782459527232200
+    },
+    {
+      "path": "work/full/raw/2025-01-04T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459555842500
+    },
+    {
+      "path": "work/full/raw/2025-01-04T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459573861000
+    },
+    {
+      "path": "work/full/raw/2025-01-04T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459594449700
+    },
+    {
+      "path": "work/full/raw/2025-01-04T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459614930300
+    },
+    {
+      "path": "work/full/raw/2025-01-04T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459636190900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459656780200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459678003200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459697148200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459716481900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459730904600
+    },
+    {
+      "path": "work/full/raw/2025-01-05T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459748360400
+    },
+    {
+      "path": "work/full/raw/2025-01-05T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459768631900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782459788232000
+    },
+    {
+      "path": "work/full/raw/2025-01-05T08.parquet",
+      "bytes": 1850241,
+      "mtime_ns": 1796782466663462200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T09.parquet",
+      "bytes": 2147837,
+      "mtime_ns": 1796782467548294600
+    },
+    {
+      "path": "work/full/raw/2025-01-05T10.parquet",
+      "bytes": 1472047,
+      "mtime_ns": 1796782471693678800
+    },
+    {
+      "path": "work/full/raw/2025-01-05T11.parquet",
+      "bytes": 3595126,
+      "mtime_ns": 1796782478052989300
+    },
+    {
+      "path": "work/full/raw/2025-01-05T12.parquet",
+      "bytes": 3583661,
+      "mtime_ns": 1796782478465332300
+    },
+    {
+      "path": "work/full/raw/2025-01-05T13.parquet",
+      "bytes": 3716165,
+      "mtime_ns": 1796782482877896200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T14.parquet",
+      "bytes": 3149540,
+      "mtime_ns": 1796782486822977800
+    },
+    {
+      "path": "work/full/raw/2025-01-05T15.parquet",
+      "bytes": 3539359,
+      "mtime_ns": 1796782488676728800
+    },
+    {
+      "path": "work/full/raw/2025-01-05T16.parquet",
+      "bytes": 5366640,
+      "mtime_ns": 1796782495772622900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T17.parquet",
+      "bytes": 8704598,
+      "mtime_ns": 1796782502939496700
+    },
+    {
+      "path": "work/full/raw/2025-01-05T18.parquet",
+      "bytes": 154914,
+      "mtime_ns": 1796782489306645900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489326390900
+    },
+    {
+      "path": "work/full/raw/2025-01-05T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489348179300
+    },
+    {
+      "path": "work/full/raw/2025-01-05T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489369620200
+    },
+    {
+      "path": "work/full/raw/2025-01-05T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489385131300
+    },
+    {
+      "path": "work/full/raw/2025-01-05T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489396538200
+    },
+    {
+      "path": "work/full/raw/2025-01-06T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489428072900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489447070700
+    },
+    {
+      "path": "work/full/raw/2025-01-06T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489471629600
+    },
+    {
+      "path": "work/full/raw/2025-01-06T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489496965200
+    },
+    {
+      "path": "work/full/raw/2025-01-06T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489524729200
+    },
+    {
+      "path": "work/full/raw/2025-01-06T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489548727800
+    },
+    {
+      "path": "work/full/raw/2025-01-06T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489565268500
+    },
+    {
+      "path": "work/full/raw/2025-01-06T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782489594172400
+    },
+    {
+      "path": "work/full/raw/2025-01-06T08.parquet",
+      "bytes": 4226717,
+      "mtime_ns": 1796782652732222600
+    },
+    {
+      "path": "work/full/raw/2025-01-06T09.parquet",
+      "bytes": 6917210,
+      "mtime_ns": 1796782712029848300
+    },
+    {
+      "path": "work/full/raw/2025-01-06T10.parquet",
+      "bytes": 5756251,
+      "mtime_ns": 1796782629730518900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T11.parquet",
+      "bytes": 4820312,
+      "mtime_ns": 1796782673067142600
+    },
+    {
+      "path": "work/full/raw/2025-01-06T12.parquet",
+      "bytes": 7840441,
+      "mtime_ns": 1796782699535761800
+    },
+    {
+      "path": "work/full/raw/2025-01-06T13.parquet",
+      "bytes": 4924005,
+      "mtime_ns": 1796782696986395900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T14.parquet",
+      "bytes": 4992910,
+      "mtime_ns": 1796782829679586800
+    },
+    {
+      "path": "work/full/raw/2025-01-06T15.parquet",
+      "bytes": 2557412,
+      "mtime_ns": 1796782807127448900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T16.parquet",
+      "bytes": 3240952,
+      "mtime_ns": 1796782916713078300
+    },
+    {
+      "path": "work/full/raw/2025-01-06T17.parquet",
+      "bytes": 5101699,
+      "mtime_ns": 1796782922212352000
+    },
+    {
+      "path": "work/full/raw/2025-01-06T18.parquet",
+      "bytes": 529000,
+      "mtime_ns": 1796782718907244600
+    },
+    {
+      "path": "work/full/raw/2025-01-06T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712053186900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712071938000
+    },
+    {
+      "path": "work/full/raw/2025-01-06T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712089437900
+    },
+    {
+      "path": "work/full/raw/2025-01-06T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712103141500
+    },
+    {
+      "path": "work/full/raw/2025-01-06T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712119377400
+    },
+    {
+      "path": "work/full/raw/2025-01-07T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712136004500
+    },
+    {
+      "path": "work/full/raw/2025-01-07T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712158960800
+    },
+    {
+      "path": "work/full/raw/2025-01-07T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712187957800
+    },
+    {
+      "path": "work/full/raw/2025-01-07T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712206202900
+    },
+    {
+      "path": "work/full/raw/2025-01-07T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712226537900
+    },
+    {
+      "path": "work/full/raw/2025-01-07T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712240781200
+    },
+    {
+      "path": "work/full/raw/2025-01-07T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712254048100
+    },
+    {
+      "path": "work/full/raw/2025-01-07T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796782712266726600
+    },
+    {
+      "path": "work/full/raw/2025-01-07T08.parquet",
+      "bytes": 4770575,
+      "mtime_ns": 1796782911046752900
+    },
+    {
+      "path": "work/full/raw/2025-01-07T09.parquet",
+      "bytes": 7259150,
+      "mtime_ns": 1796782948663944000
+    },
+    {
+      "path": "work/full/raw/2025-01-07T10.parquet",
+      "bytes": 4299324,
+      "mtime_ns": 1796782952901154600
+    },
+    {
+      "path": "work/full/raw/2025-01-07T11.parquet",
+      "bytes": 7124967,
+      "mtime_ns": 1796783239491588400
+    },
+    {
+      "path": "work/full/raw/2025-01-07T12.parquet",
+      "bytes": 4612429,
+      "mtime_ns": 1796783307111224800
+    },
+    {
+      "path": "work/full/raw/2025-01-07T13.parquet",
+      "bytes": 2001088,
+      "mtime_ns": 1796783033825114000
+    },
+    {
+      "path": "work/full/raw/2025-01-07T14.parquet",
+      "bytes": 4350918,
+      "mtime_ns": 1796783110355549500
+    },
+    {
+      "path": "work/full/raw/2025-01-07T15.parquet",
+      "bytes": 2130614,
+      "mtime_ns": 1796783103448305200
+    },
+    {
+      "path": "work/full/raw/2025-01-07T16.parquet",
+      "bytes": 4467361,
+      "mtime_ns": 1796783173054628100
+    },
+    {
+      "path": "work/full/raw/2025-01-07T17.parquet",
+      "bytes": 7686292,
+      "mtime_ns": 1796783273256551600
+    },
+    {
+      "path": "work/full/raw/2025-01-07T18.parquet",
+      "bytes": 150581,
+      "mtime_ns": 1796783126679487200
+    },
+    {
+      "path": "work/full/raw/2025-01-07T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110395592100
+    },
+    {
+      "path": "work/full/raw/2025-01-07T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110432944800
+    },
+    {
+      "path": "work/full/raw/2025-01-07T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110463949100
+    },
+    {
+      "path": "work/full/raw/2025-01-07T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110486619400
+    },
+    {
+      "path": "work/full/raw/2025-01-07T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110512151700
+    },
+    {
+      "path": "work/full/raw/2025-01-08T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110546660900
+    },
+    {
+      "path": "work/full/raw/2025-01-08T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110573692300
+    },
+    {
+      "path": "work/full/raw/2025-01-08T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110607580500
+    },
+    {
+      "path": "work/full/raw/2025-01-08T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110647151500
+    },
+    {
+      "path": "work/full/raw/2025-01-08T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110686978400
+    },
+    {
+      "path": "work/full/raw/2025-01-08T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110720807200
+    },
+    {
+      "path": "work/full/raw/2025-01-08T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110743488900
+    },
+    {
+      "path": "work/full/raw/2025-01-08T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783110770602600
+    },
+    {
+      "path": "work/full/raw/2025-01-08T08.parquet",
+      "bytes": 3948257,
+      "mtime_ns": 1796783301442363800
+    },
+    {
+      "path": "work/full/raw/2025-01-08T09.parquet",
+      "bytes": 7352531,
+      "mtime_ns": 1796783332921259000
+    },
+    {
+      "path": "work/full/raw/2025-01-08T10.parquet",
+      "bytes": 4781282,
+      "mtime_ns": 1796783298522316300
+    },
+    {
+      "path": "work/full/raw/2025-01-08T11.parquet",
+      "bytes": 4728598,
+      "mtime_ns": 1796783380102132600
+    },
+    {
+      "path": "work/full/raw/2025-01-08T12.parquet",
+      "bytes": 6571935,
+      "mtime_ns": 1796783383644706600
+    },
+    {
+      "path": "work/full/raw/2025-01-08T13.parquet",
+      "bytes": 3041149,
+      "mtime_ns": 1796783356664153500
+    },
+    {
+      "path": "work/full/raw/2025-01-08T14.parquet",
+      "bytes": 6317591,
+      "mtime_ns": 1796783394808683700
+    },
+    {
+      "path": "work/full/raw/2025-01-08T15.parquet",
+      "bytes": 3878412,
+      "mtime_ns": 1796783375514587900
+    },
+    {
+      "path": "work/full/raw/2025-01-08T16.parquet",
+      "bytes": 6898008,
+      "mtime_ns": 1796783438507151200
+    },
+    {
+      "path": "work/full/raw/2025-01-08T17.parquet",
+      "bytes": 5258163,
+      "mtime_ns": 1796783474120508100
+    },
+    {
+      "path": "work/full/raw/2025-01-08T18.parquet",
+      "bytes": 259375,
+      "mtime_ns": 1796783387081650500
+    },
+    {
+      "path": "work/full/raw/2025-01-08T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380117122500
+    },
+    {
+      "path": "work/full/raw/2025-01-08T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380130123800
+    },
+    {
+      "path": "work/full/raw/2025-01-08T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380143122900
+    },
+    {
+      "path": "work/full/raw/2025-01-08T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380156124400
+    },
+    {
+      "path": "work/full/raw/2025-01-08T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380168125800
+    },
+    {
+      "path": "work/full/raw/2025-01-09T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380181138700
+    },
+    {
+      "path": "work/full/raw/2025-01-09T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380196663900
+    },
+    {
+      "path": "work/full/raw/2025-01-09T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380211667300
+    },
+    {
+      "path": "work/full/raw/2025-01-09T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380224665700
+    },
+    {
+      "path": "work/full/raw/2025-01-09T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380237666000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380249662000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380258662600
+    },
+    {
+      "path": "work/full/raw/2025-01-09T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783380269662800
+    },
+    {
+      "path": "work/full/raw/2025-01-09T08.parquet",
+      "bytes": 4005211,
+      "mtime_ns": 1796783469312666000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T09.parquet",
+      "bytes": 9993140,
+      "mtime_ns": 1796783500646934300
+    },
+    {
+      "path": "work/full/raw/2025-01-09T10.parquet",
+      "bytes": 5265717,
+      "mtime_ns": 1796783463224113200
+    },
+    {
+      "path": "work/full/raw/2025-01-09T11.parquet",
+      "bytes": 7126154,
+      "mtime_ns": 1796783497406920500
+    },
+    {
+      "path": "work/full/raw/2025-01-09T12.parquet",
+      "bytes": 7843448,
+      "mtime_ns": 1796783563235746000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T13.parquet",
+      "bytes": 3424779,
+      "mtime_ns": 1796783527586945000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T14.parquet",
+      "bytes": 5780940,
+      "mtime_ns": 1796783579525360500
+    },
+    {
+      "path": "work/full/raw/2025-01-09T15.parquet",
+      "bytes": 4453840,
+      "mtime_ns": 1796783553022131400
+    },
+    {
+      "path": "work/full/raw/2025-01-09T16.parquet",
+      "bytes": 5690532,
+      "mtime_ns": 1796783597088056900
+    },
+    {
+      "path": "work/full/raw/2025-01-09T17.parquet",
+      "bytes": 7599180,
+      "mtime_ns": 1796783613848866700
+    },
+    {
+      "path": "work/full/raw/2025-01-09T18.parquet",
+      "bytes": 923590,
+      "mtime_ns": 1796783540556948000
+    },
+    {
+      "path": "work/full/raw/2025-01-09T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540568033100
+    },
+    {
+      "path": "work/full/raw/2025-01-09T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540576430400
+    },
+    {
+      "path": "work/full/raw/2025-01-09T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540585752300
+    },
+    {
+      "path": "work/full/raw/2025-01-09T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540593183600
+    },
+    {
+      "path": "work/full/raw/2025-01-09T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540603200900
+    },
+    {
+      "path": "work/full/raw/2025-01-10T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540611011600
+    },
+    {
+      "path": "work/full/raw/2025-01-10T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540620586600
+    },
+    {
+      "path": "work/full/raw/2025-01-10T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540630627700
+    },
+    {
+      "path": "work/full/raw/2025-01-10T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540650966800
+    },
+    {
+      "path": "work/full/raw/2025-01-10T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540661870200
+    },
+    {
+      "path": "work/full/raw/2025-01-10T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540672942600
+    },
+    {
+      "path": "work/full/raw/2025-01-10T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540682942200
+    },
+    {
+      "path": "work/full/raw/2025-01-10T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783540692225300
+    },
+    {
+      "path": "work/full/raw/2025-01-10T08.parquet",
+      "bytes": 4457938,
+      "mtime_ns": 1796783631124883600
+    },
+    {
+      "path": "work/full/raw/2025-01-10T09.parquet",
+      "bytes": 12493377,
+      "mtime_ns": 1796783683270724100
+    },
+    {
+      "path": "work/full/raw/2025-01-10T10.parquet",
+      "bytes": 2803886,
+      "mtime_ns": 1796783625820424600
+    },
+    {
+      "path": "work/full/raw/2025-01-10T11.parquet",
+      "bytes": 6566758,
+      "mtime_ns": 1796783684675995800
+    },
+    {
+      "path": "work/full/raw/2025-01-10T12.parquet",
+      "bytes": 6125273,
+      "mtime_ns": 1796783708593190400
+    },
+    {
+      "path": "work/full/raw/2025-01-10T13.parquet",
+      "bytes": 3172040,
+      "mtime_ns": 1796783673953489000
+    },
+    {
+      "path": "work/full/raw/2025-01-10T14.parquet",
+      "bytes": 9651411,
+      "mtime_ns": 1796783759496752200
+    },
+    {
+      "path": "work/full/raw/2025-01-10T15.parquet",
+      "bytes": 5207470,
+      "mtime_ns": 1796783715668749000
+    },
+    {
+      "path": "work/full/raw/2025-01-10T16.parquet",
+      "bytes": 6745403,
+      "mtime_ns": 1796783811234383500
+    },
+    {
+      "path": "work/full/raw/2025-01-10T17.parquet",
+      "bytes": 4975977,
+      "mtime_ns": 1796783816024788700
+    },
+    {
+      "path": "work/full/raw/2025-01-10T18.parquet",
+      "bytes": 702125,
+      "mtime_ns": 1796783696085031900
+    },
+    {
+      "path": "work/full/raw/2025-01-10T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696094835500
+    },
+    {
+      "path": "work/full/raw/2025-01-10T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696106159400
+    },
+    {
+      "path": "work/full/raw/2025-01-10T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696117489900
+    },
+    {
+      "path": "work/full/raw/2025-01-10T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696129300800
+    },
+    {
+      "path": "work/full/raw/2025-01-10T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696138839600
+    },
+    {
+      "path": "work/full/raw/2025-01-11T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696149808600
+    },
+    {
+      "path": "work/full/raw/2025-01-11T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696167947400
+    },
+    {
+      "path": "work/full/raw/2025-01-11T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696185561000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696199627000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696211733600
+    },
+    {
+      "path": "work/full/raw/2025-01-11T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696219739000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696231131800
+    },
+    {
+      "path": "work/full/raw/2025-01-11T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783696242157800
+    },
+    {
+      "path": "work/full/raw/2025-01-11T08.parquet",
+      "bytes": 2103797,
+      "mtime_ns": 1796783700972141900
+    },
+    {
+      "path": "work/full/raw/2025-01-11T09.parquet",
+      "bytes": 4164405,
+      "mtime_ns": 1796783706573454000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T10.parquet",
+      "bytes": 1521747,
+      "mtime_ns": 1796783709312487200
+    },
+    {
+      "path": "work/full/raw/2025-01-11T11.parquet",
+      "bytes": 4202170,
+      "mtime_ns": 1796783716552072700
+    },
+    {
+      "path": "work/full/raw/2025-01-11T12.parquet",
+      "bytes": 2358083,
+      "mtime_ns": 1796783714123462000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T13.parquet",
+      "bytes": 1624418,
+      "mtime_ns": 1796783717805510800
+    },
+    {
+      "path": "work/full/raw/2025-01-11T14.parquet",
+      "bytes": 3710515,
+      "mtime_ns": 1796783724191195900
+    },
+    {
+      "path": "work/full/raw/2025-01-11T15.parquet",
+      "bytes": 1382303,
+      "mtime_ns": 1796783719646192000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T16.parquet",
+      "bytes": 1599534,
+      "mtime_ns": 1796783722059868300
+    },
+    {
+      "path": "work/full/raw/2025-01-11T17.parquet",
+      "bytes": 1320768,
+      "mtime_ns": 1796783723399572800
+    },
+    {
+      "path": "work/full/raw/2025-01-11T18.parquet",
+      "bytes": 181321,
+      "mtime_ns": 1796783722514209900
+    },
+    {
+      "path": "work/full/raw/2025-01-11T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722530702000
+    },
+    {
+      "path": "work/full/raw/2025-01-11T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722548361700
+    },
+    {
+      "path": "work/full/raw/2025-01-11T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722560215900
+    },
+    {
+      "path": "work/full/raw/2025-01-11T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722574160500
+    },
+    {
+      "path": "work/full/raw/2025-01-11T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722589501700
+    },
+    {
+      "path": "work/full/raw/2025-01-12T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722607245500
+    },
+    {
+      "path": "work/full/raw/2025-01-12T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722626209900
+    },
+    {
+      "path": "work/full/raw/2025-01-12T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722656070900
+    },
+    {
+      "path": "work/full/raw/2025-01-12T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722673418500
+    },
+    {
+      "path": "work/full/raw/2025-01-12T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722696403200
+    },
+    {
+      "path": "work/full/raw/2025-01-12T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722718096500
+    },
+    {
+      "path": "work/full/raw/2025-01-12T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722733918800
+    },
+    {
+      "path": "work/full/raw/2025-01-12T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783722751476400
+    },
+    {
+      "path": "work/full/raw/2025-01-12T08.parquet",
+      "bytes": 1915794,
+      "mtime_ns": 1796783729441517800
+    },
+    {
+      "path": "work/full/raw/2025-01-12T09.parquet",
+      "bytes": 5102014,
+      "mtime_ns": 1796783735899656800
+    },
+    {
+      "path": "work/full/raw/2025-01-12T10.parquet",
+      "bytes": 742775,
+      "mtime_ns": 1796783726180253500
+    },
+    {
+      "path": "work/full/raw/2025-01-12T11.parquet",
+      "bytes": 2911662,
+      "mtime_ns": 1796783733611783300
+    },
+    {
+      "path": "work/full/raw/2025-01-12T12.parquet",
+      "bytes": 2167281,
+      "mtime_ns": 1796783735278923100
+    },
+    {
+      "path": "work/full/raw/2025-01-12T13.parquet",
+      "bytes": 2716621,
+      "mtime_ns": 1796783740749857200
+    },
+    {
+      "path": "work/full/raw/2025-01-12T14.parquet",
+      "bytes": 3390191,
+      "mtime_ns": 1796783743225256800
+    },
+    {
+      "path": "work/full/raw/2025-01-12T15.parquet",
+      "bytes": 1283864,
+      "mtime_ns": 1796783738955401800
+    },
+    {
+      "path": "work/full/raw/2025-01-12T16.parquet",
+      "bytes": 3125746,
+      "mtime_ns": 1796783746222933700
+    },
+    {
+      "path": "work/full/raw/2025-01-12T17.parquet",
+      "bytes": 2408093,
+      "mtime_ns": 1796783746612109900
+    },
+    {
+      "path": "work/full/raw/2025-01-12T18.parquet",
+      "bytes": 258189,
+      "mtime_ns": 1796783743952949600
+    },
+    {
+      "path": "work/full/raw/2025-01-12T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783743967949700
+    },
+    {
+      "path": "work/full/raw/2025-01-12T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783743982224400
+    },
+    {
+      "path": "work/full/raw/2025-01-12T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783743996880100
+    },
+    {
+      "path": "work/full/raw/2025-01-12T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744012993000
+    },
+    {
+      "path": "work/full/raw/2025-01-12T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744025839600
+    },
+    {
+      "path": "work/full/raw/2025-01-13T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744040472600
+    },
+    {
+      "path": "work/full/raw/2025-01-13T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744056493800
+    },
+    {
+      "path": "work/full/raw/2025-01-13T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744073645300
+    },
+    {
+      "path": "work/full/raw/2025-01-13T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744086511700
+    },
+    {
+      "path": "work/full/raw/2025-01-13T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744098644800
+    },
+    {
+      "path": "work/full/raw/2025-01-13T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744127819100
+    },
+    {
+      "path": "work/full/raw/2025-01-13T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744146823500
+    },
+    {
+      "path": "work/full/raw/2025-01-13T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783744158662400
+    },
+    {
+      "path": "work/full/raw/2025-01-13T08.parquet",
+      "bytes": 4169979,
+      "mtime_ns": 1796783836271788300
+    },
+    {
+      "path": "work/full/raw/2025-01-13T09.parquet",
+      "bytes": 7170735,
+      "mtime_ns": 1796783865344349900
+    },
+    {
+      "path": "work/full/raw/2025-01-13T10.parquet",
+      "bytes": 2627860,
+      "mtime_ns": 1796783803008017700
+    },
+    {
+      "path": "work/full/raw/2025-01-13T11.parquet",
+      "bytes": 8242866,
+      "mtime_ns": 1796783858703885800
+    },
+    {
+      "path": "work/full/raw/2025-01-13T12.parquet",
+      "bytes": 7187172,
+      "mtime_ns": 1796783914148226400
+    },
+    {
+      "path": "work/full/raw/2025-01-13T13.parquet",
+      "bytes": 2993691,
+      "mtime_ns": 1796783867795459100
+    },
+    {
+      "path": "work/full/raw/2025-01-13T14.parquet",
+      "bytes": 9968511,
+      "mtime_ns": 1796783936301649500
+    },
+    {
+      "path": "work/full/raw/2025-01-13T15.parquet",
+      "bytes": 4113610,
+      "mtime_ns": 1796783910131897300
+    },
+    {
+      "path": "work/full/raw/2025-01-13T16.parquet",
+      "bytes": 5091583,
+      "mtime_ns": 1796783963021713900
+    },
+    {
+      "path": "work/full/raw/2025-01-13T17.parquet",
+      "bytes": 5153871,
+      "mtime_ns": 1796783962934366100
+    },
+    {
+      "path": "work/full/raw/2025-01-13T18.parquet",
+      "bytes": 1858461,
+      "mtime_ns": 1796783884224339400
+    },
+    {
+      "path": "work/full/raw/2025-01-13T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884237338000
+    },
+    {
+      "path": "work/full/raw/2025-01-13T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884251345400
+    },
+    {
+      "path": "work/full/raw/2025-01-13T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884262744400
+    },
+    {
+      "path": "work/full/raw/2025-01-13T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884273259800
+    },
+    {
+      "path": "work/full/raw/2025-01-13T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884284278700
+    },
+    {
+      "path": "work/full/raw/2025-01-14T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884294719200
+    },
+    {
+      "path": "work/full/raw/2025-01-14T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884305771500
+    },
+    {
+      "path": "work/full/raw/2025-01-14T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884314767700
+    },
+    {
+      "path": "work/full/raw/2025-01-14T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884322726000
+    },
+    {
+      "path": "work/full/raw/2025-01-14T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884331754600
+    },
+    {
+      "path": "work/full/raw/2025-01-14T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884341309000
+    },
+    {
+      "path": "work/full/raw/2025-01-14T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884352561400
+    },
+    {
+      "path": "work/full/raw/2025-01-14T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796783884360936000
+    },
+    {
+      "path": "work/full/raw/2025-01-14T08.parquet",
+      "bytes": 4381738,
+      "mtime_ns": 1796783971477292500
+    },
+    {
+      "path": "work/full/raw/2025-01-14T09.parquet",
+      "bytes": 7323028,
+      "mtime_ns": 1796784010718029600
+    },
+    {
+      "path": "work/full/raw/2025-01-14T10.parquet",
+      "bytes": 2637243,
+      "mtime_ns": 1796783977457794400
+    },
+    {
+      "path": "work/full/raw/2025-01-14T11.parquet",
+      "bytes": 6470703,
+      "mtime_ns": 1796784040189979600
+    },
+    {
+      "path": "work/full/raw/2025-01-14T12.parquet",
+      "bytes": 8331510,
+      "mtime_ns": 1796784076529034500
+    },
+    {
+      "path": "work/full/raw/2025-01-14T13.parquet",
+      "bytes": 3132269,
+      "mtime_ns": 1796784027464812500
+    },
+    {
+      "path": "work/full/raw/2025-01-14T14.parquet",
+      "bytes": 7661446,
+      "mtime_ns": 1796784077422099700
+    },
+    {
+      "path": "work/full/raw/2025-01-14T15.parquet",
+      "bytes": 6826180,
+      "mtime_ns": 1796784064237963700
+    },
+    {
+      "path": "work/full/raw/2025-01-14T16.parquet",
+      "bytes": 8865562,
+      "mtime_ns": 1796784131509546900
+    },
+    {
+      "path": "work/full/raw/2025-01-14T17.parquet",
+      "bytes": 6337144,
+      "mtime_ns": 1796784147802114000
+    },
+    {
+      "path": "work/full/raw/2025-01-14T18.parquet",
+      "bytes": 779712,
+      "mtime_ns": 1796784053762200300
+    },
+    {
+      "path": "work/full/raw/2025-01-14T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053773585700
+    },
+    {
+      "path": "work/full/raw/2025-01-14T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053781590600
+    },
+    {
+      "path": "work/full/raw/2025-01-14T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053791887400
+    },
+    {
+      "path": "work/full/raw/2025-01-14T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053801209600
+    },
+    {
+      "path": "work/full/raw/2025-01-14T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053809079500
+    },
+    {
+      "path": "work/full/raw/2025-01-15T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053818224500
+    },
+    {
+      "path": "work/full/raw/2025-01-15T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053825217700
+    },
+    {
+      "path": "work/full/raw/2025-01-15T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053834382800
+    },
+    {
+      "path": "work/full/raw/2025-01-15T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053842950600
+    },
+    {
+      "path": "work/full/raw/2025-01-15T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053851877900
+    },
+    {
+      "path": "work/full/raw/2025-01-15T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053862658500
+    },
+    {
+      "path": "work/full/raw/2025-01-15T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053876522200
+    },
+    {
+      "path": "work/full/raw/2025-01-15T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784053885134700
+    },
+    {
+      "path": "work/full/raw/2025-01-15T08.parquet",
+      "bytes": 4076442,
+      "mtime_ns": 1796784141234577600
+    },
+    {
+      "path": "work/full/raw/2025-01-15T09.parquet",
+      "bytes": 7057691,
+      "mtime_ns": 1796784179772305200
+    },
+    {
+      "path": "work/full/raw/2025-01-15T10.parquet",
+      "bytes": 4103999,
+      "mtime_ns": 1796784134883743500
+    },
+    {
+      "path": "work/full/raw/2025-01-15T11.parquet",
+      "bytes": 7725148,
+      "mtime_ns": 1796784198849056600
+    },
+    {
+      "path": "work/full/raw/2025-01-15T12.parquet",
+      "bytes": 5648351,
+      "mtime_ns": 1796784242355905200
+    },
+    {
+      "path": "work/full/raw/2025-01-15T13.parquet",
+      "bytes": 5299485,
+      "mtime_ns": 1796784202295946400
+    },
+    {
+      "path": "work/full/raw/2025-01-15T14.parquet",
+      "bytes": 7684284,
+      "mtime_ns": 1796784258071827800
+    },
+    {
+      "path": "work/full/raw/2025-01-15T15.parquet",
+      "bytes": 6777726,
+      "mtime_ns": 1796784240883712200
+    },
+    {
+      "path": "work/full/raw/2025-01-15T16.parquet",
+      "bytes": 7128188,
+      "mtime_ns": 1796784267952395700
+    },
+    {
+      "path": "work/full/raw/2025-01-15T17.parquet",
+      "bytes": 9824276,
+      "mtime_ns": 1796784309846057500
+    },
+    {
+      "path": "work/full/raw/2025-01-15T18.parquet",
+      "bytes": 491066,
+      "mtime_ns": 1796784213631137000
+    },
+    {
+      "path": "work/full/raw/2025-01-15T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213643136100
+    },
+    {
+      "path": "work/full/raw/2025-01-15T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213656132200
+    },
+    {
+      "path": "work/full/raw/2025-01-15T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213666146600
+    },
+    {
+      "path": "work/full/raw/2025-01-15T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213674132000
+    },
+    {
+      "path": "work/full/raw/2025-01-15T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213683147000
+    },
+    {
+      "path": "work/full/raw/2025-01-16T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213694151700
+    },
+    {
+      "path": "work/full/raw/2025-01-16T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213703690900
+    },
+    {
+      "path": "work/full/raw/2025-01-16T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213714690800
+    },
+    {
+      "path": "work/full/raw/2025-01-16T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213725048900
+    },
+    {
+      "path": "work/full/raw/2025-01-16T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213737122200
+    },
+    {
+      "path": "work/full/raw/2025-01-16T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213750123200
+    },
+    {
+      "path": "work/full/raw/2025-01-16T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213764119400
+    },
+    {
+      "path": "work/full/raw/2025-01-16T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784213775124500
+    },
+    {
+      "path": "work/full/raw/2025-01-16T08.parquet",
+      "bytes": 4589734,
+      "mtime_ns": 1796784303213274600
+    },
+    {
+      "path": "work/full/raw/2025-01-16T09.parquet",
+      "bytes": 6812025,
+      "mtime_ns": 1796784336390429000
+    },
+    {
+      "path": "work/full/raw/2025-01-16T10.parquet",
+      "bytes": 2810592,
+      "mtime_ns": 1796784310421603000
+    },
+    {
+      "path": "work/full/raw/2025-01-16T11.parquet",
+      "bytes": 6488133,
+      "mtime_ns": 1796784363399542500
+    },
+    {
+      "path": "work/full/raw/2025-01-16T12.parquet",
+      "bytes": 4503981,
+      "mtime_ns": 1796784377763679300
+    },
+    {
+      "path": "work/full/raw/2025-01-16T13.parquet",
+      "bytes": 1797202,
+      "mtime_ns": 1796784359696176800
+    },
+    {
+      "path": "work/full/raw/2025-01-16T14.parquet",
+      "bytes": 7276799,
+      "mtime_ns": 1796784432652576500
+    },
+    {
+      "path": "work/full/raw/2025-01-16T15.parquet",
+      "bytes": 4500875,
+      "mtime_ns": 1796784390434519800
+    },
+    {
+      "path": "work/full/raw/2025-01-16T16.parquet",
+      "bytes": 10699957,
+      "mtime_ns": 1796784459493343500
+    },
+    {
+      "path": "work/full/raw/2025-01-16T17.parquet",
+      "bytes": 8472696,
+      "mtime_ns": 1796784478039816100
+    },
+    {
+      "path": "work/full/raw/2025-01-16T18.parquet",
+      "bytes": 1094706,
+      "mtime_ns": 1796784375032868700
+    },
+    {
+      "path": "work/full/raw/2025-01-16T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375043869700
+    },
+    {
+      "path": "work/full/raw/2025-01-16T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375057873200
+    },
+    {
+      "path": "work/full/raw/2025-01-16T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375067869900
+    },
+    {
+      "path": "work/full/raw/2025-01-16T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375077263000
+    },
+    {
+      "path": "work/full/raw/2025-01-16T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375085758500
+    },
+    {
+      "path": "work/full/raw/2025-01-17T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375097769700
+    },
+    {
+      "path": "work/full/raw/2025-01-17T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375107771500
+    },
+    {
+      "path": "work/full/raw/2025-01-17T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375118295300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375129291900
+    },
+    {
+      "path": "work/full/raw/2025-01-17T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375138292100
+    },
+    {
+      "path": "work/full/raw/2025-01-17T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375150292900
+    },
+    {
+      "path": "work/full/raw/2025-01-17T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375164290600
+    },
+    {
+      "path": "work/full/raw/2025-01-17T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784375175294100
+    },
+    {
+      "path": "work/full/raw/2025-01-17T08.parquet",
+      "bytes": 4693856,
+      "mtime_ns": 1796784477527699600
+    },
+    {
+      "path": "work/full/raw/2025-01-17T09.parquet",
+      "bytes": 5802791,
+      "mtime_ns": 1796784478308434700
+    },
+    {
+      "path": "work/full/raw/2025-01-17T10.parquet",
+      "bytes": 6317108,
+      "mtime_ns": 1796784467519768300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T11.parquet",
+      "bytes": 7235225,
+      "mtime_ns": 1796784536197114900
+    },
+    {
+      "path": "work/full/raw/2025-01-17T12.parquet",
+      "bytes": 7884457,
+      "mtime_ns": 1796784612291071900
+    },
+    {
+      "path": "work/full/raw/2025-01-17T13.parquet",
+      "bytes": 4409150,
+      "mtime_ns": 1796784524103531300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T14.parquet",
+      "bytes": 7082607,
+      "mtime_ns": 1796784583798222300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T15.parquet",
+      "bytes": 3436382,
+      "mtime_ns": 1796784551514312300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T16.parquet",
+      "bytes": 4622183,
+      "mtime_ns": 1796784598233353400
+    },
+    {
+      "path": "work/full/raw/2025-01-17T17.parquet",
+      "bytes": 7607663,
+      "mtime_ns": 1796784642598575200
+    },
+    {
+      "path": "work/full/raw/2025-01-17T18.parquet",
+      "bytes": 338726,
+      "mtime_ns": 1796784546679122100
+    },
+    {
+      "path": "work/full/raw/2025-01-17T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546690143300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546703669400
+    },
+    {
+      "path": "work/full/raw/2025-01-17T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546715028500
+    },
+    {
+      "path": "work/full/raw/2025-01-17T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546726967300
+    },
+    {
+      "path": "work/full/raw/2025-01-17T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546737116100
+    },
+    {
+      "path": "work/full/raw/2025-01-18T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546747684900
+    },
+    {
+      "path": "work/full/raw/2025-01-18T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546758703000
+    },
+    {
+      "path": "work/full/raw/2025-01-18T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546770119000
+    },
+    {
+      "path": "work/full/raw/2025-01-18T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546781143300
+    },
+    {
+      "path": "work/full/raw/2025-01-18T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546793429500
+    },
+    {
+      "path": "work/full/raw/2025-01-18T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546803977300
+    },
+    {
+      "path": "work/full/raw/2025-01-18T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546815109300
+    },
+    {
+      "path": "work/full/raw/2025-01-18T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784546826249500
+    },
+    {
+      "path": "work/full/raw/2025-01-18T08.parquet",
+      "bytes": 2068997,
+      "mtime_ns": 1796784551333666000
+    },
+    {
+      "path": "work/full/raw/2025-01-18T09.parquet",
+      "bytes": 2595265,
+      "mtime_ns": 1796784556449686900
+    },
+    {
+      "path": "work/full/raw/2025-01-18T10.parquet",
+      "bytes": 2216882,
+      "mtime_ns": 1796784555402039000
+    },
+    {
+      "path": "work/full/raw/2025-01-18T11.parquet",
+      "bytes": 2031417,
+      "mtime_ns": 1796784559358423800
+    },
+    {
+      "path": "work/full/raw/2025-01-18T12.parquet",
+      "bytes": 5907615,
+      "mtime_ns": 1796784567024420600
+    },
+    {
+      "path": "work/full/raw/2025-01-18T13.parquet",
+      "bytes": 2848435,
+      "mtime_ns": 1796784564587375200
+    },
+    {
+      "path": "work/full/raw/2025-01-18T14.parquet",
+      "bytes": 5211314,
+      "mtime_ns": 1796784573791654200
+    },
+    {
+      "path": "work/full/raw/2025-01-18T15.parquet",
+      "bytes": 1990231,
+      "mtime_ns": 1796784570742841200
+    },
+    {
+      "path": "work/full/raw/2025-01-18T16.parquet",
+      "bytes": 2709367,
+      "mtime_ns": 1796784575932766900
+    },
+    {
+      "path": "work/full/raw/2025-01-18T17.parquet",
+      "bytes": 3693727,
+      "mtime_ns": 1796784581453049300
+    },
+    {
+      "path": "work/full/raw/2025-01-18T18.parquet",
+      "bytes": 945611,
+      "mtime_ns": 1796784577549335600
+    },
+    {
+      "path": "work/full/raw/2025-01-18T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577562171700
+    },
+    {
+      "path": "work/full/raw/2025-01-18T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577575170900
+    },
+    {
+      "path": "work/full/raw/2025-01-18T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577587682200
+    },
+    {
+      "path": "work/full/raw/2025-01-18T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577600673400
+    },
+    {
+      "path": "work/full/raw/2025-01-18T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577613978000
+    },
+    {
+      "path": "work/full/raw/2025-01-19T00.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577638234900
+    },
+    {
+      "path": "work/full/raw/2025-01-19T01.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577659228800
+    },
+    {
+      "path": "work/full/raw/2025-01-19T02.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577679221200
+    },
+    {
+      "path": "work/full/raw/2025-01-19T03.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577694391800
+    },
+    {
+      "path": "work/full/raw/2025-01-19T04.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577710348500
+    },
+    {
+      "path": "work/full/raw/2025-01-19T05.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577727338200
+    },
+    {
+      "path": "work/full/raw/2025-01-19T06.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577743086100
+    },
+    {
+      "path": "work/full/raw/2025-01-19T07.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784577759102800
+    },
+    {
+      "path": "work/full/raw/2025-01-19T08.parquet",
+      "bytes": 1995053,
+      "mtime_ns": 1796784583686339000
+    },
+    {
+      "path": "work/full/raw/2025-01-19T09.parquet",
+      "bytes": 2893553,
+      "mtime_ns": 1796784588734945500
+    },
+    {
+      "path": "work/full/raw/2025-01-19T10.parquet",
+      "bytes": 2656311,
+      "mtime_ns": 1796784589999620700
+    },
+    {
+      "path": "work/full/raw/2025-01-19T11.parquet",
+      "bytes": 5853992,
+      "mtime_ns": 1796784598814803100
+    },
+    {
+      "path": "work/full/raw/2025-01-19T12.parquet",
+      "bytes": 4934475,
+      "mtime_ns": 1796784604479870700
+    },
+    {
+      "path": "work/full/raw/2025-01-19T13.parquet",
+      "bytes": 1065362,
+      "mtime_ns": 1796784593330517700
+    },
+    {
+      "path": "work/full/raw/2025-01-19T14.parquet",
+      "bytes": 3491499,
+      "mtime_ns": 1796784605687734400
+    },
+    {
+      "path": "work/full/raw/2025-01-19T15.parquet",
+      "bytes": 1758148,
+      "mtime_ns": 1796784605846916900
+    },
+    {
+      "path": "work/full/raw/2025-01-19T16.parquet",
+      "bytes": 2989726,
+      "mtime_ns": 1796784608528932500
+    },
+    {
+      "path": "work/full/raw/2025-01-19T17.parquet",
+      "bytes": 2778596,
+      "mtime_ns": 1796784610031405600
+    },
+    {
+      "path": "work/full/raw/2025-01-19T18.parquet",
+      "bytes": 892479,
+      "mtime_ns": 1796784607708860600
+    },
+    {
+      "path": "work/full/raw/2025-01-19T19.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784605883815700
+    },
+    {
+      "path": "work/full/raw/2025-01-19T20.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784605910117900
+    },
+    {
+      "path": "work/full/raw/2025-01-19T21.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784605932584600
+    },
+    {
+      "path": "work/full/raw/2025-01-19T22.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784605956803200
+    },
+    {
+      "path": "work/full/raw/2025-01-19T23.parquet",
+      "bytes": 1696,
+      "mtime_ns": 1796784605984417000
+    }
+  ],
+  "raw_fingerprint_kind": "size_and_mtime_ns; not a content hash",
+  "sources_for_all_internal_roles": [
+    "dedale"
+  ],
+  "rulepilot_in_any_internal_role": false,
+  "cerberus_in_any_internal_role": false,
+  "splits_utc": {
+    "train_end_exclusive": "2025-01-09T00:00:00Z",
+    "tune_end_exclusive": "2025-01-10T00:00:00Z",
+    "calibration_end_exclusive": "2025-01-11T00:00:00Z"
+  },
+  "same_v1_dataset_and_time_split": true,
+  "architecture_only_ablation": false,
+  "primary_v1_baseline": "saved operational consensus; deep_full and deep_struct_context also reported",
+  "selection": "DEDALE tune AP only",
+  "calibration": "DEDALE calibration background only",
+  "class_2": "context only; excluded from binary loss and metrics",
+  "new_blind_test_completed": false,
+  "auto_deploy": false,
+  "loss_routine": "unchanged frozen v2, including fixed two-source weight denominator; source 1 has zero rows"
+}

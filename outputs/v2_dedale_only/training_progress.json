@@ -1,0 +1,8 @@
+{
+  "model": "nlp_context",
+  "epoch": 3,
+  "epochs": 3,
+  "original_rows": 8986590,
+  "total_original_rows": 9016736,
+  "next_batch": 35200
+}

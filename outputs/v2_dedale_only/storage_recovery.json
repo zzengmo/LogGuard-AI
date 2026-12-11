@@ -1,0 +1,23 @@
+{
+  "state": "resume_ready_after_progress_file_permission_error",
+  "original_error": "PermissionError: [WinError 5] 액세스가 거부되었습니다: 'C:\\\\Users\\\\kdt66\\\\Desktop\\\\LOG Trapic\\\\outputs\\\\v2_dedale_only\\\\feature_progress.json.partial' -> 'C:\\\\Users\\\\kdt66\\\\Desktop\\\\LOG Trapic\\\\outputs\\\\v2_dedale_only\\\\feature_progress.json'",
+  "checkpoint_done": 494,
+  "parts_total": 672,
+  "parts_remaining": 178,
+  "rows_checkpointed": 10718367,
+  "signature_matches": true,
+  "training_protocol_unchanged": true,
+  "checkpoint_sha256": "d167dcfb17b888eaa3a15a2c4e9c9f2cf2b030fdeb480d0b9c0421570e7a3997",
+  "training_protocol_sha256": "44adbc0811f0f88bc7d4c3becb4a3cf366dea426e76835b1a82c32fb3f8d9b84",
+  "new_code_sha256": {
+    "tools/dedale_io.py": "39368aac558e093430945371fa27bb58f23197d1c85eb2fca90655e2b8996931",
+    "tools/run_v2_dedale.py": "393466cfaf24c65b1c268ff160d46bddf6ede43cd95dd3d8deafc62daa16181e",
+    "train_v2_dedale.ps1": "2451cfd60332f5a3d9e5bcd0d25ae68c89aeb030aa98410487eb7f89539f6029"
+  },
+  "frozen_artifacts_checked": 13,
+  "user_training_restarted_by_agent": false,
+  "optimizer_steps_by_agent": 0,
+  "large_preprocessing_started_by_agent": false,
+  "storage_checks": "outputs/v2_dedale_only/storage_checks.json",
+  "resume_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2_dedale.ps1 -Run"
+}

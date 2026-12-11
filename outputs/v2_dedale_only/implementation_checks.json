@@ -1,0 +1,11 @@
+{
+  "tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "all_passed": true,
+  "synthetic_fixture_rows_only": true,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "new_trained_model_saved": false,
+  "training_started_by_agent": false
+}

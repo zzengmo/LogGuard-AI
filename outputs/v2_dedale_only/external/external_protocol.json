@@ -1,0 +1,164 @@
+{
+  "version": "dedale-only-external-fixed-models-1",
+  "source": "https://github.com/bazz-066/cerberus-trace",
+  "source_commit": "69933c61491fa966068c44c11172889898fbe789",
+  "model_comparison": [
+    "v1_consensus",
+    "v1_nlp_single",
+    "v1_no_text_context",
+    "v2_dedale_only"
+  ],
+  "primary_models": [
+    "v1_consensus",
+    "v2_dedale_only"
+  ],
+  "training_signature": "e661bfe2f2bee59cce95b8116515ce986bc1bcab39e18376a7dc953995effcfa",
+  "v2_training_sources": [
+    "dedale"
+  ],
+  "v2_model_sha256": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a",
+  "v2_deployment_sha256": "26bbd0f9e9d36f9d310950bf7377221f7985a792d59e5c9d4257264bf8ad7a6c",
+  "v2_training_protocol_sha256": "44adbc0811f0f88bc7d4c3becb4a3cf366dea426e76835b1a82c32fb3f8d9b84",
+  "v1_policy_sha256": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+  "v1_consensus_thresholds": {
+    "0.01": 1.5273052918997607,
+    "0.001": 2.7440364124972323,
+    "0.0001": 4.378065476587102
+  },
+  "v1_component_thresholds": {
+    "deep_full": {
+      "0.01": -9.527197837829588,
+      "0.001": -5.84227705001831,
+      "0.0001": 1.147303104400635
+    },
+    "deep_struct_context": {
+      "0.01": -0.18504188954830167,
+      "0.001": 3.4027376174926762,
+      "0.0001": 7.9698734283447275
+    }
+  },
+  "budgets": [
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "default_budget": 0.0001,
+  "source_sha256": {
+    "NLME.csv": "f63d2725db0d3b2fd6d7bb78b73542c4fe1a8eacd08537471bf33bca6d0463d3",
+    "NLME_EVTX.zip": "4d510dcfe661ea25bc7517fbca0f346f286162f17215f7fb1c8361ffcc13be24",
+    "events.jsonl": "66a0800fcb47c39b4d9ddb6ae487c2e606ee02b96d39cfcce2c3969f2f5e8939",
+    "labels.json": "d079ebae848533f7cb063e07d8b0bab095ec913791633fc28b63faab0bc1a97f"
+  },
+  "data_audit": {
+    "source": "https://github.com/bazz-066/cerberus-trace",
+    "csv_rows": 71017,
+    "csv_label_counts": {
+      "0": 53802,
+      "1": 17215
+    },
+    "raw_evtx_rows": 81568,
+    "unique_observed_events": 81568,
+    "csv_join_status": {
+      "matched": 64538,
+      "ambiguous": 6479
+    },
+    "unique_evaluation_events": 64538,
+    "evaluation_positive": 16547,
+    "evaluation_negative": 47991,
+    "unlabeled_events_used_only_as_context": 17030,
+    "labels_are_author_supplied_not_independently_reannotated": true,
+    "prediction_input_contains_no_labels": true,
+    "training_performed": false
+  },
+  "batch_size": 128,
+  "row_sampling": false,
+  "context": "same original observations; strictly past within host; unlabeled events are context only",
+  "external_labels_passed_to_model": false,
+  "external_threshold_fit": false,
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "previously_observed_benchmark": true,
+  "new_blind_test": false,
+  "app_changed": false,
+  "architecture_only_ablation": false,
+  "retrospective_ROC": "raw scores and default-policy decision margins; labels used only for ranking diagnostics, never deployment",
+  "limitations": [
+    "Author-supplied process-associated labels; not independent attack counts.",
+    "Ambiguous CSV matches are excluded from metrics and remain unlabeled context.",
+    "Fixed calibration budget does not guarantee equal external FP or FPR.",
+    "This known benchmark does not establish performance in all new environments."
+  ],
+  "code_sha256": {
+    "evaluate_dedale_external.py": "76be24c9d9b90dc22a17feee3b46e819f38d7668c51aa207c8c1fa67f4fa82cb",
+    "posttrain_prepare_external.py": "82f15aeb1926c4f731400cfd6ea7a394730339a2d6a4ad2d4122a25bd6f30a10",
+    "v2_predict.py": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add",
+    "full_predict.py": "b7099fe80f932b84c812eb50bef288d1592896b87461fbffafcd080fd55eda08"
+  },
+  "preserved_sha256": {
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/posttrain/app_bundle_manifest.json": "d533d7191012acc31768f2887fc8417e62725aca2233c096656a85f7cde95ce9",
+    "outputs/posttrain/app_deployment.json": "e351dd1bdbf06c2dce4015da35c2cda6cd43ae47a7d5db39468d8ffaffa3c58e",
+    "outputs/posttrain/application_tests.json": "fb93463252fe6ea4779ebf4b224fa03adcd57a6f010e112b3d52a9b25c1e78c2",
+    "outputs/posttrain/benign_context_probe.csv": "3aa5a53f22275901325526cb13fd9965076e1653d7915dbceee891bd94b34aba",
+    "outputs/posttrain/browser_validation.json": "971284278c379ddd1c5953bbbe8a86de2759ee09fd3d30447df81c9eeccb4f9e",
+    "outputs/posttrain/completion.json": "374155d42e140533bc39010a83f6984ff31da4918bccf49ebb1904ac191586c0",
+    "outputs/posttrain/dedale_error_cases.csv": "d681558d0ff6f5de3d255c126c4ede928e689b59082c7f786f7578c4f52fb457",
+    "outputs/posttrain/diagnostics.json": "1ac27c4cd3abb305e09bde0939de12fafd151c998bc0a847031a7246f6eb2285",
+    "outputs/posttrain/distribution_validation.json": "abb8e7cc26c42c6a43d3dc1a5c48705ab876963366776c1ff0f66518ebf0569f",
+    "outputs/posttrain/external_by_host.csv": "752e514e9beba07e465c0b9483b0bb9f6f988d2f87f020fb75999dfe555a7082",
+    "outputs/posttrain/external_comparison.png": "12f35744a455e0b6e227ba6b53cd4a12b9c05ff184bcb38e2cc03d8c5a0303cd",
+    "outputs/posttrain/external_data_audit.json": "52afbea6c974e2f5cb2b27fadfa262f363237442ae9f69b5abee09a631bfd806",
+    "outputs/posttrain/external_label_join.csv": "9d0a8af704c440ac42ef6fa1090e810704589fb5c76a5882a953952b79987ba6",
+    "outputs/posttrain/external_metrics.csv": "d6aee331e7d6f5a896170c39eee0d4d8640d5650be6b52c9a71ffe35c23aa5f5",
+    "outputs/posttrain/external_protocol.json": "abb79cf05f8f25a01f86bd06777c5dbdc63f5a347ed363e5c471eabb7ce704cb",
+    "outputs/posttrain/external_retrospective_roc.csv": "0f02f9296300a9106a695dddd132bbd1fb7b6d3a8d31d8c704da06f33353b316",
+    "outputs/posttrain/external_summary.json": "c464e61857949527e00d1e57ee5b9d6f5d976e3ea2da542f8dd36ece5533a18f",
+    "outputs/posttrain/false_positive_summary.json": "e3f82dab026b5dc753f9670a8c5455cd30e5e0231873828cc35271d039f58f1d",
+    "outputs/posttrain/notebook_validation.json": "00ff329106df1d0757ffab65f853b18b3466d7d6370848e42016557832926958",
+    "outputs/posttrain/pdf_validation.json": "4af3f8a89b385bd71c6473e6ae462be9226fe0eb4ecb1ce0b523ec1a75266577",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+    "outputs/v2/models/nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "outputs/v2/models/no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+    "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+    "outputs/v2_dedale_only/comparison_protocol.json": "d672ce6ebf2856bae2e71f8c49c6a9ee55d866867f834d67efc828fd292abe99",
+    "outputs/v2_dedale_only/dataset_audit.json": "1454c38d1e7a37ff5415ca534b43c1a520a6d7cd9d7ff93c9c111d955fd43427",
+    "outputs/v2_dedale_only/deployment.json": "26bbd0f9e9d36f9d310950bf7377221f7985a792d59e5c9d4257264bf8ad7a6c",
+    "outputs/v2_dedale_only/feature_progress.json": "3b9a989891a4a6b3e3244dd5f0ebfc2d8e5dbcb1befb5ec13f0ef29fe8e8702f",
+    "outputs/v2_dedale_only/frozen_after.json": "e03ea713655bbf27b3b335b28806a570692830be594dcd97bf336ac373b5758a",
+    "outputs/v2_dedale_only/frozen_before.json": "e03ea713655bbf27b3b335b28806a570692830be594dcd97bf336ac373b5758a",
+    "outputs/v2_dedale_only/implementation_checks.json": "d8debe5a2c3777241b17a2a5e14f1f208a7feeec84984578266269391531e545",
+    "outputs/v2_dedale_only/metrics.csv": "feb2371165e983fd8ee61206c61bc50073f70c8294d84b3f03286758e3dcd7fb",
+    "outputs/v2_dedale_only/models/nlp_context.checkpoint.pt": "f9febebb66299bed330c8c72553edc1d8523d17af3322c0f8cb527ac992751a3",
+    "outputs/v2_dedale_only/models/nlp_context.pt": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a",
+    "outputs/v2_dedale_only/models/nlp_context_audit.json": "035a389438f85326009b26663d09afe86c9d99652fdf58d527c942f08751a6fc",
+    "outputs/v2_dedale_only/models/nlp_context_calibration.json": "e6c4b6f8d449fa54cf85211eb37a4d55dcea3fcaddd1789df536c96b5e80b4d3",
+    "outputs/v2_dedale_only/preparation_progress.json": "78371cb398bcb11783c5e92711f8c01528827a66fd0f6da2b494f36c2b1b952a",
+    "outputs/v2_dedale_only/readiness.json": "1a4f01f4c9a84edc5be7104d8ced6600e49c4208cae6cb2e3043961e570b0edf",
+    "outputs/v2_dedale_only/run_state.json": "4c0316734cd1cf9ea652735b443af5c37b9029d2dfed959bcd2ba2657ba924e6",
+    "outputs/v2_dedale_only/storage_checks.json": "d212a08b8fac1a672cf181e2dfeefeb45b9afa3d2a3e163954a5f663e92159ab",
+    "outputs/v2_dedale_only/storage_recovery.json": "fadfa21343155f8ad985b9d946e9435430c2cb940adcdc581f2778dac55e1f35",
+    "outputs/v2_dedale_only/storage_runtime.json": "b57e373c83585a6e0927cc9570c297594cb008fbf45dd5a5a1b89f2072dd1c7c",
+    "outputs/v2_dedale_only/training_complete.json": "505042b61da5ca951ab3ec3f353acbbcb017ae04a853881ace2af1cc4e571a6c",
+    "outputs/v2_dedale_only/training_progress.json": "542e3c27445faf2e9628322326d20ee450e9f07959aff5ef86d922d2ffa02241",
+    "outputs/v2_dedale_only/training_protocol.json": "44adbc0811f0f88bc7d4c3becb4a3cf366dea426e76835b1a82c32fb3f8d9b84",
+    "outputs/v2_dedale_only/training_weights.json": "8d962592a48b5c3252026fc86e2fd19c71216ba72dee2f4fdc80f94f156b4dfd",
+    "outputs/v2_dedale_only/v1_comparison.csv": "2eab8adad5353b659bb8a48ccc3c115c4d353317687e298bfaea195f2eaad123",
+    "tools/full_extract.py": "9250e877ff290118015ef5d0f6db062dfeaec9c601e03e49254357450f0b34cd",
+    "tools/full_features.py": "03853affb7aa355a43a2146fe510765f95648cbaae348e841483a35e45cc941d",
+    "tools/full_predict.py": "b7099fe80f932b84c812eb50bef288d1592896b87461fbffafcd080fd55eda08",
+    "tools/full_prepare.py": "46f5483598174fd9334038e161b08d79aef1885c1d3de20ca3be8eedb4a4d40f",
+    "tools/full_train.py": "1b19d60715f5eaab7ae61fad421e6cbd3bc22c785a2acfbedbbf8c1f764db4d6",
+    "tools/full_windows.py": "1509e384ebf2e8d01cc088364a9e578c15e81a6657c2e0e2f2a810efd95d5235",
+    "tools/posttrain_prepare_external.py": "82f15aeb1926c4f731400cfd6ea7a394730339a2d6a4ad2d4122a25bd6f30a10",
+    "tools/read_external_evtx.ps1": "2efac91e3229048e987aa277b9eb373933e3da1935c85f9db4d5c9b1d552cb37",
+    "tools/v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools/v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools/v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "tools/v2_predict.py": "c0e84a2d28e9385f1410d97ca3eb25108b5073d9df745406df3beeb6cf3c5add"
+  }
+}

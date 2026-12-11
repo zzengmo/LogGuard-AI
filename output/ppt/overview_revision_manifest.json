@@ -1,0 +1,64 @@
+{
+  "source": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요.pptx",
+  "source_sha256": "a30e2114b067978322d09e80ae69647f77d635d10fb35594c2d88af426f0f180",
+  "result": "output\\ppt\\LogGuard_AI_개요_수정본.pptx",
+  "result_sha256": "add636e7cdb48805831188ca76f5e849536969796b82dd93aab2eaca9d8341df",
+  "source_preserved": true,
+  "slide_count": 10,
+  "edited_slides": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "main_case_slide": 5,
+  "hidden_reference_slides": [
+    4,
+    6
+  ],
+  "unchanged_slide_xml": [
+    1,
+    2,
+    7,
+    8,
+    9,
+    10
+  ],
+  "all_original_media_preserved": true,
+  "all_original_masters_layouts_and_theme_preserved": true,
+  "comic_xml_unchanged": true,
+  "modified_zip_members": [
+    "ppt/slides/_rels/slide5.xml.rels",
+    "ppt/slides/slide3.xml",
+    "ppt/slides/slide4.xml",
+    "ppt/slides/slide5.xml",
+    "ppt/slides/slide6.xml",
+    "ppt/slides/_rels/slide6.xml.rels",
+    "ppt/slides/_rels/slide3.xml.rels",
+    "ppt/slides/_rels/slide4.xml.rels",
+    "ppt/notesSlides/notesSlide3.xml",
+    "ppt/notesSlides/notesSlide4.xml",
+    "ppt/notesSlides/notesSlide5.xml",
+    "ppt/notesSlides/notesSlide6.xml"
+  ],
+  "training_performed": false,
+  "sources_verified_date_kst": "2026-12-11",
+  "sources": [
+    {
+      "slide": 4,
+      "url": "https://www.ytn.co.kr/_ln/0103_202304182215507976"
+    },
+    {
+      "slide": 5,
+      "url": "https://www.bleepingcomputer.com/news/security/nikke-pc-game-launcher-hacked-to-spread-remote-access-data-stealing-malware/"
+    },
+    {
+      "slide": 5,
+      "url": "https://gist.github.com/MotherSphere/d6c049a09ba8ac3085c51ee9df24a4e5"
+    },
+    {
+      "slide": 6,
+      "url": "https://www.ic3.gov/CSA/2023/230524.pdf"
+    }
+  ]
+}

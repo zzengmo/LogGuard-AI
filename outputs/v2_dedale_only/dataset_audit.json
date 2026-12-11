@@ -1,0 +1,35 @@
+{
+  "sources": [
+    "dedale"
+  ],
+  "split_counts": {
+    "train": {
+      "background": 9008681,
+      "positive": 8055,
+      "context_only": 640,
+      "binary_rows": 9016736
+    },
+    "tune": {
+      "background": 647139,
+      "positive": 195,
+      "context_only": 0,
+      "binary_rows": 647334
+    },
+    "calibration": {
+      "background": 645176,
+      "positive": 613,
+      "context_only": 224,
+      "binary_rows": 645789
+    },
+    "test": {
+      "background": 4329035,
+      "positive": 703,
+      "context_only": 163,
+      "binary_rows": 4329738
+    }
+  },
+  "all_original_rows": 14640624,
+  "rulepilot_rows": 0,
+  "cerberus_rows": 0,
+  "class_2_is_context_only": true
+}

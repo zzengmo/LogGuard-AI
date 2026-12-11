@@ -1,0 +1,9 @@
+{
+  "tests": 6,
+  "all_passed": true,
+  "failures": 0,
+  "errors": 0,
+  "optimizer_steps": 0,
+  "backward_calls": 0,
+  "training_performed": false
+}

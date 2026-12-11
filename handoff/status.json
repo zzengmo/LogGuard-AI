@@ -1,7 +1,7 @@
 {
-  "date_kst": "2026-12-10",
-  "state": "realtime_app_validated",
-  "latest_user_request": "Build an actual real-time Windows log monitoring application.",
+  "date_kst": "2026-12-11",
+  "state": "dedale_only_external_evaluation_complete",
+  "latest_user_request": "Evaluate the user-trained DEDALE-only v2 on the fixed external corpus and compare with v1.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -32,7 +32,7 @@
   "full_notebook_execution_complete": true,
   "full_report_complete": true,
   "existing_pdf": "current full-data and research/application report",
-  "next_stage": "Use real-time monitor; no new training authorized.",
+  "next_stage": "Review internal/external tradeoffs; existing app and frozen weights remain unchanged.",
   "checkpoint": "work/full/features/checkpoint.joblib",
   "active_sessions": {},
   "restore_instructions": "handoff/RUN_APP_OTHER_PC.md",
@@ -76,5 +76,55 @@
   "realtime_usage": "handoff/REALTIME_APP.md",
   "realtime_validation": "outputs/realtime/completion.json",
   "realtime_archive": "dist/LogGuard_AI_realtime_app.zip",
-  "realtime_published_to_github": false
+  "realtime_published_to_github": false,
+  "dedale_only_experiment": {
+    "state": "trained_internal_and_external_evaluated",
+    "training_started_by_agent": false,
+    "run_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2_dedale.ps1 -Run",
+    "config": "configs/v2_dedale_only.json",
+    "outputs": "outputs/v2_dedale_only",
+    "cache": "work/v2_dedale_only",
+    "guide": "handoff/V2_DEDALE_ONLY.md",
+    "sources_for_all_internal_roles": [
+      "dedale"
+    ],
+    "legacy_artifacts_preserved": true,
+    "new_performance_results_available": true,
+    "auto_deployed": false,
+    "published_to_github": false,
+    "user_started_preprocessing": true,
+    "last_confirmed_checkpoint_parts": 494,
+    "last_confirmed_checkpoint_rows": 10718367,
+    "storage_recovery": "outputs/v2_dedale_only/storage_recovery.json",
+    "storage_wrapper": "tools/run_v2_dedale.py",
+    "training_restarted_by_agent": false,
+    "training_completed_by_user": true,
+    "training_complete": "outputs/v2_dedale_only/training_complete.json",
+    "internal_default_metrics": {
+      "TP": 641,
+      "FP": 280,
+      "FN": 62,
+      "recall": 0.9118065433854907,
+      "FPR": 6.467954174544673e-05
+    },
+    "external_results": "outputs/v2_dedale_only/external",
+    "external_guide": "handoff/V2_DEDALE_EXTERNAL.md",
+    "external_completion": "outputs/v2_dedale_only/external/completion.json",
+    "external_verification": "outputs/v2_dedale_only/external/verification.json",
+    "external_default_metrics": {
+      "TP": 4983,
+      "FP": 5755,
+      "FN": 11564,
+      "TN": 42236,
+      "recall": 0.301142201003203,
+      "precision": 0.4640528962562861,
+      "FPR": 0.1199183180179617
+    },
+    "external_model_sha256": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a",
+    "external_previously_observed_benchmark": true,
+    "external_new_blind_test": false,
+    "external_evaluation_complete": true,
+    "external_evaluation_started_by_agent": true,
+    "external_threshold_fit": false
+  }
 }

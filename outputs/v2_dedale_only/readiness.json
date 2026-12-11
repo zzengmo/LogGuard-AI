@@ -1,0 +1,81 @@
+{
+  "experiment": "dedale-only-v1-data-comparison-1",
+  "training_started_by_agent": false,
+  "run_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\train_v2_dedale.ps1 -Run",
+  "config": "configs\\v2_dedale_only.json",
+  "outputs": "outputs\\v2_dedale_only",
+  "cache": "work\\v2_dedale_only",
+  "models": [
+    "nlp_context"
+  ],
+  "epochs": 3,
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "rulepilot_in_any_internal_role": false,
+  "auto_deploy": false,
+  "inputs_ready": true,
+  "parts": 672,
+  "rows": 14640624,
+  "split_counts": {
+    "train": {
+      "background": 9008681,
+      "positive": 8055,
+      "context_only": 640,
+      "binary_rows": 9016736
+    },
+    "tune": {
+      "background": 647139,
+      "positive": 195,
+      "context_only": 0,
+      "binary_rows": 647334
+    },
+    "calibration": {
+      "background": 645176,
+      "positive": 613,
+      "context_only": 224,
+      "binary_rows": 645789
+    },
+    "test": {
+      "background": 4329035,
+      "positive": 703,
+      "context_only": 163,
+      "binary_rows": 4329738
+    }
+  },
+  "frozen_files_checked": 13,
+  "state": "awaiting_user_run",
+  "feature_cache_ready": false,
+  "disk_free_GiB": 504.4,
+  "progress": {},
+  "implementation_checks": "outputs/v2_dedale_only/implementation_checks.json",
+  "tests_passed": 18,
+  "whole_dataset_preprocessing_started_by_agent": false,
+  "optimizer_steps_by_agent": 0,
+  "new_trained_weights_created_by_agent": false,
+  "legacy_frozen_files": {
+    "sha256": {
+      "outputs/v2/models/nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+      "outputs/v2/models/no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+      "tools/v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+      "tools/v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+      "tools/v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+      "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+      "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+      "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+      "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+      "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+      "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+      "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+      "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64"
+    },
+    "missing_optional_legacy_files": []
+  },
+  "launcher_default_status_verified": true,
+  "prepared_file_sha256": {
+    "tools/v2_dedale_only.py": "370a6060e0c107f4865343b20fded21011680b5fba2b186ab92cfba24c572708",
+    "tools/test_v2_dedale_only.py": "a2cd6c294c2de251c4b7dc5075a71642eacf5c7fac32eef854071fc08a8688e0",
+    "configs/v2_dedale_only.json": "e04c66c830daeda00cda9b9ed96a98eeb2019bf33ed7824d156a8a417acd89cf",
+    "train_v2_dedale.ps1": "85376a1638499c28c3e88ee7ca71fb3b6104c07d2dcf2561545e0f57cd5f9710",
+    "handoff/V2_DEDALE_ONLY.md": "ddcec43b090ccee5cd67385451f6db399529c60e8e5f5b0dd976808e92bef0dd"
+  }
+}

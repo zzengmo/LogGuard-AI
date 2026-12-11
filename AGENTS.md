@@ -1,5 +1,19 @@
 # LogGuard AI 작업 지침
 
+## 2026-12-11: 사용자 학습 DEDALE 전용 v2의 외부 평가 완료
+
+사용자가 DEDALE 전용 v2 학습을 완료하고 외부 평가를 명시적으로 요청했다. `tools/evaluate_dedale_external.py`로 고정 Cerberus Trace 원본 81,568개를 전수 추론하고 유일 정답 64,538개를 평가했다. 새 결과는 `outputs/v2_dedale_only/external/`, 예측 캐시는 `work/v2_dedale_external/`다. 보정 예산 0.01%에서 v1 기본 합의 TP 1,288/FP 7,285, 새 v2 TP 4,983/FP 5,755·재현율 30.11%·실제 FPR 11.99%다. 기존 RulePilot 포함 v2의 27.29%·4.24%와 구분한다. v1 단일 NLP는 TP 2,283/FP 3,407로 새 v2보다 탐지가 적고 오탐도 적다.
+
+추가 TP 4,160·상실 TP 465개를 공개했고, 같은 실제 FP 예산 4개의 사후 ROC에서는 v1 TP 26/FP 3, 새 v2 TP 20/FP 4다. 모든 오탐 조건의 우위를 주장하지 않는다. 알려진 벤치마크의 탐색적 재평가이며 새 블라인드 테스트가 아니다. 외부 정답으로 가중치나 임계값을 다시 맞추지 않았다. `completion.json`, `verification.json`이 실제 완료 근거다. 기능 검사 6개, 실제 12개 혼동행렬 독립 검산·이전 v1 완전 재현·기존 해시 보존·그림 시각 검수를 확인했다. 앱·원래 v1/v2·현재 DEDALE 전용 모델/정책·기존 결과·GitHub는 변경하지 않았다. 상세는 `handoff/V2_DEDALE_EXTERNAL.md`다.
+
+## 2026-12-11: 사용자 직접 실행용 DEDALE 전용 v2 실험
+
+사용자 실행이 특징 진행률 JSON 교체의 WinError 5로 중단됐다. 저장 보강은 `tools/run_v2_dedale.py`, `tools/dedale_io.py`에 격리했고 PS 진입점만 연결을 바꿨다. 서명된 `tools/v2_dedale_only.py`와 원래 코드·프로토콜·특징 체크포인트는 수정하지 않아 기존 서명으로 재개할 수 있다. 당시 체크포인트 494/672·10,718,367행, 전처리 672/672였다. 실제 Windows 잠금 포함 저장 검사 8개를 통과했고 에이전트는 실제 재개하지 않았다. 최신 상세는 `handoff/V2_DEDALE_ONLY.md`, `outputs/v2_dedale_only/storage_recovery.json`을 따른다.
+
+사용자는 v1과 같은 DEDALE 데이터 분할로 v2를 학습하도록 준비하되 실제 학습은 직접 수행한다고 명시했다. `train_v2_dedale.ps1 -Run`이 전용 진입점이고 `-Run` 없는 호출은 상태만 확인한다. `tools/v2_dedale_only.py`, `configs/v2_dedale_only.json`을 사용하고 `outputs/v2_dedale_only`, `work/v2_dedale_only`에 격리한다. RulePilot/Cerberus는 학습·모델 선택·보정·내부 테스트에서 모두 제외한다. 기존 `v2_input.py`, `v2_model.py`, `v2_pipeline.py`, `configs/v2.json`과 가중치·정책은 동결 상태로 재사용하며 원본을 수정하지 않는다. 에이전트는 실제 학습·optimizer/backward·대규모 전처리를 실행하지 않는다. 준비 검사에 사용한 22행 합성 자료를 실제 공격 성능으로 표현하지 않는다. 상세 인계는 `handoff/V2_DEDALE_ONLY.md`다.
+
+새 모델 결과가 생기기 전까지 기존 외부 수치를 새 실험의 성능으로 옮기지 않는다. 동일 보정 예산과 동일 실제 테스트 FPR을 구분하고 입력·학습 방식이 다른 전체 방식 비교를 모델 구조만의 효과로 설명하지 않는다. 기존 앱 자동 변경과 GitHub 게시를 이 준비 요청에 포함시키지 않는다. 아래 최종 통합·학습 완료 기록은 보존한 기존 모델의 기록이다.
+
 ## 상세 설명서 보강
 
 2026-12-10 사용자는 18쪽 PDF의 설명이 부족하다고 지적했다. `tools/project_report_content.py`와 `tools/build_project_report.py`는 저장 결과만 읽는 종합 상세판을 생성한다. 현재 최종통합 설명서는 43쪽·17장·63절이고, 기존 18쪽은 `LogGuard_AI_최종통합_요약본.pdf`로 보존한다. 모델·점수·정책은 변경하지 않았다. 제작 근거는 `outputs/final/detailed_report_manifest.json`, 페이지별 시각 검수는 `pdf_validation.json`이다. `build_final_report.py`는 요약본을 생성하므로 상세판을 만드는 명령과 구분한다. 새 문서를 로컬 실행 ZIP에도 반영하며, 기존 GitHub Release가 자동 갱신된 것으로 표현하지 않는다.

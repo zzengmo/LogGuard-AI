@@ -1,0 +1,76 @@
+{
+  "signature": "e661bfe2f2bee59cce95b8116515ce986bc1bcab39e18376a7dc953995effcfa",
+  "fit_split": "DEDALE calibration background only",
+  "families": {
+    "0": {
+      "0.01": {
+        "threshold": -8.697329521179197,
+        "background_support": {
+          "0": 641324
+        },
+        "low_support": false
+      },
+      "0.001": {
+        "threshold": -5.957837581634521,
+        "background_support": {
+          "0": 641324
+        },
+        "low_support": false
+      },
+      "0.0001": {
+        "threshold": -3.0997457504272456,
+        "background_support": {
+          "0": 641324
+        },
+        "low_support": false
+      }
+    },
+    "1": {
+      "0.01": {
+        "threshold": -4.000591278076171,
+        "background_support": {
+          "0": 2996
+        },
+        "low_support": false
+      },
+      "0.001": {
+        "threshold": -1.562723398208618,
+        "background_support": {
+          "0": 2996
+        },
+        "low_support": true
+      },
+      "0.0001": {
+        "threshold": 2.0417346954345708,
+        "background_support": {
+          "0": 2996
+        },
+        "low_support": true
+      }
+    },
+    "2": {
+      "0.01": {
+        "threshold": -10.642851829528807,
+        "background_support": {
+          "0": 856
+        },
+        "low_support": false
+      },
+      "0.001": {
+        "threshold": -8.399455070495604,
+        "background_support": {
+          "0": 856
+        },
+        "low_support": true
+      },
+      "0.0001": {
+        "threshold": -8.399455070495604,
+        "background_support": {
+          "0": 856
+        },
+        "low_support": true
+      }
+    }
+  },
+  "input_version": "canonical-observations-v2"
+}

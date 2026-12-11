@@ -1,0 +1,18 @@
+{
+  "state": "verified_external_evaluation_complete",
+  "training_performed": false,
+  "optimizer_steps": 0,
+  "external_threshold_fit": false,
+  "legacy_artifacts_unchanged": true,
+  "artifacts_sha256": {
+    "external_protocol.json": "2a454e0b2eacfa564a32f06757066c14c68239359e88c554745391718c7d99ec",
+    "external_metrics.csv": "669eba5ea69441858985901bbd736a0f6cf7bdce20ebbaedbb3446a3f1a99488",
+    "paired_changes.csv": "b11b2967051dc71fa486c6353ce85ff0dee01277b898e56c255ab96a8eedbb42",
+    "retrospective_roc.csv": "af4f3705980cf1d20a6c6a483f9fc7159548abf976e70d87200f65246c374ea6",
+    "external_by_host.csv": "fd1c2db12774824c72dcd9865ca851be3e86f454c7efba2c2740263d9d3aa38e",
+    "external_summary.json": "0ebb972ef2a78ab946554236da003c2af2e02de47d855b9f4038294c3420df6c",
+    "external_comparison.png": "1fa36002dd945fdf8265134098429febe63f27a67abe62e2232a83f749ea077a",
+    "external_data_audit.json": "52afbea6c974e2f5cb2b27fadfa262f363237442ae9f69b5abee09a631bfd806",
+    "external_label_join.csv": "9d0a8af704c440ac42ef6fa1090e810704589fb5c76a5882a953952b79987ba6"
+  }
+}
