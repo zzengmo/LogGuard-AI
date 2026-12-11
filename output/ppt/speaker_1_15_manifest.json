@@ -1,0 +1,88 @@
+{
+  "slides": 15,
+  "target_seconds": 420,
+  "spoken_characters": 2914,
+  "timing_is_approximate": true,
+  "source": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요 (1).pptx",
+  "source_sha256": "75fd970fcb093e516206540bdc97b9d3ed4df7c51e027a968f2d88c27798d5f1",
+  "source_presentation_unchanged": true,
+  "per_slide": [
+    {
+      "slide": 1,
+      "seconds": 15,
+      "characters": 111
+    },
+    {
+      "slide": 2,
+      "seconds": 15,
+      "characters": 84
+    },
+    {
+      "slide": 3,
+      "seconds": 30,
+      "characters": 206
+    },
+    {
+      "slide": 4,
+      "seconds": 40,
+      "characters": 268
+    },
+    {
+      "slide": 5,
+      "seconds": 30,
+      "characters": 176
+    },
+    {
+      "slide": 6,
+      "seconds": 15,
+      "characters": 116
+    },
+    {
+      "slide": 7,
+      "seconds": 20,
+      "characters": 175
+    },
+    {
+      "slide": 8,
+      "seconds": 30,
+      "characters": 232
+    },
+    {
+      "slide": 9,
+      "seconds": 25,
+      "characters": 184
+    },
+    {
+      "slide": 10,
+      "seconds": 35,
+      "characters": 226
+    },
+    {
+      "slide": 11,
+      "seconds": 35,
+      "characters": 222
+    },
+    {
+      "slide": 12,
+      "seconds": 30,
+      "characters": 209
+    },
+    {
+      "slide": 13,
+      "seconds": 35,
+      "characters": 242
+    },
+    {
+      "slide": 14,
+      "seconds": 40,
+      "characters": 278
+    },
+    {
+      "slide": 15,
+      "seconds": 25,
+      "characters": 185
+    }
+  ],
+  "training_performed": false,
+  "script_sha256": "d0023080ad740240de2b36265b4b329b1ce69c015cccc01d2461b5da59c689e0"
+}

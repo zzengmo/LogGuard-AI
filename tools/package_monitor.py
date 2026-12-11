@@ -41,7 +41,9 @@ def runtime_sources():
 def selected_files():
     mapping={name:ROOT/name for name in runtime_sources()}
     mapping.update({name:ROOT/name for name in [
-        'tools/monitor_tray.ps1','run_monitor.ps1','run_monitor_admin.ps1','setup_monitor.ps1','requirements-monitor.txt',
+        'tools/monitor_tray.ps1','run_monitor.ps1','run_monitor_web.ps1','run_monitor_admin.ps1','setup_monitor.ps1','requirements-monitor.txt',
+        'LogGuard AI.exe','LogGuard AI 백그라운드.exe','desktop/Microsoft.Web.WebView2.Core.dll','desktop/Microsoft.Web.WebView2.WinForms.dll',
+        'desktop/WebView2Loader.dll','desktop/WebView2-LICENSE.txt','desktop/WebView2-NOTICE.txt',
         'LogGuard_AI_실시간감시.cmd','LogGuard_AI_관리자감시.cmd','LogGuard_AI_설치.cmd',
         'handoff/REALTIME_APP.md','configs/v2.json','outputs/v2/deployment.json','outputs/v2/training_protocol.json',
         'outputs/v2/models/nlp_context.pt','outputs/posttrain/app_deployment.json','outputs/posttrain/external_summary.json',

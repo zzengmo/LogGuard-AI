@@ -1,10 +1,16 @@
 # LogGuard AI 실시간 로그 감시 프로그램
 
-2026-12-10. Windows Event Log를 계속 읽고, 기존 v2 모델의 고정 경보 기준을 넘은 기록을 화면과 Windows 알림으로 알려주는 로컬 실행 프로그램입니다. 새 모델 학습은 하지 않았습니다.
+2026-12-11 실행 창 업데이트. Windows Event Log를 계속 읽고, 기존 v2 모델의 고정 경보 기준을 넘은 기록을 화면과 Windows 알림으로 알려주는 로컬 실행 프로그램입니다. 사용자 제공 변경 ZIP의 19개 파일을 적용했으며 새 모델 학습은 하지 않았습니다.
 
 ## 바로 실행
 
-현재 프로젝트 폴더에서는 **`LogGuard_AI_실시간감시.cmd`를 더블클릭**합니다. 화면이 열리면 감시가 자동 시작됩니다. 브라우저 주소는 `http://127.0.0.1:8766`입니다. 같은 실행 파일을 다시 열면 기존 프로그램에 연결합니다.
+현재 프로젝트 폴더에서는 **`LogGuard AI.exe`를 더블클릭**합니다. `LogGuard_AI_실시간감시.cmd`도 같은 전용 창을 엽니다. 서비스가 처음 시작되면 감시가 자동 시작되며, 기존 서비스가 실행 중이면 그 상태를 유지한 채 연결합니다. 창을 다시 열면 기존 창을 활성화합니다. 내부 로컬 서비스 주소는 `http://127.0.0.1:8766`이며 기본 실행은 외부 브라우저를 열지 않습니다.
+
+- **CMD 화면:** `LogGuard_AI_CMD.cmd`.
+- **창 없이 감시 시작:** `LogGuard AI 백그라운드.exe`. 새 서비스를 시작하거나 실행 중인 서비스에 연결합니다.
+- **완전 종료:** 전용 창의 **설정 및 진단 → 프로그램 종료**. 창의 닫기 버튼만 누르면 백그라운드 감시는 계속됩니다.
+
+이 업데이트는 현재 프로젝트 폴더에 적용했습니다. 기존 `dist/LogGuard_AI_realtime_app.zip`과 GitHub Release는 보존한 이전 배포본이며 이번 변경이 자동 반영되지는 않았습니다. 변경 ZIP에는 Python 환경·모델이 없으므로 단독 실행할 수 없습니다. 다른 PC에서는 먼저 전체 실행본을 준비하고 변경 ZIP의 폴더 구조를 그대로 덮어써야 합니다.
 
 다른 PC에서는 `dist/LogGuard_AI_realtime_app.zip`을 한 폴더에 전부 압축 해제하고 Python 3.12를 설치한 뒤 **`LogGuard_AI_설치.cmd` → `LogGuard_AI_실시간감시.cmd`** 순서로 실행합니다. 설치에는 인터넷이 필요합니다. CPU 추론을 사용하며 원본 학습 데이터·GPU·재학습은 필요하지 않습니다. 설치 파일은 기존 정상 환경이 있으면 재설치하지 않습니다. ZIP의 모델·코드·보정 파일을 임의로 섞지 마세요.
 
@@ -13,7 +19,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_monitor.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\run_monitor.ps1
 ```
 
-다른 Python 경로를 사용한다면 `setup_monitor.ps1 -Python 'C:\경로\python.exe'`를 사용합니다. Python 3.12로 검증했습니다. 독립 EXE는 아니며, CMD가 준비된 Python 프로그램을 실행합니다.
+다른 Python 경로를 사용한다면 `setup_monitor.ps1 -Python 'C:\경로\python.exe'`를 사용합니다. Python 3.12로 검증했습니다. 전용 창은 Windows EXE이며 실제 로그 수집·추론은 기존 Python 프로그램이 수행합니다. 전용 창에는 Microsoft Edge WebView2 Runtime도 필요하며, 실행에 필요한 SDK DLL은 `desktop/`에 포함되어 있습니다.
 
 ## 화면에서 보는 정보
 

@@ -13,8 +13,14 @@ function Send-Api([string]$Path,[hashtable]$Data=@{}) {
 function Open-Monitor {
  if($config.ui_mode -eq 'console'){
   $launcher='"'+[string]$config.launcher+'"'
-  Start-Process -FilePath powershell.exe -WindowStyle Normal -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',$launcher,'-Port',[string]$config.port)
- }else{Start-Process -FilePath ([string]$config.url)}
+  Start-Process -FilePath powershell.exe -WindowStyle Normal -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',$launcher,'-Console','-Port',[string]$config.port)
+ }else{
+  $folder=Split-Path -LiteralPath ([string]$config.launcher)
+  $window=Join-Path $folder 'LogGuard AI.exe'
+  if(Test-Path -LiteralPath $window){
+   Start-Process -FilePath $window -WorkingDirectory $folder -ArgumentList @('--port',[string]$config.port)
+  }
+ }
 }
 $icon=New-Object System.Windows.Forms.NotifyIcon
 $icon.Icon=[Drawing.SystemIcons]::Shield;$icon.Text='LogGuard AI - 실시간 로그 감시';$icon.Visible=$true
@@ -23,7 +29,12 @@ $open=$menu.Items.Add('LogGuard AI 열기');$open.add_Click({Open-Monitor})
 $pause=$menu.Items.Add('감시 일시정지');$pause.add_Click({try{Send-Api '/api/watch/stop' | Out-Null}catch{}})
 $resume=$menu.Items.Add('감시 다시 시작');$resume.add_Click({try{Send-Api '/api/watch/start' | Out-Null}catch{}})
 $quit=$menu.Items.Add('프로그램 종료');$quit.add_Click({try{Send-Api '/api/shutdown' | Out-Null}catch{};[Windows.Forms.Application]::Exit()})
-$icon.ContextMenuStrip=$menu;$icon.add_DoubleClick({Open-Monitor});$icon.add_BalloonTipClicked({Open-Monitor})
+$icon.ContextMenuStrip=$menu
+$icon.add_MouseClick({
+ param($sender,[Windows.Forms.MouseEventArgs]$eventArgs)
+ if($eventArgs.Button -eq [Windows.Forms.MouseButtons]::Left){Open-Monitor}
+})
+$icon.add_BalloonTipClicked({Open-Monitor})
 $icon.add_BalloonTipShown({if($script:lastNotice -gt 0){try{Send-Api '/api/notifications/receipt' @{id=$script:lastNotice;status='shown'} | Out-Null}catch{}}})
 $timer=New-Object Windows.Forms.Timer;$timer.Interval=2000
 $timer.add_Tick({

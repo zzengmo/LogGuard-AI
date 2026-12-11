@@ -1,18 +1,72 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LogGuard AI · 실시간 감시</title><link rel="stylesheet" href="/monitor.css"><script src="/monitor.js" defer></script></head>
-<body><aside class="rail"><a class="brand" href="/">LG<span>LogGuard <b>AI</b></span></a><p class="rail-label">WINDOWS SECURITY MONITOR</p><div class="rail-current">◉ &nbsp;실시간 모니터</div><button class="rail-button" id="research">↗ &nbsp;검증 결과</button><div class="rail-bottom"><span class="local-dot"></span> 내 PC에서 처리<p>로그와 분석 결과는<br>이 PC에 저장됩니다.</p></div></aside>
-<main><header><span class="eyebrow">OBSERVE. UNDERSTAND. RESPOND.</span><span class="local-tag">LOCAL ONLY</span></header>
-<section class="title-row"><div><h1>내 PC의 실행 흐름을 살펴봅니다.</h1><p>Windows 로그를 읽고, 확인이 필요한 기록을 모아 보여줍니다.</p></div><div class="actions"><button id="toggle-watch" class="primary">감시 준비 중</button><button id="shutdown" class="quiet">프로그램 종료</button></div></section>
-<section class="health" aria-live="polite"><div class="pulse" id="pulse"></div><div class="health-copy"><strong id="health-title">프로그램에 연결하는 중입니다.</strong><p id="health-body">저장 모델과 Windows 로그 채널을 확인합니다.</p></div><div class="health-time"><span>마지막 로그 확인</span><b id="last-poll">-</b></div></section>
-<div id="connection-error" class="connection-error" hidden role="alert"></div>
-<section class="metrics"><article><span>분석한 이벤트</span><strong id="processed">0</strong><small id="scope-label">실시간 수집 기록</small></article><article><span>모델 경보</span><strong id="alert-count">0</strong><small>경보는 추가 검토 대상입니다.</small></article><article><span>아직 확인하지 않은 기록</span><strong id="unread">0</strong><small>확인해도 원래 경보는 보존됩니다.</small></article><article><span>읽을 수 있는 로그 채널</span><strong id="coverage">0 <em>/ 3</em></strong><small id="coverage-note">권한과 설치 상태 확인 중</small></article></section>
-<section class="workspace"><div class="content"><div class="section-head"><div><span class="eyebrow">REVIEW QUEUE</span><h2>확인이 필요한 기록</h2></div><div class="tabs" role="tablist"><button id="view-live" class="active" role="tab" aria-selected="true">실시간</button><button id="view-replay" role="tab" aria-selected="false">공개 기록 재생</button></div></div>
-<div id="replay-banner" class="replay-banner" hidden>공개 데이터의 재생 결과입니다. 이 PC에서 공격을 실행하거나 발생 사실을 확인한 결과가 아닙니다.<button id="replay">공개 기록 재생</button></div>
-<div id="alert-list" class="alert-list" aria-live="polite"></div><div class="section-head events-head"><h2>최근 이벤트</h2><span id="event-count">최근 80개</span></div><div class="table-scroll"><table><thead><tr><th>관측 시각</th><th>프로그램</th><th>채널 · ID</th><th>판정</th></tr></thead><tbody id="events"></tbody></table></div></div>
-<aside class="context"><section><span class="eyebrow">OBSERVATION COVERAGE</span><h3>로그 채널 상태</h3><div id="channels"></div><p class="aside-note">Sysmon이 없거나 Security 읽기 권한이 부족하면 관측 범위가 제한됩니다. 프로그램은 로그 설정을 자동 변경하지 않습니다.</p></section>
-<section class="native-panel"><span class="eyebrow">DESKTOP NOTIFICATIONS</span><h3>Windows 알림</h3><p id="native-state">알림 연결 상태 확인 중</p><label class="switch"><input id="notifications" type="checkbox" checked>새 경보를 Windows 알림으로 받기</label><button id="test-notification" class="outline">알림 연결 테스트</button><p class="aside-note">Windows 알림 설정에 따라 팝업이 표시되지 않을 수 있습니다. 모든 경보는 이 화면에 남습니다.</p></section>
-<section><span class="eyebrow">FROZEN MODEL</span><h3>v2 텍스트·문맥 모델</h3><p class="aside-note">명령·로그 텍스트와 과거 실행 문맥을 사용합니다. 모델 점수는 감염 확률이 아닙니다.</p><div id="errors" class="errors"></div></section></aside></section>
-<footer>로그 읽기와 검토를 돕는 보완형 시스템입니다. 경보가 없다는 사실이 PC의 안전을 보장하지는 않습니다.</footer></main>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogGuard AI · 보호 센터</title>
+  <link rel="stylesheet" href="/monitor.css?v=console-shell-4">
+  <script src="/monitor.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="page-head">
+    <h1 class="console-brand">
+      <span class="console-emblem" aria-hidden="true"><span></span></span>
+      <span>LogGuard <b>AI</b><small>실시간 보호</small></span>
+    </h1>
+    
+  </header>
+  <div id="connection-error" class="notice" hidden role="alert"></div>
+  <section class="overview" aria-label="감시 요약">
+  <section class="health" aria-live="polite" aria-label="감시 상태">
+    <div class="pulse" id="pulse"></div>
+    <div class="health-copy"><strong id="health-title">감시 상태 확인 중</strong><p id="health-body">저장 모델과 로그 채널을 확인합니다.</p></div>
+    <div class="health-time"><span>마지막 확인</span><b id="last-poll">—</b></div><div class="actions"><button id="toggle-watch" class="primary">감시 준비 중</button></div>
+  </section>
+  <div class="gauges">
+    <div class="gauge"><span>미확인 경보</span><div class="gauge-ring"><strong id="unread">0</strong></div></div>
+    <div class="gauge"><span>전체 경보</span><div class="gauge-ring"><strong id="alert-count">0</strong></div></div>
+    <div class="gauge"><span>분석한 로그</span><div class="gauge-ring"><strong id="processed">0</strong></div></div>
+  </div>
+  </section>
+  <div class="view-bar">
+    <div class="tabs" role="tablist" aria-label="기록 출처"><button id="view-live" class="active" role="tab" aria-selected="true">실시간 감시</button><button id="view-replay" role="tab" aria-selected="false">공개 기록 재생</button></div>
+  </div>
+  <div id="replay-banner" class="notice replay" hidden><span>공개 샘플입니다. 이 PC에서 발생한 경보와 별도로 표시합니다.</span><button id="replay" class="primary">공개 기록 재생</button></div>
+  <section class="workspace">
+    <div class="content">
+      <section class="panel"><div class="section-head review-head"><h2>확인할 경보</h2><div class="review-tools"><div class="filters" role="group" aria-label="경보 보기"><button type="button" id="alerts-unread" aria-pressed="true">미확인</button><button type="button" id="alerts-all" aria-pressed="false">전체</button></div><button id="open-next" class="primary" type="button" disabled>가장 최근 경보 열기</button></div></div><div id="alert-list" class="alert-list" aria-live="polite"></div></section>
+      <details class="panel events-panel" id="recent-logs"><summary>최근 로그 목록 <span id="event-count"></span></summary><div class="table-scroll"><table><thead><tr><th>관측 시각</th><th>프로그램</th><th>채널 · ID</th><th>판정</th></tr></thead><tbody id="events"></tbody></table></div></details>
+    </div>
+    <aside class="panel activity-panel" aria-label="최근 활동">
+      <div class="section-head"><h2>최근 활동</h2><button id="open-history" type="button" class="quiet">기록 더 보기</button></div>
+      <div id="latest-activity" class="activity-list"></div>
+    </aside>
+  </section>
+  <section aria-label="설정">
+    <details class="panel settings diagnostics">
+      <summary>설정 및 진단</summary>
+      <div class="diagnostics-body">
+        <section aria-label="로그 진단">
+          <h2>로그 진단</h2>
+          <dl class="diagnostics-counts">
+            <div><dt>읽을 수 있는 채널</dt><dd id="coverage">0 <em>/ 3</em></dd></div>
+          </dl>
+          <div id="channels"></div><div id="errors" class="errors"></div>
+        </section>
+        <section aria-label="알림 및 프로그램">
+          <h2>알림 및 프로그램</h2>
+          <p id="native-state">알림 상태 확인 중</p>
+          <label class="switch"><input id="notifications" type="checkbox" checked>Windows로 경보 받기</label>
+          <div class="management"><button class="quiet" id="test-notification">알림 테스트</button><button class="quiet" id="research">모델 검증 결과</button><button class="quiet" id="shutdown">프로그램 종료</button></div>
+        </section>
+      </div>
+    </details>
+  </section>
+</main>
 <div id="toast" class="app-toast" hidden role="status"></div>
-<dialog id="detail"><div class="dialog-head"><div><span class="eyebrow">OBSERVED EVIDENCE</span><h2 id="detail-title">이벤트 상세</h2></div><button id="close-detail" aria-label="닫기">×</button></div><div id="detail-body"></div></dialog>
-<dialog id="research-dialog"><div class="dialog-head"><h2>검증 범위와 결과</h2><button id="close-research" aria-label="닫기">×</button></div><p>저장된 Cerberus Trace 외부 평가입니다. 새 PC의 탐지율·오탐률을 보장하는 값은 아닙니다.</p><dl class="detail-grid"><div><dt>외부 탐지율</dt><dd>27.29%</dd></div><div><dt>실제 외부 FPR</dt><dd>4.24%</dd></div><div><dt>이번 앱 작업</dt><dd>수집·표시·Windows 알림 연결</dd></div><div><dt>학습·임계값</dt><dd>기존 가중치와 보정 기준 유지</dd></div></dl><p class="aside-note">같은 보정 예산과 같은 실제 FPR은 다릅니다. 프로세스 근거와 알림 묶음은 원래 예측 점수를 바꾸지 않습니다.</p></dialog>
-</body></html>
+<dialog id="detail"><div class="dialog-head"><h2 id="detail-title">이벤트 상세</h2><button id="close-detail" aria-label="닫기">×</button></div><div id="detail-body"></div></dialog>
+<dialog id="research-dialog"><div class="dialog-head"><h2>v2 모델 외부 검증</h2><button id="close-research" aria-label="닫기">×</button></div><p>Cerberus Trace 공개 데이터에서 측정한 결과입니다.</p><dl class="detail-grid"><div><dt>탐지율</dt><dd>27.29%</dd></div><div><dt>실제 오탐률</dt><dd>4.24%</dd></div></dl><p class="detail-note">새 PC의 성능은 로그 수집 범위와 위협 유형에 따라 달라집니다.</p></dialog>
+</body>
+</html>
+

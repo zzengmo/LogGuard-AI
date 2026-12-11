@@ -1,0 +1,10 @@
+{
+  "native_webview_loaded": true,
+  "desktop_class_applied": true,
+  "watching": false,
+  "private_logs_collected": false,
+  "all_passed": true,
+  "single_instance_verified": true,
+  "background_launcher_reused_service": true,
+  "service_pid_preserved": true
+}

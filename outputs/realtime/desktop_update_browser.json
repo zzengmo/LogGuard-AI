@@ -1,0 +1,25 @@
+{
+  "all_passed": true,
+  "checks": [
+    "honest_paused_state",
+    "local_pretendard_loaded",
+    "public_replay_real_saved_v2",
+    "observed_paths_scores_and_context",
+    "ack_preserves_original_alarm_count",
+    "replay_not_live_attack",
+    "connectivity_test_not_detection",
+    "native_toggle_persisted",
+    "unchanged_external_limits_visible",
+    "untrusted_log_text_rendered_as_text",
+    "mobile_no_overflow",
+    "records_retained_across_views"
+  ],
+  "replay": {
+    "rows": 160,
+    "alarms": 24
+  },
+  "javascript_errors": [],
+  "public_or_display_fixtures_only": true,
+  "private_log_screenshots": false,
+  "training_performed": false
+}

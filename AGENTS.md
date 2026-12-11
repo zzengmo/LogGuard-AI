@@ -1,5 +1,15 @@
 # LogGuard AI 작업 지침
 
+## 2026-12-11: 사용자 제공 실행 결과물 19개 변경 파일 적용
+
+`LogGuard_AI_변경파일만.zip`을 적용했다. 기본 실행은 `LogGuard AI.exe` 전용 Windows/WebView2 창, 콘솔은 `LogGuard_AI_CMD.cmd`, 창 없는 시작은 `LogGuard AI 백그라운드.exe`다. `desktop/`과 실행기·화면·서버 프런트엔드 모드·트레이·패키징 목록만 바뀌었고 학습/모델/보정 정책은 보존했다. 원본 백업은 `work/app_update_zsu36_7u/before/`, 입력 ZIP과 적용 해시·검사 근거는 `outputs/realtime/desktop_update.json`이다. 기능 16개·화면 12개·실제 네이티브 창 로드/중복 실행/백그라운드 재연결을 확인했다. 개인 로그 수집은 시작하지 않았다. 기존 배포 ZIP·GitHub는 갱신하지 않았으며 새 DEDALE 전용 모델이 앱에 자동 연결된 것으로 설명하지 않는다.
+
+## 2026-12-11: 사용자 PPT 1~7장 보존, NLP 전용 34장 발표본
+
+사용자가 지정한 `Downloads/LogGuard_AI_개요.pptx`(45장)의 1~7장은 그대로 보존하고 8장부터 EDA→전처리→V1→내부·외부 한계→V2 추가 전처리·모델→비교→CMD 시연→해석·개선 순서로 재구성했다. 결과는 `output/ppt/LogGuard_AI_NLP_최종발표.pptx`, 같은 이름 PDF, `LogGuard_AI_NLP_발표노트.txt`다. 기존 템플릿·Pretendard를 통일하고 글꼴을 포함했다. 무텍스트/합의 모델은 발표 내용에서만 제외했으며 코드·가중치·평가 원본은 보존한다. 따라서 발표 V1은 단일 NLP `deep_full`로 내부 TP 701/FP 5,905, 외부 TP 2,283/FP 3,407·재현율 13.80%다. 새 V2는 DEDALE 전용으로 외부 30.11%·FPR 11.99%이며 V1 단일 NLP 대비 오탐도 증가한 사실을 유지한다.
+
+`tools/build_nlp_presentation.py`, `tools/validate_nlp_presentation.py`가 저장 감사/결과만 읽는다. 재학습·재추론·대규모 전처리는 실행하지 않았다. 첫 7장과 관련 63개 부품 바이트 및 렌더링 픽셀 동일, 34장 Pretendard Regular/Bold·글꼴 포함, 글자 넘침 0·본문 전체 렌더링·EDA 그래프 수치 대조·전체 시각 검수를 확인했다. 근거는 `output/ppt/nlp_presentation_validation.json`과 `nlp_presentation_manifest.json`이다. 시연 앱은 기존 검증 가중치를 사용하며 이번 DEDALE 전용 실험 가중치가 자동 연결되지 않았음을 슬라이드와 노트에 표시했다. 원본 PPT·이전 결과·GitHub는 변경하지 않았다.
+
 ## 2026-12-11: 사용자 학습 DEDALE 전용 v2의 외부 평가 완료
 
 사용자가 DEDALE 전용 v2 학습을 완료하고 외부 평가를 명시적으로 요청했다. `tools/evaluate_dedale_external.py`로 고정 Cerberus Trace 원본 81,568개를 전수 추론하고 유일 정답 64,538개를 평가했다. 새 결과는 `outputs/v2_dedale_only/external/`, 예측 캐시는 `work/v2_dedale_external/`다. 보정 예산 0.01%에서 v1 기본 합의 TP 1,288/FP 7,285, 새 v2 TP 4,983/FP 5,755·재현율 30.11%·실제 FPR 11.99%다. 기존 RulePilot 포함 v2의 27.29%·4.24%와 구분한다. v1 단일 NLP는 TP 2,283/FP 3,407로 새 v2보다 탐지가 적고 오탐도 적다.

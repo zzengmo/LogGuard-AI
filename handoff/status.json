@@ -1,7 +1,7 @@
 {
   "date_kst": "2026-12-11",
   "state": "dedale_only_external_evaluation_complete",
-  "latest_user_request": "Evaluate the user-trained DEDALE-only v2 on the fixed external corpus and compare with v1.",
+  "latest_user_request": "Apply the user-provided ZIP containing runtime application changes only.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -126,5 +126,35 @@
     "external_evaluation_complete": true,
     "external_evaluation_started_by_agent": true,
     "external_threshold_fit": false
+  },
+  "presentation": {
+    "state": "complete_and_visually_validated",
+    "slides": 34,
+    "source_first_7_preserved": true,
+    "source_first_7_pixel_identical": true,
+    "font": "Pretendard",
+    "font_embedded": true,
+    "pptx": "output/ppt/LogGuard_AI_NLP_최종발표.pptx",
+    "pdf": "output/ppt/LogGuard_AI_NLP_최종발표.pdf",
+    "speaker_notes": "output/ppt/LogGuard_AI_NLP_발표노트.txt",
+    "validation": "output/ppt/nlp_presentation_validation.json",
+    "v1_display_model": "deep_full single NLP",
+    "v2_display_model": "DEDALE-only nlp_context",
+    "non_NLP_models_excluded_from_presentation_only": true,
+    "new_training": false,
+    "new_inference": false,
+    "app_changed": false,
+    "published_to_github": false
+  },
+  "desktop_runtime_update": {
+    "date_kst": "2026-12-11",
+    "state": "applied_validated",
+    "receipt": "outputs/realtime/desktop_update.json",
+    "entry": "LogGuard AI.exe",
+    "console_entry": "LogGuard_AI_CMD.cmd",
+    "files": 19,
+    "new_training": false,
+    "existing_archive_rebuilt": false,
+    "published_to_github": false
   }
 }

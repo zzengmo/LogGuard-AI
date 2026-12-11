@@ -1,0 +1,333 @@
+{
+  "source": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요.pptx",
+  "source_sha256": "2168d95c91cb91873d9bff489e85b31ee68d4ac933c98ff55ca14abe50765c19",
+  "slides": 34,
+  "preserved_slides": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "font": "Pretendard",
+  "source_template_colors": {
+    "bg": "F4F8FB",
+    "ink": "172635",
+    "muted": "5F7483",
+    "teal": "126D87",
+    "line": "D6E4EC",
+    "soft": "E4F0F5",
+    "white": "FFFFFF",
+    "green": "22846B",
+    "blue": "3767A2",
+    "amber": "9B6A22",
+    "amber_bg": "FBF2E3",
+    "dark": "122734",
+    "dark_muted": "B4CEDB",
+    "cyan": "72D5E8"
+  },
+  "new_slide_info": [
+    {
+      "slide": 8,
+      "title": "DEDALE: 무엇을 학습했는가",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "원본 188,115,925줄을 확인하고, 정답을 제공하는 CLIENT1/CLIENT2의 14,640,624행을 분석했습니다. 데이터 양과 독립 공격 횟수는 다릅니다. 672시간 파일 중 실제 관측이 있는 파일은 308개이며 빈 파일도 누락 없이 확인했습니다.",
+      "source": "presentation_eda/summary.json · full/archive_coverage.json"
+    },
+    {
+      "slide": 9,
+      "title": "데이터 한 행을 펼쳐 보면",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "표는 실제 DEDALE의 안전한 배경 기록을 축약한 예시입니다. 호스트는 Host A로, UID와 명령은 표시용으로 줄였습니다. 빈 문자열은 이벤트에 해당 관측이 없다는 뜻이며 정상이라는 뜻이 아닙니다. 프로그램 이름이 같아도 시각과 UID가 다르면 별도 기록입니다.",
+      "source": "public_safe_display_examples.json"
+    },
+    {
+      "slide": 10,
+      "title": "17개 컬럼 ① 시각·출처·정답",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "전체 17컬럼을 빠짐없이 소개합니다. UID와 호스트는 식별과 문맥 연결용이며 정답 label은 입력에서 분리합니다. v1의 범주에는 프로그램/부모 이름도 포함하지만 v2 범주는 채널/제공자/이벤트 번호/수준 4개입니다. 시각은 UTC로 파싱합니다. pid_present와 args_count는 저장 컬럼이며 v2의 9개 수치 특징 목록과는 다릅니다.",
+      "source": "column_dictionary.csv · full_extract.py · v2_input.py"
+    },
+    {
+      "slide": 11,
+      "title": "17개 컬럼 ② 텍스트·프로세스",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "전체 17컬럼을 빠짐없이 소개합니다. UID와 호스트는 식별과 문맥 연결용이며 정답 label은 입력에서 분리합니다. v1의 범주에는 프로그램/부모 이름도 포함하지만 v2 범주는 채널/제공자/이벤트 번호/수준 4개입니다. 시각은 UTC로 파싱합니다. pid_present와 args_count는 저장 컬럼이며 v2의 9개 수치 특징 목록과는 다릅니다.",
+      "source": "column_dictionary.csv · full_extract.py · v2_input.py"
+    },
+    {
+      "slide": 12,
+      "title": "중복·NULL·시각 오류를 확인했습니다",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "추출 당시 동일 시간 파일 안에서 이벤트 키가 같은 89,246건을 제거했습니다. 현재 남은 캐시의 전체 UID를 비교한 추가 중복은 0건이며 NULL과 시각 파싱 실패도 0건입니다. NULL이 없다는 것은 원본에서 필드가 모두 수집됐다는 뜻이 아닙니다. 누락 필드는 평탄화하면서 빈 문자열이 되므로 다음 장에서 따로 봅니다.",
+      "source": "presentation_eda/summary.json"
+    },
+    {
+      "slide": 13,
+      "title": "NULL 0건 ≠ 빈 관측 0건",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "현재 캐시는 명령줄이 99.36%, 부모 명령줄과 부모 식별자가 99.51% 비어 있습니다. 많은 로그가 프로세스 생성 이벤트가 아니라 DLL 로드·파일 생성 등 다른 종류이기 때문입니다. 같은 데이터라도 모든 행에서 모든 필드가 관측되지는 않습니다. 없는 명령을 복원하거나 배경 정답으로 바꾸지 않습니다. message는 모든 행에 남아 있습니다.",
+      "source": "column_quality.csv · event_distribution.csv"
+    },
+    {
+      "slide": 14,
+      "title": "라벨은 세 종류, 정답 학습은 두 종류",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "Class 0은 공격 목록에 없는 배경 기록이며 전부 수작업 정상 확인된 것은 아닙니다. Class 1은 악성 행동과 명확히 연결된 제공 정답입니다. Class 2는 공격 결과나 수행 방식에 따른 수반 기록입니다. 정답 학습은 0과 1만 하며 Class 2는 앞선 행동 문맥으로만 남깁니다. 이 숫자를 모델 입력으로 주지는 않습니다. 이진 기준 배경:공격은 약 1529 대 1이며 전체 이벤트 중 Class 1은 0.0653%입니다.",
+      "source": "presentation_eda/summary.json · full_extract.label_sets"
+    },
+    {
+      "slide": 15,
+      "title": "분포를 보면 데이터의 편중이 보입니다",
+      "section": "02 데이터 EDA",
+      "speaker": 2,
+      "notes": "왼쪽은 전체 관측을 날짜와 호스트로 집계한 그래프입니다. 오른쪽은 전체 이벤트 종류의 상위 분포입니다. 같은 호스트와 캠페인에서 파일/DLL 관련 로그가 많이 발생해 전체 행 수가 공격 다양성을 뜻하지 않습니다. 제공 공격 Class 1도 파일 생성과 이미지 로드에 편중되어 있다는 이전 감사 결과를 한계로 유지합니다.",
+      "source": "daily_counts.csv · host_label_counts.csv · event_distribution.csv"
+    },
+    {
+      "slide": 16,
+      "title": "공통 전처리: 원본에서 학습 사례까지",
+      "section": "03 전처리",
+      "speaker": 2,
+      "notes": "원본은 시간 단위 스트리밍으로 읽어 두 호스트를 선별하고, UID 중복을 제거한 뒤 제공 정답을 연결했습니다. 17컬럼 Parquet 캐시를 만들고 UTC 시간으로 train/tune/calibration/test를 분리했습니다. 정규화와 특징 통계는 학습에서만 구합니다. 미래 기록이나 다른 호스트의 이력을 현재의 과거 문맥으로 쓰지 않습니다.",
+      "source": "full_extract.py · full_prepare.py · full_features.py"
+    },
+    {
+      "slide": 17,
+      "title": "시간순으로 학습·선택·보정·평가를 분리",
+      "section": "03 전처리",
+      "speaker": 2,
+      "notes": "학습은 1월 9일 이전 9,016,736행, 모델 선택은 1월 9일 647,334행, 임계값 보정은 1월 10일 645,789행, 테스트는 1월 11일 이후 4,329,738행입니다. 이진 기준 숫자이며 별도 Class 2 문맥 행은 제외한 수입니다. 테스트 라벨은 epoch 선택이나 경보 임계값 보정에 사용하지 않습니다. 두 호스트의 같은 캠페인 기반 내부 테스트이므로 새로운 외부 환경과 구분합니다.",
+      "source": "work/full/prepared_manifest.json · v2_dedale_only/dataset_audit.json"
+    },
+    {
+      "slide": 18,
+      "title": "V1 텍스트 전처리: 변동값은 줄이고 행동은 남기기",
+      "section": "03 전처리",
+      "speaker": 2,
+      "notes": "현재 텍스트는 명령 앞 1800자와 메시지 앞 2200자를 합쳐 정규화했습니다. 부모 이름/명령은 별도 경로로 처리합니다. 소문자·공백을 정리하고 GUID·시각·IP·계정 경로·긴 해시·긴 숫자 등 변동값을 치환합니다. 앞에 보이는 명령은 설명용 무해한 예시입니다. 원문 캐시는 이미 6000자 제한으로 저장되었으므로 원본에서 잘린 내용은 복구할 수 없습니다.",
+      "source": "full_prepare.normalize_full_text · full_features.hashed_tfidf"
+    },
+    {
+      "slide": 19,
+      "title": "V1: 로그 문자열을 숫자 특징으로 표현",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "여기부터 V1은 deep_full 단일 NLP 모델입니다. 해시 TF-IDF는 65,536개 차원에서 학습 문서 빈도를 반영하고, 고정 시드의 랜덤 투영으로 텍스트를 64차원으로 줄입니다. 범주 6개(채널/제공자/이벤트ID/수준/현재이름/부모이름)와 숫자 2개(인자수/프로세스ID관측)를 함께 사용한 최종 이벤트 벡터는 405차원입니다. 단어 중요도 기반 표현이며 문장 의미를 사전학습한 언어모델은 아닙니다.",
+      "source": "full_features.py · models/deep_full_seed42.json"
+    },
+    {
+      "slide": 20,
+      "title": "V1: 현재·과거·부모를 합쳐 점수 하나 계산",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "현재 405차원은 공유 인코더로 32차원, 과거 5개는 같은 인코더 뒤 GRU로 16차원, 부모는 32차원으로 표현합니다. 부모/과거 관측 여부 2개와 합친 82차원을 분류기에 넣어 현재 이벤트 점수 하나를 계산합니다. 부모 로그가 없으면 부모 텍스트 힌트를 쓸 수 있습니다. 현재와 같은 시각의 기록은 과거로 쓰지 않으며, Class 2도 조건에 맞는 이전 관측이면 참고할 수 있지만 그 행의 정답 손실을 계산하지는 않습니다.",
+      "source": "FullContextNet · full_features.py"
+    },
+    {
+      "slide": 21,
+      "title": "V1 결과: 내부에서는 높게 탐지했습니다",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "보정 예산 1%에서는 공격 703개를 모두 잡지만 FP가 60,154개입니다. 사전에 정한 엄격한 보정 예산 0.01%에서는 TP 701, FN 2, FP 5,905로 재현율 99.72%, 정밀도 10.61%, 실제 FPR 0.1364%입니다. 높은 재현율만 보고 완성된 보안 시스템이라고 말할 수 없습니다. 서로 다른 보정 예산 간 변화이며 동일 실제 오탐률 개선으로 설명하지 않습니다.",
+      "source": "operational_comparison.csv / deep_full"
+    },
+    {
+      "slide": 22,
+      "title": "V1 외부 테스트: 같은 패턴이 통하지 않았습니다",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "v1 단일 NLP 모델을 고정 가중치/고정 임계값으로 외부에 적용했습니다. 공격 정답 16,547개 중 2,283개를 잡고 14,264개를 놓쳤습니다. 배경 47,991개 중 3,407개에 경보하여 실제 FPR 7.10%입니다. 제공자 라벨을 썼으며 정답이 모호하게 연결된 CSV 6,479개는 평가에서 제외했습니다. 이 자료는 이미 관찰한 알려진 벤치마크이며 새 블라인드 테스트가 아닙니다. 내부와 외부 모집단이 다르므로 수치 하락을 같은 시험의 전후 변화로 해석하지 않습니다.",
+      "source": "v2_dedale_only/external/external_metrics.csv / v1_nlp_single"
+    },
+    {
+      "slide": 23,
+      "title": "V2 추가 전처리 ① 관측 필드를 공통 형식으로",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "v2는 기존 raw 캐시와 실시간 XML을 같은 관측 계약으로 변환합니다. 명령줄, PowerShell 스크립트, 이미지/대상 경로/레지스트리 등 허용한 세부 필드를 추출합니다. 출처마다 다르게 재조합한 문자열을 그대로 넣는 차이를 줄이려는 설계입니다. UID/호스트/정답/계정/규칙·MITRE 주석을 학습 텍스트에 넣지 않습니다. 이미 수집되지 않았거나 캐시에서 잘린 원문을 복구하지는 못합니다.",
+      "source": "v2_input.canonical_event · byte_tokens"
+    },
+    {
+      "slide": 24,
+      "title": "V2 추가 전처리 ② 입력 길이와 누락을 명시",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "입력 512바이트는 명령 160, 스크립트 224, 추가 관측 128로 나눕니다. 각 구간이 길면 앞부분 약 2/3와 뒤 1/3을 보존하고 짧으면 0으로 채웁니다. 범주 4개는 채널/제공자/이벤트ID/수준이며 각각 해시 버킷으로 인덱스화합니다. 9개 수치는 명령/스크립트/이미지/부모/추가정보/프로세스ID 존재 6개, 명령/스크립트 길이 2개, 기존 메시지 잘림 1개입니다. 실제 관측이 없는 필드를 정상으로 채우지 않습니다.",
+      "source": "v2_input.byte_tokens · numeric · categorical_ids"
+    },
+    {
+      "slide": 25,
+      "title": "V2 NLP: 문자열 패턴과 관계를 학습",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "바이트 0~255를 32차원으로 임베딩합니다. CNN은 커널 7, stride 4로 근접 문자열 패턴을 처리해 96채널의 128개 위치를 만듭니다. CLS와 위치 표현을 더한 길이 129를 1층 4-head Transformer에서 처리하고 CLS 96차원 텍스트 표현을 얻습니다. 사전학습 BERT/GPT를 쓴 모델은 아니며 DEDALE 데이터로 이 작은 인코더를 학습했습니다. 범주 임베딩 32와 수치 9를 더해 137에서 이벤트 표현 96차원으로 변환합니다.",
+      "source": "v2_model.ByteAttentionEncoder · LogGuardV2"
+    },
+    {
+      "slide": 26,
+      "title": "V2 문맥: 현재 점수에 과거 상황을 반영",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "과거 이벤트 96차원에 시간 간격 1개를 더해 GRU 32차원을 만들고 다시 96차원으로 투영합니다. 현재/과거/부모 표현과 관측 상태 2개로 문맥 보정값을 만듭니다. gate는 현재 표현과 관측 상태를 보고 반영 강도를 정합니다. 과거와 부모가 모두 없으면 gate가 0이 되어 현재 점수를 사용합니다. 문맥이 항상 위험을 올리는 것은 아니며 보정값에 따라 낮출 수도 있습니다. 최종 점수는 감염 확률이 아닙니다.",
+      "source": "v2_model.LogGuardV2.forward"
+    },
+    {
+      "slide": 27,
+      "title": "V2 학습: 데이터는 같게, 학습 방식은 구분",
+      "section": "04 NLP 모델",
+      "speaker": 3,
+      "notes": "v2는 사용자 실행으로 9,016,736개 원본 이진 학습 행을 3 epoch 학습했습니다. 모델 선택은 DEDALE tune AP로, 행위군별 임계값은 DEDALE calibration 배경으로만 정합니다. 학습 중 프로그램 이름을 일부 마스킹하고 과거와 부모 문맥 일부를 가립니다. v1의 공격 16개 재노출과 달리 v2는 행을 재표집하지 않고 학습 행위군/클래스 가중치를 씁니다. 이 때문에 데이터 범위는 같아도 구조만 하나 바꾼 순수 비교가 아니며 전체 방식 비교로 설명합니다.",
+      "source": "v2_dedale_only/training_protocol.json · models/nlp_context_audit.json"
+    },
+    {
+      "slide": 28,
+      "title": "내부 비교: V2는 오탐을 줄이고 탐지를 일부 잃음",
+      "section": "04 NLP 모델",
+      "speaker": 4,
+      "notes": "v1 단일 NLP는 TP 701, FP 5905, FN 2입니다. 새 v2는 TP 641, FP 280, FN 62입니다. 탐지율은 99.72%에서 91.18%로 낮아지고, 오탐 수는 감소했습니다. 같은 실제 FPR로 맞춘 비교는 아니며 오탐 감소와 탐지 손실을 함께 공개합니다. 구조가 복잡해져 내부 성능이 무조건 좋아졌다고 말할 수 없습니다.",
+      "source": "operational_comparison.csv / deep_full · v2_dedale_only/metrics.csv"
+    },
+    {
+      "slide": 29,
+      "title": "외부 비교: 더 많이 탐지했지만 오탐도 증가",
+      "section": "04 NLP 모델",
+      "speaker": 4,
+      "notes": "발표에서 비교하는 v1 단일 NLP는 TP 2283, FP 3407, 탐지율 13.80%, 실제 FPR 7.10%, 정밀도 40.12%입니다. 새 DEDALE 전용 v2는 TP 4983, FP 5755, 탐지율 30.11%, 실제 FPR 11.99%, 정밀도 46.41%입니다. v2의 공격 탐지율과 정밀도는 높지만 배경 오탐 수와 비율도 높습니다. 단일 NLP 기준을 끝까지 사용합니다. 외부 정답으로 학습하거나 임계값을 다시 맞추지 않았습니다.",
+      "source": "external/external_metrics.csv / v1_nlp_single · v2_dedale_only"
+    },
+    {
+      "slide": 30,
+      "title": "오탐을 같은 수준으로 제한하면?",
+      "section": "04 NLP 모델",
+      "speaker": 4,
+      "notes": "고정된 기본 정책의 점수, 즉 원점수에서 기본 임계값을 뺀 값을 기준으로 외부 정답의 사후 ROC를 계산했습니다. 허용 FP 상한 4개에서는 v1 TP 22/FP 4, v2 TP 20/FP 4입니다. 상한 47개에서는 v1 TP 90/FP 47, v2 TP 147/FP 45이며, 상한 479개에서는 v1 TP 428/FP 478, v2 TP 769/FP 479입니다. 동점으로 실제 FP가 상한보다 적을 수 있으므로 정확히 같은 FP 수라고 말하지 않습니다. 엄격한 조건에서 v1이 앞서는 부정적 결과도 공개합니다. 어떤 경우에도 테스트 라벨로 배포 임계값을 다시 정한 것이 아닙니다.",
+      "source": "external/retrospective_roc.csv / default_policy_margin"
+    },
+    {
+      "slide": 31,
+      "title": "실시간 시스템 시연: 수집 → 경보 → 근거",
+      "section": "05 시연",
+      "speaker": 4,
+      "notes": "실제 시연은 LogGuard_AI_실시간감시.cmd를 실행해 감시 채널 상태를 먼저 확인하고 R로 공개 기록 재생, A로 경보, Enter로 상세를 열어 진행합니다. 이 PPT의 화면은 설명용 표시 예시이며 실제 침해 사건 화면이나 추가 성능 평가가 아닙니다. 현재 앱은 기존 검증 v2 가중치로 작동합니다. 이번 DEDALE 전용 실험 가중치가 자동 적용된 것은 아니라는 점을 명확히 말합니다. 감사 정책 변경·명령 실행·차단은 하지 않습니다.",
+      "source": "monitor_console.py · run_monitor.ps1 · realtime/completion.json"
+    },
+    {
+      "slide": 32,
+      "title": "경보에는 사용자가 확인할 근거를 담습니다",
+      "section": "05 시연",
+      "speaker": 4,
+      "notes": "시연에서 Enter를 눌러 상세의 시각/채널/이벤트ID, 프로그램 경로, 관측 명령, 과거/부모 관계를 순서대로 확인합니다. 그림의 경로는 설명용입니다. 전체 경로가 수집되지 않으면 미기록으로 표시하고 추측하지 않습니다. 경로 자체가 파일의 악성을 입증하는 것은 아닙니다. 사용자는 의심 상황을 확인한 뒤 담당자 문의, 안전한 기기에서 계정 점검 등 후속 대응을 판단할 수 있습니다. 자동 삭제·차단 기능은 제공하지 않습니다.",
+      "source": "monitor_explain.py · monitor_console.Terminal.detail_lines"
+    },
+    {
+      "slide": 33,
+      "title": "결과 해석: NLP 개선의 성과와 한계를 함께",
+      "section": "06 결과 해석",
+      "speaker": 4,
+      "notes": "단일 NLP끼리 비교했을 때 내부에서는 v2가 오탐을 줄이지만 탐지를 일부 잃었고, 외부에서는 탐지율과 정밀도를 높이는 동시에 오탐 수도 늘었습니다. 외부 v2가 여전히 11,564개의 공격 표시 이벤트를 놓치고 실제 FPR이 11.99%이므로 실사용 가능한 최종 탐지 성능을 달성했다고 말할 수 없습니다. 데이터 분할은 같지만 입력·전처리·학습 방식도 달라졌으므로 Transformer만의 효과를 증명한 순수 실험은 아닙니다.",
+      "source": "v2_dedale_only/metrics.csv · external/external_metrics.csv"
+    },
+    {
+      "slide": 34,
+      "title": "개선방안: 관측·NLP·평가를 함께 보강",
+      "section": "06 결과 해석",
+      "speaker": 4,
+      "notes": "첫째 관측과 데이터 다양성을 개선합니다. 프로세스 생성/PowerShell 공격과 다양한 정상 관리 명령을 늘리고, 호스트·도구 단위로 분리한 독립 평가를 설계합니다. 둘째 명령/스크립트 특화 사전학습 표현을 검토하고 동일 데이터·학습 조건에서 표현만 바꾸는 비교를 합니다. 셋째 충분한 정상 보정 구간과 실제 경보 운영 기록으로 오탐 예산을 관리합니다. 테스트 라벨을 보고 임계값을 맞추는 것은 개선으로 포장하지 않습니다. 모델 입력과 학습을 바꾸려면 새 사용자 학습이 필요하며 이번 PPT 작업에서 학습하거나 앱 모델을 교체하지 않았습니다. 마지막 문장은 프로젝트 목표로 마무리합니다.",
+      "source": "외부 평가 오류·관측 한계 · 프로젝트 후속 연구 계획"
+    }
+  ],
+  "protected_parts": {
+    "ppt/media/image1.png": "5890b5d017853beab5aed5e981bfb85908d75acb573daf7ed864a2a7c92417aa",
+    "ppt/media/image10.png": "be5e9f542a5601149f2d35a99eaa3658897921dbc5ac432792d9c3bb143f0c07",
+    "ppt/media/image11.png": "554afe64cd409627885910c24cc8cadcaecfe65022b0ff705455107536d6c6cb",
+    "ppt/media/image12.png": "f9dd36e6ca82af0d9e14ef41da7ab5ed7ba50b02c9d58b8c2929b91131eab0c8",
+    "ppt/media/image13.png": "82f0ca9046e75631ed791b9042d607d5e2bbe32ea7cf9b7029dc316a2594ad16",
+    "ppt/media/image2.png": "3c13996434c570a1678b6aa0df01aa1be973d163587465c287d0a58be68be836",
+    "ppt/media/image3.png": "73360ff569b84014c0c42447790d4706dc69873939bf6c4e066e0b4aab893ed0",
+    "ppt/media/image4.png": "0b74392b4b1e18af1b8b6dab6f7e3528a65841d464d79ae038b4b71a7dc7282e",
+    "ppt/media/image5.png": "74f55e183200548d7ff60f1f9c832a69ff96d40a9a921184c37071e0133f191a",
+    "ppt/media/image6.png": "2f626114de3251720d25ead3b535d70ba0eda200e5520aaf5be26640e4100f25",
+    "ppt/media/image7.png": "09e5bad96609634467ef528f471f7f55b34aad40a61fd4d7b966a91e6f872fe5",
+    "ppt/media/image8.png": "17e706c1b7ca978cef18e6ad09af56f7ade92388c42420132fe19e96c40247b7",
+    "ppt/media/image9.png": "ca44a0eb885769d52b47a12c8f25a8fd3bf81234a63d483c2690ba46baa03c6b",
+    "ppt/notesMasters/_rels/notesMaster1.xml.rels": "c900da93a4de8bad9a582295b1dbcb892e6cfec52985354da973ebb3fab497c1",
+    "ppt/notesMasters/notesMaster1.xml": "4ecb963bf6eb7184080cddcca3f6e4869c01e7c6df7b1c97ef74e9cb9e23fda5",
+    "ppt/notesSlides/_rels/notesSlide1.xml.rels": "7ca2b5677964986c27c97e83fae1d8b42f4b9f34e7c14584f0877f4c208d15f5",
+    "ppt/notesSlides/_rels/notesSlide2.xml.rels": "b0be6840d8c55422cac8a6049cc6d9862920c93f0f2bb4b3a19f06fdcafcba4b",
+    "ppt/notesSlides/_rels/notesSlide3.xml.rels": "4f830a0af9b54f2b7b79c6fb0f88d45640d8f61f222315e7dc4aeb42b9941e81",
+    "ppt/notesSlides/_rels/notesSlide4.xml.rels": "a74815a6780bd644a2d5cfcab065cf194a7da36e87e85512d133c8753c2fc9a2",
+    "ppt/notesSlides/_rels/notesSlide5.xml.rels": "e7e43c60aca4f3341a89d0d110ae971ce2c8a7475ecbba549ac347375c3cdb81",
+    "ppt/notesSlides/_rels/notesSlide6.xml.rels": "ecc664a0ddfdb585b48570786fd639bcc3d3efe3be3e8b7a1399218ba4a47681",
+    "ppt/notesSlides/_rels/notesSlide7.xml.rels": "dca5e76cb5d0233db5a50c3c448458803632c76f14f637ff7477879dfb40f326",
+    "ppt/notesSlides/notesSlide1.xml": "2de2b4c3032d44ca772b3447af45316bc98e36c2e369af62f305f677465c61f1",
+    "ppt/notesSlides/notesSlide2.xml": "22ca2ec9f3dc217e91d39419ed2ecc170813e8b9b8c7fff9ac0c52b39e6e585c",
+    "ppt/notesSlides/notesSlide3.xml": "1246e2f724c8046b27dbc5e72b92a8368766ff91dedad6df4f6d7c4ac41b7d4f",
+    "ppt/notesSlides/notesSlide4.xml": "5b8ba6de17e7bcad35e6c8e7ee747d008c795ba1495684c41fd957bef44ae082",
+    "ppt/notesSlides/notesSlide5.xml": "28bfd5260e6844c611cd365f17ec728e525f1b036536070c04e72b8420e73197",
+    "ppt/notesSlides/notesSlide6.xml": "3e77f40e023b340ae2eed71433bc7a5d21baa91297331c89c31f0de86eeace6f",
+    "ppt/notesSlides/notesSlide7.xml": "b77f1aad775f3b94a785f28b47ce8273721d77263d49bf8a3676bbf532a1e0d4",
+    "ppt/slideLayouts/_rels/slideLayout1.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout2.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout3.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout4.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout5.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout6.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout7.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/_rels/slideLayout8.xml.rels": "8246d333bf3764cd35563e3df1828c26bbc28890815a2987caf3e592791ba60d",
+    "ppt/slideLayouts/slideLayout1.xml": "b7b12f296e95b593716fc8be7cc1e0171e654d7d8ffd32bfda5eb0946b99ed15",
+    "ppt/slideLayouts/slideLayout2.xml": "1fe2d0994103b00c63b8e0b4a1be8d8ab71cad1ce46aa628d68e168c4b354c47",
+    "ppt/slideLayouts/slideLayout3.xml": "7babcc5dac6daf129e8db1b00d8a4d8bd70159ffedfe8e086d9e3deff823ec89",
+    "ppt/slideLayouts/slideLayout4.xml": "43782bfa3964dd3537950887f4e1ac397bc1b43534424d8634a4272687bf6ef1",
+    "ppt/slideLayouts/slideLayout5.xml": "bd08fa281b47964188f4d40c12f01bc447be70775af6d2894cf7b865a1b5b752",
+    "ppt/slideLayouts/slideLayout6.xml": "0d03f195e952b69566f610aa8e6d67d6e0bc6801d9976e957597ef20aa861631",
+    "ppt/slideLayouts/slideLayout7.xml": "bda56118320e1e18f9ad5edf6ae77bcea2e7e6b72ed351a521b64f0ef7c54b9a",
+    "ppt/slideLayouts/slideLayout8.xml": "162723a77faff38ffa9abd6cb8131ae53c47e6857d50fd54c0231ed76cb65c58",
+    "ppt/slideMasters/_rels/slideMaster1.xml.rels": "6316a343d7fc80d3c5251e2822b2e8f1ad0de8401828adc125887b25459843df",
+    "ppt/slideMasters/slideMaster1.xml": "cd4e400273bdbfa63ebe0a2a87abb17706d6f7442a7c21a3ed78bf349a680b1c",
+    "ppt/slides/_rels/slide1.xml.rels": "fb90cb070fb022f88b61066a70938a0547c7b80fe74a214abedd51dc74113810",
+    "ppt/slides/_rels/slide2.xml.rels": "8425330d4ed161be2fb3d11a121746deed811551252ed930e277e457956d9fc7",
+    "ppt/slides/_rels/slide3.xml.rels": "44eaa2e402a29233eb9d866a1026e7a0e7bf1e379b1f48480443fad85d8ce561",
+    "ppt/slides/_rels/slide4.xml.rels": "bf0c34329ce4a3f20f391233879711ca7bf93dc6b5b7194719b7b7d98ebaab45",
+    "ppt/slides/_rels/slide5.xml.rels": "d1a19e92dce4443f4782fc914b4fb7b329f19d8c840f25aed2d2655f3fcf88ae",
+    "ppt/slides/_rels/slide6.xml.rels": "2ba8c51113e39fd789d4db0a4455b5fb2f24b4f71d40d3d4925159e2fb87384c",
+    "ppt/slides/_rels/slide7.xml.rels": "e50521325dcef3785d0e5ea96d848d856d5cf195cb7fcd4438e97835577b7404",
+    "ppt/slides/slide1.xml": "3d60a8407867cf802d5cb8dc28cdbfd8b4b2814ec825f69f43ba1fd3b40a5fdb",
+    "ppt/slides/slide2.xml": "975f4929a75d49e63f244d42d1355098a8f9313778190ea54eaf47529e6d7bac",
+    "ppt/slides/slide3.xml": "40c1b90b9448aaeef820cc7833709bee5c5463858bf1c921f2aa16fc6456c662",
+    "ppt/slides/slide4.xml": "6f4eefae02f97c93fae6f0602d656bf863877e21b04a0274868070ae83db4a94",
+    "ppt/slides/slide5.xml": "c5cd03705258a7dfa2f94ba64b6757a85043508ae0165302f014aa07b4c59493",
+    "ppt/slides/slide6.xml": "64a5c95e793c6abf7d5a526d6df9c297e90362eacf3f1a8d58d1232f8fc5398c",
+    "ppt/slides/slide7.xml": "6a6ce2a6fad1fcb77c0f20fc0dc37b011288d2ac8a9c9acbf9db4b529604d9fb",
+    "ppt/theme/theme1.xml": "8fda967158f92dba02f61c1c4f7a054db46092c40ea793cb163dcac4578015e9",
+    "ppt/theme/theme2.xml": "b78e57935634d9100eb3223216acabff583d450c805ba4f9b2bacf18e6ac3f8c"
+  },
+  "comparison_models": [
+    "v1_nlp_single / deep_full",
+    "v2_dedale_only / nlp_context"
+  ],
+  "paired_external_nlp": {
+    "extra_TP": 4131,
+    "lost_TP": 1431,
+    "removed_FP": 2849,
+    "added_FP": 5197
+  },
+  "models_or_policies_changed": false,
+  "new_training": false,
+  "new_inference": false,
+  "eda_reuses_verified_full_audit": true,
+  "draft_sha256": "b2b7c144fceb4d8fe3ae4cb37c33fd45184fb83a22d7c875bb777897934802f1",
+  "first_seven_byte_preservation_pending_native_export": true,
+  "final_pptx": "output\\ppt\\LogGuard_AI_NLP_최종발표.pptx",
+  "final_sha256": "da38b592c4ec5a846b8645dc3b59e2d202514d9bea0518414c7ff57e1ddab558",
+  "source_slides_and_dependencies_byte_preserved": true
+}

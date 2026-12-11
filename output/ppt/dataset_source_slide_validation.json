@@ -1,0 +1,41 @@
+{
+  "source": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요 (1).pptx",
+  "source_sha256": "75fd970fcb093e516206540bdc97b9d3ed4df7c51e027a968f2d88c27798d5f1",
+  "image": "C:\\Users\\kdt66\\Desktop\\KakaoTalk_20261210_172957054.png",
+  "image_sha256": "692efd5a7da966b45db7931ba3b8e4080810915e6dc30d23638d4ab9f673e8ae",
+  "slides": 1,
+  "font": "Pretendard",
+  "native_picture_crops": true,
+  "original_png_pixels_modified": false,
+  "source_url": "https://doi.org/10.57745/Y5JLDG",
+  "original_presentation_unchanged": true,
+  "all_passed": true,
+  "native_text_overflows": 0,
+  "visual_reviewed": true,
+  "pdf_pages": 1,
+  "embedded_fonts": [
+    "ppt/fonts/font1.fntdata",
+    "ppt/fonts/font2.fntdata"
+  ],
+  "pdf_fonts": [
+    "Pretendard-Bold",
+    "Pretendard-Regular"
+  ],
+  "original_image_bytes_preserved": true,
+  "original_capture_viewports": 3,
+  "text_coverage_complete": true,
+  "files": [
+    {
+      "file": "output\\ppt\\LogGuard_AI_데이터소개_사이트사진.pptx",
+      "sha256": "9f294a4bd653cd7d00613dde5bb87fa23f2f716ede80db64906be4afb8ab1fda"
+    },
+    {
+      "file": "output\\ppt\\LogGuard_AI_데이터소개_사이트사진.pdf",
+      "sha256": "ef3c1e43a2fac77f9ba4070e2d7d783d5a5e118e47ec5bc596f6b5b43ce58035"
+    },
+    {
+      "file": "output\\ppt\\LogGuard_AI_데이터소개_사이트사진.png",
+      "sha256": "14bb52eaeb6c7083d293f429c8fb068b5f375e42e73a66d43826ff27419535ba"
+    }
+  ]
+}

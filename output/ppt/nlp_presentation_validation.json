@@ -1,0 +1,69 @@
+{
+  "all_passed": true,
+  "slide_count": 34,
+  "pdf_pages": 34,
+  "source_file_unchanged": true,
+  "source_first_seven_pixel_identical": [
+    {
+      "slide": 1,
+      "pixel_identical": true
+    },
+    {
+      "slide": 2,
+      "pixel_identical": true
+    },
+    {
+      "slide": 3,
+      "pixel_identical": true
+    },
+    {
+      "slide": 4,
+      "pixel_identical": true
+    },
+    {
+      "slide": 5,
+      "pixel_identical": true
+    },
+    {
+      "slide": 6,
+      "pixel_identical": true
+    },
+    {
+      "slide": 7,
+      "pixel_identical": true
+    }
+  ],
+  "source_first_seven_dependency_parts_identical": 63,
+  "all_17_columns_documented": true,
+  "EDA_from_verified_full_audit": true,
+  "excluded_non_NLP_models_absent_from_new_slides_and_notes": true,
+  "NLP_only_comparison": [
+    "v1 deep_full",
+    "v2 DEDALE only nlp_context"
+  ],
+  "metrics_checked_against_saved_results": true,
+  "current_app_model_distinction_disclosed": true,
+  "daily_chart_matches_saved_full_audit": true,
+  "pdf_fonts": [
+    "Pretendard-Bold",
+    "Pretendard-Regular"
+  ],
+  "embedded_fonts": [
+    "ppt/fonts/font1.fntdata",
+    "ppt/fonts/font2.fntdata"
+  ],
+  "native_text_overflows": 0,
+  "duplicate_shape_ids": false,
+  "text_coverage_complete": true,
+  "offslide_shapes": false,
+  "model_code_weights_and_policies_unchanged": true,
+  "new_training": false,
+  "new_inference": false,
+  "visually_reviewed": true,
+  "pptx": "output\\ppt\\LogGuard_AI_NLP_최종발표.pptx",
+  "pptx_sha256": "da38b592c4ec5a846b8645dc3b59e2d202514d9bea0518414c7ff57e1ddab558",
+  "pdf": "output\\ppt\\LogGuard_AI_NLP_최종발표.pdf",
+  "pdf_sha256": "b5b95fe29c026514c3a53c7de8493db239de8b8b936eca242c7050e1031636f9",
+  "presenter_notes": "output/ppt/LogGuard_AI_NLP_발표노트.txt",
+  "visual_review_scope": "All 34 pages; source 1-7 reviewed and pixel matched; 8-34 contact sheets; full-size final chart legend reviewed after correction."
+}

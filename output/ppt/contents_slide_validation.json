@@ -1,0 +1,17 @@
+{
+  "all_passed": true,
+  "slides": 1,
+  "sections": 6,
+  "subheadings": 18,
+  "editable": true,
+  "font": "Pretendard",
+  "fonts_embedded": true,
+  "native_text_overflows": 0,
+  "visually_reviewed": true,
+  "original_presentation_unchanged": true,
+  "files_sha256": {
+    "output\\ppt\\LogGuard_AI_목차_1장.pptx": "2876349c2dedf6aa955e6480b006bed6b535a664a2fea4977dec908ce1fd6c4e",
+    "output\\ppt\\LogGuard_AI_목차_1장.pdf": "7f8d049b0f34ac1319094b58b8dc9794173dd805f46d2d52a22263260a4bf1f1",
+    "output\\ppt\\LogGuard_AI_목차_1장.png": "1ce6cd2670815cb1dba37d5af34f47fdd4d5e3c2705d20254c1bc8b22c86bea1"
+  }
+}

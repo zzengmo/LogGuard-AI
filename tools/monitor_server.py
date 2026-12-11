@@ -77,9 +77,13 @@ def main():
     parser.add_argument('--port',type=int,default=8766)
     parser.add_argument('--data-dir',type=Path,default=ROOT/'work/monitor')
     parser.add_argument('--no-watch',action='store_true');parser.add_argument('--no-native',action='store_true');parser.add_argument('--no-browser',action='store_true')
-    parser.add_argument('--console',action='store_true',help='Console frontend; never open a browser')
+    frontend=parser.add_mutually_exclusive_group()
+    frontend.add_argument('--console',action='store_true',help='Console frontend; never open a browser')
+    frontend.add_argument('--desktop',action='store_true',help='Serve the native desktop window without opening a browser')
     args=parser.parse_args();os.environ.setdefault('LOGGUARD_FORCE_CPU','1')
-    service=MonitorService(args.data_dir,model_version='v2');service.ui_mode='console' if args.console else 'web';token=secrets.token_urlsafe(32)
+    service=MonitorService(args.data_dir,model_version='v2')
+    service.ui_mode='desktop' if args.desktop else 'console' if args.console else 'web'
+    token=secrets.token_urlsafe(32)
     try:server=LocalHTTPServer(('127.0.0.1',args.port),monitor_handler(service,token))
     except OSError:
         service.close();raise RuntimeError('실행 포트가 사용 중입니다. 기존 LogGuard AI 창을 확인하세요.')
@@ -93,7 +97,7 @@ def main():
             tray_log=(service.folder/'desktop.log').open('a',encoding='utf-8')
             tray=subprocess.Popen(['powershell.exe','-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-STA','-File',str(ROOT/'tools/monitor_tray.ps1'),'-ConfigPath',str(config)],
                 creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),stdout=tray_log,stderr=subprocess.STDOUT)
-        if not args.no_browser and not args.console:threading.Timer(.5,open_app,args=[url]).start()
+        if not args.no_browser and service.ui_mode=='web':threading.Timer(.5,open_app,args=[url]).start()
         print('LogGuard AI Realtime: '+url,flush=True)
         print('실시간 감시와 원본 보존은 이 프로세스가 실행 중일 때 동작합니다.',flush=True)
         server.serve_forever()

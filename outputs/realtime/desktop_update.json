@@ -1,0 +1,187 @@
+{
+  "archive": "C:\\Users\\kdt66\\Documents\\카카오톡 받은 파일\\LogGuard_AI_변경파일만.zip",
+  "archive_sha256": "a2362a20a897e9609ce25fd6626a845487c9082edd333093e1418701f05b0722",
+  "stage": "C:\\Users\\kdt66\\Desktop\\LOG Trapic\\work\\app_update_zsu36_7u",
+  "state": "applied_validated",
+  "files": [
+    {
+      "path": "LogGuard AI.exe",
+      "before_sha256": null,
+      "incoming_sha256": "1e169fe0a90ee5421d02a857cd143a0a3a0e505ebdbc7e4033ba8e47a599a66d",
+      "status": "new"
+    },
+    {
+      "path": "LogGuard AI 백그라운드.exe",
+      "before_sha256": null,
+      "incoming_sha256": "72d8ff56171e00336474141d67ec671359c994219115a64af6dcd3edd7f3440d",
+      "status": "new"
+    },
+    {
+      "path": "LogGuard_AI_CMD.cmd",
+      "before_sha256": "d2c5f66c97f2672762b4513f630e824bd205133a550e2b45a8ca09198dae2b0f",
+      "incoming_sha256": "da7b40a1636c2b3c5a974c7ad65521f657be467f525f216e9b8e12bbc4ef2ab7",
+      "status": "changed"
+    },
+    {
+      "path": "LogGuard_AI_실시간감시.cmd",
+      "before_sha256": "d2c5f66c97f2672762b4513f630e824bd205133a550e2b45a8ca09198dae2b0f",
+      "incoming_sha256": "204c2aded0ce06c787439791eae94ad247e0a78e0844647af43654117d9ae876",
+      "status": "changed"
+    },
+    {
+      "path": "desktop/BackgroundLauncher.cs",
+      "before_sha256": null,
+      "incoming_sha256": "f6b302dfa33b081676107190316456256fdcaee335a5793d7f88f82b740d753a",
+      "status": "new"
+    },
+    {
+      "path": "desktop/LogGuard.ico",
+      "before_sha256": null,
+      "incoming_sha256": "c3b054ba6106a8fe16db7f69c00632940958efe5df6325d56d345557ef7f954f",
+      "status": "new"
+    },
+    {
+      "path": "desktop/LogGuardWindow.cs",
+      "before_sha256": null,
+      "incoming_sha256": "512aaf81a49f14127529dd2d10736156272304418eedb09c240af069a56d34d0",
+      "status": "new"
+    },
+    {
+      "path": "desktop/Microsoft.Web.WebView2.Core.dll",
+      "before_sha256": null,
+      "incoming_sha256": "43319abb99f77a74cc7e05c987e8e3dc9029bfd95bb2bbb9eef61c4976998313",
+      "status": "new"
+    },
+    {
+      "path": "desktop/Microsoft.Web.WebView2.WinForms.dll",
+      "before_sha256": null,
+      "incoming_sha256": "ad7fa76950f997368c17e8cc83cbaa2e75f8f9b4e66ad793ced7db82cb66caec",
+      "status": "new"
+    },
+    {
+      "path": "desktop/WebView2-LICENSE.txt",
+      "before_sha256": null,
+      "incoming_sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+      "status": "new"
+    },
+    {
+      "path": "desktop/WebView2-NOTICE.txt",
+      "before_sha256": null,
+      "incoming_sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+      "status": "new"
+    },
+    {
+      "path": "desktop/WebView2Loader.dll",
+      "before_sha256": null,
+      "incoming_sha256": "37996d81f0f3a13e93549f74f722fce25d70b00e93e4a470c34b75d7231bfd1d",
+      "status": "new"
+    },
+    {
+      "path": "monitor_ui/index.html",
+      "before_sha256": "82ab9f42c484ff5a4376c9de403ebcba9f654656fad161af6cee903b61d07da7",
+      "incoming_sha256": "52b6f4083e1000335eeed6083db97adf638edfc913bb1100b9c34f7472019837",
+      "status": "changed"
+    },
+    {
+      "path": "monitor_ui/monitor.css",
+      "before_sha256": "36c726ce6db85de7df25936225d06ceccb6d7561f569b80d552c46d1b79cdbeb",
+      "incoming_sha256": "03ad70d9e44b345448f7c1fe94d98a146071c30404e7684689bd895e5251e080",
+      "status": "changed"
+    },
+    {
+      "path": "monitor_ui/monitor.js",
+      "before_sha256": "ba52d21a1dbac1407ba64fbe2a69208a018d779cadddcd1a32c318c89adbb79f",
+      "incoming_sha256": "913a2f9a48049022c6cfb6ef4aca98d69e3cb5550332cccfb4ee6cdd69fed9e2",
+      "status": "changed"
+    },
+    {
+      "path": "run_monitor.ps1",
+      "before_sha256": "857c6eb74878a1983fd6fba80e2ca92f5b6a7f75c5b0257183e8d4692233b241",
+      "incoming_sha256": "6df1babf3c84b460981757d2dd9b43cccec5bb4c5974a8cbef01960d784df4e7",
+      "status": "changed"
+    },
+    {
+      "path": "tools/monitor_server.py",
+      "before_sha256": "17237cc86f311f21fb50df22279e5ab6bb2d30af85b98be1f0ffd8fc65adade7",
+      "incoming_sha256": "82037057b3d755e0356ffbec0a1d34b0c89084a64b2e5a0cf38eda5a58cffd02",
+      "status": "changed"
+    },
+    {
+      "path": "tools/monitor_tray.ps1",
+      "before_sha256": "91af3b3a07dfa8ebfc018a18bb8e9a3e7c6cfdaf8c8d592be43b96469f6befc2",
+      "incoming_sha256": "6b21cb0dbb717e80f0efaaa7efc23576f254c3b9c6e9e90179d39c837f6dbb65",
+      "status": "changed"
+    },
+    {
+      "path": "tools/package_monitor.py",
+      "before_sha256": "572af7084cdc066ff4b37f7c7d9076e3c03fc3e3d17eae130810b814cf7b3921",
+      "incoming_sha256": "c45e4d40ec663a53f25a45d91e203ffbb7692bcb12fa27ac6e166d2de580fa75",
+      "status": "changed"
+    }
+  ],
+  "protected_before": {
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "configs/v2_dedale_only.json": "e04c66c830daeda00cda9b9ed96a98eeb2019bf33ed7824d156a8a417acd89cf",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+    "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+    "outputs/v2_dedale_only/models/nlp_context.pt": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a",
+    "outputs\\v2\\models\\nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "outputs\\v2\\models\\no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+    "tools\\v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools\\v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools\\v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05"
+  },
+  "protected_unchanged": true,
+  "documentation_before": [
+    {
+      "path": "HANDOFF.md",
+      "before_sha256": "5fdc3a3e80648af95acdd401015623556f5be9970c3a6919044ee07fcc40701e"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "1f666a7f4d0c919f01ad8826d44b744492fb7d4beca51b425da25fd33abd7174"
+    },
+    {
+      "path": "handoff/status.json",
+      "before_sha256": "721a8bed91585ef5929f09cdbcaf881a2296f6761334f810bf4daf4158bffc69"
+    },
+    {
+      "path": "handoff/REALTIME_APP.md",
+      "before_sha256": "c4904561dc2f4a5532c6cd1e2366aa340714bb038d364671ddc01240168b8480"
+    },
+    {
+      "path": "AGENTS.md",
+      "before_sha256": "5212d6d1b3d598d9a892abb42b9aa9c07bfd47d25ba0c5127a8753ad026b6d88"
+    }
+  ],
+  "date_kst": "2026-12-11",
+  "all_passed": true,
+  "applied_files": 19,
+  "protected_files_checked": 15,
+  "python_functional_tests": 16,
+  "browser_checks": 12,
+  "browser_report": "outputs/realtime/desktop_update_browser.json",
+  "native_report": "outputs/realtime/desktop_update_native.json",
+  "native_source_compile_passed": true,
+  "native_window_loaded": true,
+  "single_instance_verified": true,
+  "background_launcher_verified": true,
+  "screenshot_visually_reviewed": true,
+  "public_replay_rows": 160,
+  "public_replay_alarms": 24,
+  "replay_is_functional_check_not_detection_benchmark": true,
+  "private_live_collection_started": false,
+  "training_performed": false,
+  "models_changed": false,
+  "policies_changed": false,
+  "existing_archives_rebuilt": false,
+  "github_published": false,
+  "backup_folder": "C:\\Users\\kdt66\\Desktop\\LOG Trapic\\work\\app_update_zsu36_7u\\before",
+  "ui_preview": "work/app_update_validation_20261211/browser/replay-desktop.png",
+  "native_preview": "work/app_update_validation_20261211/native-window-content.png"
+}
