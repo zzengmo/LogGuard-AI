@@ -1,7 +1,7 @@
 {
   "date_kst": "2026-12-11",
   "state": "dedale_only_external_evaluation_complete",
-  "latest_user_request": "Apply the user-provided ZIP containing runtime application changes only.",
+  "latest_user_request": "Keep the current 42-slide PPT unchanged and create the full presentation script.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -156,5 +156,29 @@
     "new_training": false,
     "existing_archive_rebuilt": false,
     "published_to_github": false
+  },
+  "presentation_section_revision": {
+    "date_kst": "2026-12-11",
+    "original_pdf_pages": 43,
+    "changed_pages": [
+      16,
+      33
+    ],
+    "replacement_pptx": "output/ppt/LogGuard_AI_16-33_수정본.pptx",
+    "combined_pdf": "output/ppt/LogGuard_AI_전체_16-33교체.pdf",
+    "validation": "output/ppt/section_16_33_validation.json",
+    "unchanged_pdf_pages": 25,
+    "original_pptx_available": false,
+    "new_training": false,
+    "new_inference": false
+  },
+  "full_presentation_script": {
+    "source_slides": 42,
+    "target_minutes": 20,
+    "speakers": 4,
+    "first_presenter_minutes": 7,
+    "demo_seconds": 60,
+    "manifest": "output/ppt/full_presentation_script_manifest.json",
+    "original_pptx_unchanged": true
   }
 }

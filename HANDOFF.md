@@ -1,5 +1,17 @@
 # LogGuard AI 현재 인계
 
+## 2026-12-11: 사용자 최종 42장 PPT 기준 전체 발표 대본
+
+사용자가 다시 제공한 `Downloads/LogGuard_AI_개요.pptx`는 42장이며 내용·순서를 유지한 전체 대본을 작성했다. `output/ppt/LogGuard_AI_전체발표대본_20분_4인.docx`, 같은 이름 PDF(13쪽)·TXT가 결과다. 원본 해시는 `output/ppt/full_presentation_script_manifest.json`에 기록했다. 1~15번 7분, 16~25번 5분, 26~33번 4분, 34~42번 4분으로 목표 시간을 배분하고 실제 시연 1분을 포함했다. 슬라이드 번호는 실제 순서이며 하단의 과거 쪽수와 구분한다. 모든 낭독문·진행 메모·발표자 연결 멘트를 포함했고, 시간은 리허설 목표로 명시했다.
+
+원본 PPT 해시 보존, 42장 전체 낭독문·메모의 PDF 표시와 DOCX 내용 존재, PDF 13쪽 시각 검수, Word에서 검증 복사본 읽기 전용 열기를 확인했다. Word 별도 PDF 내보내기는 끝나지 않아 검증용 문서·작업만 정리했고, 제공 PDF는 ReportLab으로 생성·검수했다. 모델·정책·기존 결과·원본 PPT·GitHub는 변경하지 않았다. 제작 코드는 `tools/full_presentation_script_content.py`, `tools/build_full_presentation_script.py`다.
+
+## 2026-12-11: 최신 PDF의 16~33쪽만 재구성
+
+사용자 요청으로 공통 전처리→V1 특징·GRU/MLP 구조→내부 결과→외부 자료 소개·V1 한계→V2 추가 전처리·인코더·문맥·학습→내부/외부/동일 FP 상한 비교의 18장 흐름을 만들었다. 현재 최신 원본은 `Downloads/LogGuard_AI_개요 (1).pdf` 43쪽이며 해당 원본 PPTX는 경로와 연결 세션에서 찾을 수 없었다. 따라서 `output/ppt/LogGuard_AI_16-33_수정본.pptx`는 기존 16~33쪽 교체용 편집 PPT 18장이다. `LogGuard_AI_전체_16-33교체.pdf`는 원본의 나머지 25쪽을 그대로 보존한 전체 PDF다. 교체용 PDF와 발표노트도 제공한다.
+
+`tools/build_section_16_33.py`와 `tools/finalize_section_16_33.py`는 코드 정의·저장 감사·평가 결과만 읽는다. 현재 PDF의 맑은 고딕/Calibri와 템플릿 색상을 맞췄고 18장 native overflow 0, 본문 전체 렌더링, 실제 지표·차원 검산, 원본 나머지 25쪽의 글자와 픽셀 일치 및 최종 18장 시각 검수를 확인했다. PDF 병합에서는 투명 그룹을 보존해 가장자리까지 동일하게 유지했다. 검수는 `output/ppt/section_16_33_validation.json`이다. 모델·학습·정책·앱·기존 결과·원본 PDF는 보존했고 학습/추론·GitHub 업로드는 수행하지 않았다.
+
 ## 2026-12-11: 사용자 제공 실행 결과물 변경 ZIP 적용
 
 `LogGuard_AI_변경파일만.zip`의 19개 파일을 현재 폴더에 적용했다. 기본 창은 `LogGuard AI.exe`이며 `LogGuard_AI_실시간감시.cmd`도 이 창을 연다. CMD 화면은 `LogGuard_AI_CMD.cmd`, 창 없는 감시 시작은 `LogGuard AI 백그라운드.exe`다. 기존 파일과 문서는 `work/app_update_zsu36_7u/before/`에 백업했다.

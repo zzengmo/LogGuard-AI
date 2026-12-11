@@ -1,0 +1,209 @@
+{
+  "source_pdf": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요 (1).pdf",
+  "source_sha256": "909c6fbe6900f345dd7ae72fbf229976494423035846668d19d1f09be3645ae1",
+  "replacement_pages": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "editable_replacement_slide_count": 18,
+  "original_full_page_count": 43,
+  "source_pptx_available": false,
+  "font_pair": {
+    "latin": "Calibri",
+    "east_asian": "맑은 고딕"
+  },
+  "source_template_colors": {
+    "bg": "F4F8FB",
+    "ink": "172635",
+    "muted": "5F7483",
+    "teal": "126D87",
+    "line": "D6E4EC",
+    "soft": "E4F0F5",
+    "white": "FFFFFF",
+    "green": "22846B",
+    "blue": "3767A2",
+    "amber": "9B6A22",
+    "amber_bg": "FBF2E3",
+    "dark": "122734",
+    "dark_muted": "B4CEDB",
+    "cyan": "72D5E8"
+  },
+  "slides": [
+    {
+      "original_page": 16,
+      "title": "공통 전처리 전체 흐름",
+      "source": "full_extract.py · full_prepare.py · presentation_eda/summary.json",
+      "notes": "672는 학습 시간이 아니라 시간 단위 원본 파일의 개수입니다. 188,115,925줄을 읽고 라벨 제공 두 호스트의 14,640,624행을 보존했습니다. UID 기준 추출 중복 89,246개를 제거했습니다. Class 0·1만 현재 목표 이벤트의 이진 정답으로 사용합니다. Class 2는 이진 손실과 평가에서 제외하지만 조건에 맞는 이전 관측이면 문맥 입력으로 사용합니다. 라벨 값은 입력 특징에 포함하지 않습니다."
+    },
+    {
+      "original_page": 17,
+      "title": "학습·선택·보정·평가를 시간순으로 분리",
+      "source": "full_prepare.split_codes · v2_dedale_only/dataset_audit.json",
+      "notes": "학습은 2025-01-09 이전, 모델 선택은 1월 9일, 보정은 1월 10일, 테스트는 1월 11일 이후입니다. Class 2 문맥 행은 이 숫자에서 제외합니다. V1의 IDF·범주·표준화는 학습 구간에서만 계산합니다. 모델 선택은 tune AP, 경보 기준은 calibration 배경으로 결정하며 테스트 정답으로 모델과 임계값을 다시 맞추지 않습니다."
+    },
+    {
+      "original_page": 18,
+      "title": "V1 텍스트 정규화",
+      "source": "full_prepare.normalize_full_text · prepare_hour",
+      "notes": "표시한 문자열은 변환 규칙을 설명하는 가상 예시입니다. 소문자로 변환하고 사용자 경로의 계정명·IP·GUID·시각 등을 정규화합니다. User/ProcessGuid 같은 식별 행은 현재 텍스트에서 제거합니다. 현재 입력은 command 앞 1,800자와 message 앞 2,200자를 합치고, 부모는 이름과 부모 명령 앞 2,200자를 별도로 정규화합니다. 계정·부모 식별자는 문맥 연결에 필요한 경우 별도로 관리합니다."
+    },
+    {
+      "original_page": 19,
+      "title": "V1 토큰과 TF-IDF 표현",
+      "source": "full_prepare.hashing_vectorizer · full_features.hashed_tfidf",
+      "notes": "실제 구현은 단어 1·2그램을 65,536개 해시 버킷으로 변환하고 sublinear TF, 학습 데이터의 문서 빈도로 계산한 IDF, L2 정규화를 적용합니다. 그림의 셀은 표현 구조를 보여주는 개념도이며 실제 특정 버킷의 값이나 실제 TF-IDF 가중치를 그린 것이 아닙니다. TF-IDF는 신경망 모델 자체가 아니라 입력 표현 방식입니다. 해싱 기반이므로 새로운 문자열을 입력할 수 없다는 설명은 하지 않습니다."
+    },
+    {
+      "original_page": 20,
+      "title": "V1 이벤트 입력은 405차원",
+      "source": "full_features.current · prepared_manifest.json · deep_full_seed42.json",
+      "notes": "TF-IDF 65,536차원은 고정 시드의 SparseRandomProjection으로 64차원으로 줄이고 학습 통계로 표준화하여 -8~8 범위로 제한합니다. 범주 6개는 채널·제공자·이벤트 코드·수준·프로그램명·부모명으로, 이번 학습 범주의 원-핫 칸 수 합계가 339입니다. 숫자 2개는 인자 수의 로그 변환과 PID 관측 여부입니다. 범주 필드가 339개라는 뜻이 아니며 다른 데이터에서도 반드시 같은 범주 차원이라는 뜻은 아닙니다. 식별키·호스트·정답은 이 405차원 입력에 직접 넣지 않습니다."
+    },
+    {
+      "original_page": 21,
+      "title": "V1 과거·부모 로그 연결",
+      "source": "full_features.create_feature_store · FullFeatureStore.batch",
+      "notes": "과거 문맥은 같은 호스트의 이전 600초 내 최대 5개 이벤트입니다. 같은 시각은 제외하고 분할이 바뀌면 상태를 초기화합니다. 과거 이력은 같은 프로세스만의 이력이 아니며 같은 호스트의 최근 기록입니다. 부모는 관측된 GUID 관계를 바탕으로 과거 노드를 연결하고 직접 부모 노드가 없으면 기록된 부모 텍스트 힌트를 사용할 수 있습니다. 힌트도 없으면 0벡터와 마스크로 부재를 표시합니다. 아래 시간 점은 규칙 설명용입니다."
+    },
+    {
+      "original_page": 22,
+      "title": "V1 모델: TF-IDF·GRU·MLP",
+      "source": "full_train.FullContextNet · full_features.FullFeatureStore",
+      "notes": "발표의 V1은 deep_full seed42 하나이며 합의 모델이 아닙니다. 현재 이벤트 405차원을 공유 인코더에서 32차원으로 만듭니다. 과거 이벤트도 같은 인코더를 사용하고 시간 간격 1개를 붙여 33차원씩 GRU에 넣어 16차원 문맥을 얻습니다. 부모 표현은 32차원이고, 과거 보유 비율과 부모 유무 2개를 더해 82차원입니다. MLP 분류기는 82→32→1이며 출력은 확률이 아닌 logit입니다. 인코더·GRU·분류기를 함께 지도학습했습니다."
+    },
+    {
+      "original_page": 23,
+      "title": "V1 내부 평가: 탐지율과 오탐을 함께 보기",
+      "source": "release/operational_comparison.csv · deep_full",
+      "notes": "보정 예산은 calibration 배경에서 정한 허용 FPR 상한이며 실제 test FPR과 다릅니다. 저장 결과에서 1% 예산은 TP 703·FP 60,154·정밀도 1.16%입니다. 주 비교의 0.01% 보정 예산에서는 TP 701·FN 2·FP 5,905·정밀도 10.61%·실제 FPR 0.1364%입니다. 이벤트 703개는 서로 독립적인 공격 실행 703회라는 뜻이 아닙니다."
+    },
+    {
+      "original_page": 24,
+      "title": "외부 평가 데이터와 비교 조건",
+      "source": "v2_dedale_only/external/external_data_audit.json · external_protocol.json",
+      "notes": "공개 출처는 github.com/bazz-066/cerberus-trace입니다. 원본 이벤트 81,568개를 전수 추론했고 정답이 유일하게 연결된 64,538개를 평가했습니다. 공격 라벨 16,547개, 배경 라벨 47,991개입니다. 제공 CSV 71,017행 중 모호한 연결 6,479행은 평가에서 제외했습니다. 정답을 유일하게 연결하지 못한 원본 이벤트 17,030개는 정답 평가에는 쓰지 않고 조건에 맞는 관측 문맥으로만 허용했습니다. 제공 라벨을 독립 재주석하지 않았습니다. 두 모델의 학습·선택·보정에는 이 자료를 사용하지 않았지만 이미 관찰한 벤치마크이므로 새로운 블라인드 평가라고 부르지 않습니다."
+    },
+    {
+      "original_page": 25,
+      "title": "V1 외부 결과와 V2의 개선 목표",
+      "source": "external/external_metrics.csv · v1_nlp_single · v2_input.py · v2_model.py",
+      "notes": "외부 공격 라벨 16,547개 중 V1은 2,283개를 탐지했습니다. 배경 47,991개 중 3,407개에 경보했습니다. 내부와 외부의 모집단이 다르므로 단순한 동일 시험 전후 변화는 아닙니다. 아래 세 항목은 V2에서 시도한 설계 대응입니다. 입력 형식 차이·텍스트 표현·문맥 부족이 각각 성능 하락을 얼마나 일으켰는지 원인 효과를 분리 검증한 결과는 아닙니다. V2가 반드시 개선된다는 가정으로 결과를 만들지 않았습니다."
+    },
+    {
+      "original_page": 26,
+      "title": "V2에서 바꾼 전처리",
+      "source": "v2_input.canonical_event · clean · byte_tokens",
+      "notes": "V1은 현재 command와 message의 제한된 앞부분을 정규화해 합쳤습니다. V2는 기존 캐시·Winlogbeat·XML 입력에서 명령줄, ScriptBlockText, Image/SourceImage/TargetImage 등 허용한 관측 필드를 공통 구조로 정리합니다. 부모 텍스트는 별도로 준비하며 GUID·IP·계정 경로 등 변동값을 정규화합니다. 정답·UID·호스트 식별값은 학습 텍스트에 넣지 않습니다. UID·호스트·프로세스 식별자는 중복 확인과 관계 연결용으로 따로 사용합니다. 없는 관측을 만들어내지 않으며 기존 캐시에서 잘린 원문은 복구하지 않습니다."
+    },
+    {
+      "original_page": 27,
+      "title": "V2 텍스트 인코더",
+      "source": "v2_input.byte_tokens · v2_model.ByteAttentionEncoder",
+      "notes": "V2 입력은 UTF-8 바이트 512개로 명령 160·스크립트 224·추가 관측 128바이트를 배정합니다. 길면 각 구간의 앞부분과 뒷부분을 보존하고 짧으면 0으로 채웁니다. 바이트 임베딩은 32차원입니다. Conv1d는 32→96채널, 커널7·stride4·padding3으로 128위치를 만들고, CLS와 학습 위치 표현을 추가해 129위치를 1층 4-head Transformer에서 처리합니다. CLS 출력을 LayerNorm한 96차원이 텍스트 표현입니다. 사전학습 BERT/LLM 가중치는 사용하지 않았습니다. 이 구조의 도입만으로 외부 성능 우위를 보장하지 않습니다."
+    },
+    {
+      "original_page": 28,
+      "title": "V2 이벤트 표현 구성",
+      "source": "v2_input.numeric · categorical_ids · v2_model.LogGuardV2.node",
+      "notes": "텍스트 인코더 출력은 96차원입니다. 범주형 4개는 채널·제공자·이벤트 코드·수준이며 각각 8차원 임베딩으로 총32차원입니다. 9개 관측 수치는 명령·스크립트·프로그램·부모·추가정보·프로세스 식별자의 존재6개, 명령·스크립트 길이의 제한 비율2개, 원문 캐시 메시지가6000자 제한에 닿았는지 표시1개입니다. 96+32+9=137차원을 Linear·LayerNorm·GELU·Dropout으로96차원 이벤트 노드로 변환합니다. 프로세스 ID의 실제 값이나 정답을 숫자로 학습시키는 것이 아닙니다. 정답은 지도 신호로 분리하며 식별자는 관계 연결용입니다."
+    },
+    {
+      "original_page": 29,
+      "title": "V2 문맥 결합과 최종 점수",
+      "source": "v2_model.LogGuardV2.forward · context_gate · context_head",
+      "notes": "현재 이벤트 노드96은 현재 점수 분기로 들어갑니다. 과거 노드96에 시간 간격1을 더한 입력을 GRU가32차원으로 요약하고96차원으로 투영합니다. 현재·과거 요약·부모·관측 상태2를 문맥 헤드에 넣어 보정값을 얻습니다. 반영 계수는 현재 노드와 과거 보유 비율·부모 유무로 학습한 sigmoid값입니다. 과거와 부모가 모두 없으면 계수를 강제로0으로 만듭니다. 보정값은 양수와 음수 모두 가능하며 높은 gate가 실제 문맥 신뢰도를 검증했다는 뜻은 아닙니다. 이 결합 방식이 다른 결합 방식보다 최적이라는 별도 비교는 수행하지 않았습니다. 최종 점수는 logit입니다."
+    },
+    {
+      "original_page": 30,
+      "title": "V2 학습과 공정한 비교 조건",
+      "source": "deep_full_seed42.json · v2_dedale_only/training_protocol.json · configs/v2_dedale_only.json",
+      "notes": "V1과 DEDALE전용V2는 원본 이진 학습 행9,016,736개와3epoch를 사용했습니다. V1은 배치별 양성16개를 재노출하므로 두 모델의 양성 노출 횟수가 같다는 뜻은 아닙니다. V2는 행 표집이나 원본 학습 행 제한 없이 가중 손실을 사용하고 일부 프로그램 표현30%, 과거 문맥25%, 부모30%를 확률적으로 가립니다. 두 모델 모두 tune으로 선택하고 calibration배경으로 기준을 정합니다. V2학습·선택·보정에 RulePilot과Cerberus를 사용하지 않았습니다. 전처리·표현·학습 전략을 함께 변경했으므로 구조 하나만의 인과 효과나 NLP 자체의 기여를 분리해 입증한 실험이 아닙니다."
+    },
+    {
+      "original_page": 31,
+      "title": "V1·V2 내부 평가 비교",
+      "source": "operational_comparison.csv / deep_full · v2_dedale_only/metrics.csv",
+      "notes": "V1 단일 NLP는 TP701·FN2·FP5905이며 V2는 TP641·FN62·FP280입니다. 실제 FPR은0.1364%와0.00647%로 서로 다릅니다. 탐지율은99.72%에서91.18%로 낮아지고 FP는5625개 감소했습니다. TP수 차이는 순감60개이며 같은 공격60개만 추가로 놓쳤다는 짝지은 비교의 주장은 아닙니다. 보정 예산은calibration에서 정한 기준으로 test실제FPR을 같게 맞췄다는 의미가 아닙니다."
+    },
+    {
+      "original_page": 32,
+      "title": "V1·V2 외부 평가 비교",
+      "source": "external/external_metrics.csv · nlp_presentation_manifest.json / paired_external_nlp",
+      "notes": "같은 보정 예산0.01%에서 V1단일NLP는TP2283·FP3407·탐지율13.80%·실제FPR7.10%입니다. DEDALE전용V2는TP4983·FP5755·탐지율30.11%·실제FPR11.99%입니다. 공격 중 V2가 새로 잡은 것은4131개, V1이 잡았지만 V2가 놓친 것은1431개여서 TP순증은2700개입니다. 두 모델의 실제외부FPR은다릅니다. V2의 오탐은2348개 증가했습니다. 현재 실시간 앱은 별도로 보존된 기존 검증V2 가중치를 사용하며 이 DEDALE전용V2로 자동 변경하지 않았습니다. 다음 시연은 시스템 기능 시연으로 앞선 평가와 구분합니다."
+    },
+    {
+      "original_page": 33,
+      "title": "같은 오탐 상한에서 비교하면?",
+      "source": "external/retrospective_roc.csv · default_policy_margin",
+      "notes": "같은외부배경47991개에서 FP상한4·47·479개로 제한한 저장 순위진단입니다. 실제FP는 이산점수와동점때문에 상한보다작을수있습니다. FP상한4에서는V1 TP22/FP4, V2 TP20/FP4로V1이약간높습니다. 상한47에서는90/47대147/45, 상한479에서는428/478대769/479입니다. 이는 외부 정답을 보고 사후 계산한 비교이지 사전에 보장한 운영 성능이 아닙니다. 이 외부자료를 이용해 학습·보정 임계값을 변경하지 않았습니다. NLP를쓴 두전체방식을 비교한결과이며 모든환경·모든오탐조건의우위를 주장하지않습니다."
+    }
+  ],
+  "facts_validated_against_saved_results": true,
+  "comparison_models": [
+    "v1_nlp_single / deep_full",
+    "v2_dedale_only / nlp_context"
+  ],
+  "new_training": false,
+  "new_inference": false,
+  "source_pdf_modified": false,
+  "protected_artifacts": {
+    "outputs\\v2\\models\\nlp_context.pt": "f79bc1fd9e3694ff750539b378d791d282775840adefd32cd608ced4172c7e68",
+    "outputs\\v2\\models\\no_text_context.pt": "1edf6e9fc798885c21d38f1761ef8507e5d9984ff70dd0485107745247479483",
+    "tools\\v2_input.py": "e395c1448bcfd6053dcc0c944b71c6867de94e5ce8a0f6eec29431a7cd01e02c",
+    "tools\\v2_model.py": "0092e2cf6d3d16d585190546ef41b9e4f457ad2c2ee3e8671c669b07636f806c",
+    "tools\\v2_pipeline.py": "e47269e416d696b8fb20f56645251792ddadac0f44cc7041a5d243acfddafa05",
+    "outputs/v2/deployment.json": "7768efdad6cecf6804526cd0d3e5210f74ecb74fa38912729d3eb2aa6c1f24f4",
+    "outputs/v2/training_protocol.json": "f89501ca43c9328503c0628c43385800acae576f3e61c39ad18fe851a333800b",
+    "outputs/release/operational_policy.json": "6a1e55e7c6bcf2eb902246c73c1e3c65b476b6d57df38b8e839a5f620df5d6fd",
+    "configs/v2.json": "cf46c3205ee8e04f598df113e38bed903d225e372f4c28c074ce3a9b051c0751",
+    "outputs/full/models/deployment_bundle.joblib": "f507195f273382b94616316d2977a5e340dd281af3604c4c4292f58417b5c833",
+    "outputs/full/models/deep_full_seed42.pt": "13780c9244c3d1f2fbe12cb3ab97631e18076a1be75559096e48765bbec20bbe",
+    "outputs/full/models/deep_struct_context_seed42.pt": "c0e6ec473a5b4b91b6a14792fa1d5bc532523487d9b2e35da80bcbf7ae28cdc8",
+    "outputs/full/models/deep_struct_current_seed42.pt": "8258a133450aba755a9b6f35c647ec4c567b3ed6b56c6ec3a2597d6cca799a64",
+    "outputs\\v2_dedale_only\\models\\nlp_context.pt": "1a601a3f42002e452466dbb6d94505aa0d0f985de63ae0bc3ddf2c0c47415f7a"
+  },
+  "draft_sha256": "2a733711c955a54aa70e4750dc1fa6dd491a43cf6b904c1bd6109bda849ceba7",
+  "outside_pages_to_preserve": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ]
+}

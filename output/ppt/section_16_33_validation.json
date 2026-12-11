@@ -1,0 +1,94 @@
+{
+  "all_automated_checks_passed": true,
+  "replaced_original_pages": [
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+  ],
+  "editable_pptx_slides": 18,
+  "combined_pdf_pages": 43,
+  "outside_pages_text_and_pixels_identical": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43
+  ],
+  "source_unchanged": true,
+  "font_pair_matches_source_pdf": true,
+  "rendered_fonts": [
+    "Calibri",
+    "Calibri-Bold",
+    "MalgunGothic",
+    "MalgunGothicBold"
+  ],
+  "embedded_ppt_font_parts": [],
+  "pdf_fonts_embedded": true,
+  "native_text_overflows": 0,
+  "full_native_text_rendered": true,
+  "off_slide_shapes": false,
+  "saved_metrics_and_architecture_checked": true,
+  "models_and_policies_unchanged": true,
+  "new_training": false,
+  "new_inference": false,
+  "visual_review_completed": true,
+  "original_pptx_unavailable": true,
+  "files": [
+    {
+      "file": "output\\ppt\\LogGuard_AI_16-33_수정본.pptx",
+      "sha256": "8b396d628e6877579b7bf599c83544208612bf5b324ccb5e624d3f57eb9c60ba",
+      "bytes": 110902
+    },
+    {
+      "file": "output\\ppt\\LogGuard_AI_16-33_수정본.pdf",
+      "sha256": "10f23b09e86fed56897f4df92dace581f935fdbebaf83f763928b4ebe014b134",
+      "bytes": 450821
+    },
+    {
+      "file": "output\\ppt\\LogGuard_AI_전체_16-33교체.pdf",
+      "sha256": "b830962dc302b4429c7a9376c59b4ac76ac96b8c6cb75fe59bf503d15308df53",
+      "bytes": 1866585
+    },
+    {
+      "file": "output\\ppt\\LogGuard_AI_16-33_발표노트.txt",
+      "sha256": "638e1b3b91a63c729aea8715b9da76110b2eb89460e1c80cf28b6699f4ad5bf7",
+      "bytes": 12717
+    }
+  ],
+  "visual_review_scope": "All 18 final native slide renders; model diagrams, text, labels, comparisons, spacing and footer."
+}
