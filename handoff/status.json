@@ -1,7 +1,7 @@
 {
-  "date_kst": "2026-12-11",
+  "date_kst": "2026-12-14",
   "state": "dedale_only_external_evaluation_complete",
-  "latest_user_request": "Keep the current 42-slide PPT unchanged and create the full presentation script.",
+  "latest_user_request": "Organize the project folder, retain important artifacts and archive unused material reversibly.",
   "entry_notebook": "LogGuard_AI.ipynb",
   "features": {
     "parts_done": 672,
@@ -180,5 +180,17 @@
     "demo_seconds": 60,
     "manifest": "output/ppt/full_presentation_script_manifest.json",
     "original_pptx_unchanged": true
+  },
+  "workspace_cleanup": {
+    "state": "verified_reversible_archive",
+    "completion": "outputs/cleanup/completion.json",
+    "archive": "_archive/20261214",
+    "plan": "outputs/cleanup/plan_20261214.json",
+    "final_ppt": "output/ppt/LogGuard_AI_최종발표_42장.pptx",
+    "guide": "폴더_사용안내.txt",
+    "permanent_deletions": 0,
+    "training_performed": false,
+    "current_app_and_research_weights_preserved": true,
+    "github_published": false
   }
 }

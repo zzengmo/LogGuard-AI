@@ -1,0 +1,771 @@
+{
+  "state": "verified_reversible_workspace_cleanup_complete",
+  "created_kst": "2026-12-14T12:43:46+09:00",
+  "move_units": 120,
+  "archived_files": 51087,
+  "archived_bytes": 8632254853,
+  "generated_cleanup_helper_bytecode": [
+    "_archive/20261214/bytecode_cache/tools/__pycache__/prepare_workspace_cleanup.cpython-312.pyc"
+  ],
+  "permanent_deletions": 0,
+  "disk_space_reclaimed_claimed": false,
+  "archive_root": "_archive/20261214",
+  "protected_files_verified": 508,
+  "protected_files_changed": [],
+  "original_datasets_preserved": true,
+  "retained_training_caches_preserved": true,
+  "historical_frozen_hashes_match": true,
+  "new_dedale_model_hash_matches_training": true,
+  "source_pptx": "C:\\Users\\kdt66\\Downloads\\LogGuard_AI_개요.pptx",
+  "source_pptx_unchanged": true,
+  "source_sha256": "8e5135570aa8b832a82693af39867453b313404f4ef12e05d15e169c2f0319e8",
+  "final_pptx": "output/ppt/LogGuard_AI_최종발표_42장.pptx",
+  "final_pptx_slides": 42,
+  "final_pptx_sha256": "8e5135570aa8b832a82693af39867453b313404f4ef12e05d15e169c2f0319e8",
+  "model_cpu_loading_passed": true,
+  "existing_function_tests_passed": 23,
+  "function_tests_exit_code": 0,
+  "function_tests": [
+    "test_console.ConsoleTests",
+    "test_monitor.CollectorTests",
+    "test_monitor.PresentationTests",
+    "test_monitor.ProductTests"
+  ],
+  "native_window_relaunched": false,
+  "training_performed": false,
+  "inference_performed": false,
+  "large_preprocessing_performed": false,
+  "live_collection_started": false,
+  "github_updated": false,
+  "release_zip_updated": false,
+  "restore_command": "powershell -NoProfile -ExecutionPolicy Bypass -File .\\tools\\organize_workspace.ps1 -Restore",
+  "intentionally_updated_documents": [
+    "README.md",
+    "HANDOFF.md",
+    "handoff/status.json",
+    "폴더_사용안내.txt",
+    ".gitignore"
+  ],
+  "archived_items": [
+    {
+      "source": ".uv-cache",
+      "destination": "_archive/20261214/install_cache/.uv-cache",
+      "files": 45159,
+      "bytes": 4195952288
+    },
+    {
+      "source": "김형민.zip",
+      "destination": "_archive/20261214/team_originals/김형민.zip",
+      "files": 1,
+      "bytes": 12125021
+    },
+    {
+      "source": "서우상.zip",
+      "destination": "_archive/20261214/team_originals/서우상.zip",
+      "files": 1,
+      "bytes": 200061
+    },
+    {
+      "source": "output/ppt/contents_slide_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/contents_slide_validation.json",
+      "files": 1,
+      "bytes": 638
+    },
+    {
+      "source": "output/ppt/dataset_source_slide_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/dataset_source_slide_validation.json",
+      "files": 1,
+      "bytes": 1473
+    },
+    {
+      "source": "output/ppt/eda_content_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/eda_content_validation.json",
+      "files": 1,
+      "bytes": 792
+    },
+    {
+      "source": "output/ppt/eda_distribution_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/eda_distribution_manifest.json",
+      "files": 1,
+      "bytes": 2605
+    },
+    {
+      "source": "output/ppt/eda_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/eda_manifest.json",
+      "files": 1,
+      "bytes": 1290
+    },
+    {
+      "source": "output/ppt/eda_native_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/eda_native_validation.json",
+      "files": 1,
+      "bytes": 363
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_1-15_7분_발표대본.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_1-15_7분_발표대본.txt",
+      "files": 1,
+      "bytes": 8950
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_16-33_발표노트.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_16-33_발표노트.txt",
+      "files": 1,
+      "bytes": 12717
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_16-33_수정본.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_16-33_수정본.pdf",
+      "files": 1,
+      "bytes": 450821
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_16-33_수정본.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_16-33_수정본.pptx",
+      "files": 1,
+      "bytes": 110902
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_4인_미리보기.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_4인_미리보기.pdf",
+      "files": 1,
+      "bytes": 329004
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_4인_발표.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_4인_발표.pptx",
+      "files": 1,
+      "bytes": 1759896
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_발표대본.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_발표대본.pdf",
+      "files": 1,
+      "bytes": 99722
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_발표대본.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_발표대본.txt",
+      "files": 1,
+      "bytes": 18065
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_시각화강화_전체.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_시각화강화_전체.pdf",
+      "files": 1,
+      "bytes": 1195167
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_20분_시각화강화_전체.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_20분_시각화강화_전체.pptx",
+      "files": 1,
+      "bytes": 5254169
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_EDA_사용안내.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_EDA_사용안내.txt",
+      "files": 1,
+      "bytes": 3717
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_EDA_컬럼_품질_상세.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_EDA_컬럼_품질_상세.pdf",
+      "files": 1,
+      "bytes": 191884
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_EDA_컬럼_품질_상세.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_EDA_컬럼_품질_상세.pptx",
+      "files": 1,
+      "bytes": 312348
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_NLP_발표노트.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_NLP_발표노트.txt",
+      "files": 1,
+      "bytes": 15160
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_NLP_최종발표.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_NLP_최종발표.pdf",
+      "files": 1,
+      "bytes": 822939
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_NLP_최종발표.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_NLP_최종발표.pptx",
+      "files": 1,
+      "bytes": 5764433
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_개요_미리보기.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_개요_미리보기.pdf",
+      "files": 1,
+      "bytes": 364784
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_개요_발표자료.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_개요_발표자료.pptx",
+      "files": 1,
+      "bytes": 1180836
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_개요_수정본.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_개요_수정본.pdf",
+      "files": 1,
+      "bytes": 675371
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_개요_수정본.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_개요_수정본.pptx",
+      "files": 1,
+      "bytes": 3444841
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_데이터_전처리_모델_상세.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_데이터_전처리_모델_상세.pdf",
+      "files": 1,
+      "bytes": 1004764
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_데이터_전처리_모델_상세.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_데이터_전처리_모델_상세.pptx",
+      "files": 1,
+      "bytes": 3778415
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_데이터소개_사이트사진.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_데이터소개_사이트사진.pdf",
+      "files": 1,
+      "bytes": 96708
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_데이터소개_사이트사진.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_데이터소개_사이트사진.png",
+      "files": 1,
+      "bytes": 136165
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_데이터소개_사이트사진.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_데이터소개_사이트사진.pptx",
+      "files": 1,
+      "bytes": 2401857
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_모델_미리보기.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_모델_미리보기.pdf",
+      "files": 1,
+      "bytes": 266739
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_모델_발표자료.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_모델_발표자료.pptx",
+      "files": 1,
+      "bytes": 91867
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_목차_1장.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_목차_1장.pdf",
+      "files": 1,
+      "bytes": 43490
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_목차_1장.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_목차_1장.png",
+      "files": 1,
+      "bytes": 27799
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_목차_1장.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_목차_1장.pptx",
+      "files": 1,
+      "bytes": 2235567
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_발표자료_사용안내.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_발표자료_사용안내.txt",
+      "files": 1,
+      "bytes": 2594
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_사용기술.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_사용기술.png",
+      "files": 1,
+      "bytes": 54235
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_시각화강화판_사용안내.txt",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_시각화강화판_사용안내.txt",
+      "files": 1,
+      "bytes": 3482
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_전체_16-33교체.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_전체_16-33교체.pdf",
+      "files": 1,
+      "bytes": 1866585
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_전체_디자인정리.pdf",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_전체_디자인정리.pdf",
+      "files": 1,
+      "bytes": 936285
+    },
+    {
+      "source": "output/ppt/LogGuard_AI_전체_디자인정리.pptx",
+      "destination": "_archive/20261214/old_presentations/output/ppt/LogGuard_AI_전체_디자인정리.pptx",
+      "files": 1,
+      "bytes": 3613639
+    },
+    {
+      "source": "output/ppt/model_powerpoint_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/model_powerpoint_validation.json",
+      "files": 1,
+      "bytes": 716
+    },
+    {
+      "source": "output/ppt/model_presentation_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/model_presentation_manifest.json",
+      "files": 1,
+      "bytes": 4116
+    },
+    {
+      "source": "output/ppt/nlp_presentation_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/nlp_presentation_validation.json",
+      "files": 1,
+      "bytes": 1999
+    },
+    {
+      "source": "output/ppt/overview_main_case_preview.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/overview_main_case_preview.png",
+      "files": 1,
+      "bytes": 66839
+    },
+    {
+      "source": "output/ppt/overview_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/overview_manifest.json",
+      "files": 1,
+      "bytes": 2635
+    },
+    {
+      "source": "output/ppt/overview_revision_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/overview_revision_manifest.json",
+      "files": 1,
+      "bytes": 1776
+    },
+    {
+      "source": "output/ppt/overview_revision_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/overview_revision_validation.json",
+      "files": 1,
+      "bytes": 1371
+    },
+    {
+      "source": "output/ppt/overview_topic_preview.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/overview_topic_preview.png",
+      "files": 1,
+      "bytes": 1221414
+    },
+    {
+      "source": "output/ppt/powerpoint_render_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/powerpoint_render_validation.json",
+      "files": 1,
+      "bytes": 8993
+    },
+    {
+      "source": "output/ppt/presentation_design_preview.png",
+      "destination": "_archive/20261214/old_presentations/output/ppt/presentation_design_preview.png",
+      "files": 1,
+      "bytes": 280477
+    },
+    {
+      "source": "output/ppt/presentation_polish_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/presentation_polish_manifest.json",
+      "files": 1,
+      "bytes": 1100
+    },
+    {
+      "source": "output/ppt/presentation_polish_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/presentation_polish_validation.json",
+      "files": 1,
+      "bytes": 8895
+    },
+    {
+      "source": "output/ppt/section_16_33_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/section_16_33_manifest.json",
+      "files": 1,
+      "bytes": 17169
+    },
+    {
+      "source": "output/ppt/section_16_33_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/section_16_33_validation.json",
+      "files": 1,
+      "bytes": 2033
+    },
+    {
+      "source": "output/ppt/speaker_1_15_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/speaker_1_15_manifest.json",
+      "files": 1,
+      "bytes": 1676
+    },
+    {
+      "source": "output/ppt/talk_content_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/talk_content_validation.json",
+      "files": 1,
+      "bytes": 1365
+    },
+    {
+      "source": "output/ppt/talk_distribution_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/talk_distribution_manifest.json",
+      "files": 1,
+      "bytes": 2295
+    },
+    {
+      "source": "output/ppt/talk_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/talk_manifest.json",
+      "files": 1,
+      "bytes": 12219
+    },
+    {
+      "source": "output/ppt/talk_powerpoint_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/talk_powerpoint_validation.json",
+      "files": 1,
+      "bytes": 940
+    },
+    {
+      "source": "output/ppt/visual_assets",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_assets",
+      "files": 2,
+      "bytes": 4311
+    },
+    {
+      "source": "output/ppt/visual_content_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_content_validation.json",
+      "files": 1,
+      "bytes": 964
+    },
+    {
+      "source": "output/ppt/visual_detail_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_detail_manifest.json",
+      "files": 1,
+      "bytes": 5855
+    },
+    {
+      "source": "output/ppt/visual_detail_native_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_detail_native_validation.json",
+      "files": 1,
+      "bytes": 379
+    },
+    {
+      "source": "output/ppt/visual_distribution_manifest.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_distribution_manifest.json",
+      "files": 1,
+      "bytes": 2562
+    },
+    {
+      "source": "output/ppt/visual_full_native_validation.json",
+      "destination": "_archive/20261214/old_presentations/output/ppt/visual_full_native_validation.json",
+      "files": 1,
+      "bytes": 377
+    },
+    {
+      "source": "dist/LogGuard_AI_20min_presentation.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_20min_presentation.zip",
+      "files": 1,
+      "bytes": 4438045
+    },
+    {
+      "source": "dist/LogGuard_AI_EDA_review.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_EDA_review.zip",
+      "files": 1,
+      "bytes": 2815781
+    },
+    {
+      "source": "dist/LogGuard_AI_final_team_app_summary_18p.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_final_team_app_summary_18p.zip",
+      "files": 1,
+      "bytes": 11554222
+    },
+    {
+      "source": "dist/LogGuard_AI_local_release.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_local_release.zip",
+      "files": 1,
+      "bytes": 6258663
+    },
+    {
+      "source": "dist/LogGuard_AI_v2_validated_app.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_v2_validated_app.zip",
+      "files": 1,
+      "bytes": 11109449
+    },
+    {
+      "source": "dist/LogGuard_AI_visual_detail_presentation.zip",
+      "destination": "_archive/20261214/old_packages/dist/LogGuard_AI_visual_detail_presentation.zip",
+      "files": 1,
+      "bytes": 15645600
+    },
+    {
+      "source": "dist/v2-handoff",
+      "destination": "_archive/20261214/old_packages/dist/v2-handoff",
+      "files": 4,
+      "bytes": 1452174816
+    },
+    {
+      "source": "work/__pycache__",
+      "destination": "_archive/20261214/render_checks/work/__pycache__",
+      "files": 1,
+      "bytes": 11247
+    },
+    {
+      "source": "work/app_update_validation_20261211",
+      "destination": "_archive/20261214/render_checks/work/app_update_validation_20261211",
+      "files": 171,
+      "bytes": 12838753
+    },
+    {
+      "source": "work/detailed_pdf_review",
+      "destination": "_archive/20261214/render_checks/work/detailed_pdf_review",
+      "files": 60,
+      "bytes": 10981355
+    },
+    {
+      "source": "work/final_browser",
+      "destination": "_archive/20261214/test_copies/work/final_browser",
+      "files": 4,
+      "bytes": 296644
+    },
+    {
+      "source": "work/final_browser_1796864413606815200",
+      "destination": "_archive/20261214/test_copies/work/final_browser_1796864413606815200",
+      "files": 290,
+      "bytes": 24886637
+    },
+    {
+      "source": "work/final_pdf_review",
+      "destination": "_archive/20261214/render_checks/work/final_pdf_review",
+      "files": 11,
+      "bytes": 800054
+    },
+    {
+      "source": "work/final_tests",
+      "destination": "_archive/20261214/render_checks/work/final_tests",
+      "files": 1,
+      "bytes": 57344
+    },
+    {
+      "source": "work/github_handoff_publish.py",
+      "destination": "_archive/20261214/one_time_helpers/work/github_handoff_publish.py",
+      "files": 1,
+      "bytes": 5335
+    },
+    {
+      "source": "work/monitor_browser_1796890178506457800",
+      "destination": "_archive/20261214/test_copies/work/monitor_browser_1796890178506457800",
+      "files": 193,
+      "bytes": 14698130
+    },
+    {
+      "source": "work/monitor_browser_1796890260216990200",
+      "destination": "_archive/20261214/test_copies/work/monitor_browser_1796890260216990200",
+      "files": 288,
+      "bytes": 25675789
+    },
+    {
+      "source": "work/monitor_browser_1796972686162858800",
+      "destination": "_archive/20261214/test_copies/work/monitor_browser_1796972686162858800",
+      "files": 193,
+      "bytes": 14929535
+    },
+    {
+      "source": "work/monitor_browser_1796972772773019300",
+      "destination": "_archive/20261214/test_copies/work/monitor_browser_1796972772773019300",
+      "files": 289,
+      "bytes": 25693265
+    },
+    {
+      "source": "work/monitor_distribution_1796890625515598800",
+      "destination": "_archive/20261214/test_copies/work/monitor_distribution_1796890625515598800",
+      "files": 79,
+      "bytes": 7841503
+    },
+    {
+      "source": "work/monitor_distribution_1796890812097400300",
+      "destination": "_archive/20261214/test_copies/work/monitor_distribution_1796890812097400300",
+      "files": 82,
+      "bytes": 8729004
+    },
+    {
+      "source": "work/monitor_runtime_1796890178556987900",
+      "destination": "_archive/20261214/render_checks/work/monitor_runtime_1796890178556987900",
+      "files": 4,
+      "bytes": 141973
+    },
+    {
+      "source": "work/pdf_review",
+      "destination": "_archive/20261214/render_checks/work/pdf_review",
+      "files": 50,
+      "bytes": 4138722
+    },
+    {
+      "source": "work/ppt_contents",
+      "destination": "_archive/20261214/render_checks/work/ppt_contents",
+      "files": 7,
+      "bytes": 4495805
+    },
+    {
+      "source": "work/ppt_dataset_source",
+      "destination": "_archive/20261214/render_checks/work/ppt_dataset_source",
+      "files": 7,
+      "bytes": 2823279
+    },
+    {
+      "source": "work/ppt_eda",
+      "destination": "_archive/20261214/render_checks/work/ppt_eda",
+      "files": 42,
+      "bytes": 471980467
+    },
+    {
+      "source": "work/ppt_model",
+      "destination": "_archive/20261214/render_checks/work/ppt_model",
+      "files": 70,
+      "bytes": 13966980
+    },
+    {
+      "source": "work/ppt_nlp_revision",
+      "destination": "_archive/20261214/render_checks/work/ppt_nlp_revision",
+      "files": 102,
+      "bytes": 27630136
+    },
+    {
+      "source": "work/ppt_pdf_review",
+      "destination": "_archive/20261214/render_checks/work/ppt_pdf_review",
+      "files": 60,
+      "bytes": 5974997
+    },
+    {
+      "source": "work/ppt_polish_20261211",
+      "destination": "_archive/20261214/render_checks/work/ppt_polish_20261211",
+      "files": 96,
+      "bytes": 14887282
+    },
+    {
+      "source": "work/ppt_section_16_33",
+      "destination": "_archive/20261214/render_checks/work/ppt_section_16_33",
+      "files": 33,
+      "bytes": 2878515
+    },
+    {
+      "source": "work/ppt_talk",
+      "destination": "_archive/20261214/render_checks/work/ppt_talk",
+      "files": 590,
+      "bytes": 105980484
+    },
+    {
+      "source": "work/ppt_user_overview",
+      "destination": "_archive/20261214/render_checks/work/ppt_user_overview",
+      "files": 25,
+      "bytes": 8397959
+    },
+    {
+      "source": "work/ppt_visual",
+      "destination": "_archive/20261214/render_checks/work/ppt_visual",
+      "files": 119,
+      "bytes": 23173398
+    },
+    {
+      "source": "work/presentation_scenario",
+      "destination": "_archive/20261214/render_checks/work/presentation_scenario",
+      "files": 11,
+      "bytes": 1623126
+    },
+    {
+      "source": "work/realtime_browser",
+      "destination": "_archive/20261214/test_copies/work/realtime_browser",
+      "files": 4,
+      "bytes": 479725
+    },
+    {
+      "source": "work/sync_latest_app.py",
+      "destination": "_archive/20261214/one_time_helpers/work/sync_latest_app.py",
+      "files": 1,
+      "bytes": 2838
+    },
+    {
+      "source": "work/team_project_review",
+      "destination": "_archive/20261214/render_checks/work/team_project_review",
+      "files": 2,
+      "bytes": 60692
+    },
+    {
+      "source": "work/v2-handoff-verify",
+      "destination": "_archive/20261214/test_copies/work/v2-handoff-verify",
+      "files": 1373,
+      "bytes": 1908469686
+    },
+    {
+      "source": "work/v2-test-ntkuzyt1",
+      "destination": "_archive/20261214/render_checks/work/v2-test-ntkuzyt1",
+      "files": 17,
+      "bytes": 22414
+    },
+    {
+      "source": "work/ppt_overview/final",
+      "destination": "_archive/20261214/render_checks/work/ppt_overview/final",
+      "files": 9,
+      "bytes": 1467527
+    },
+    {
+      "source": "work/ppt_overview/original",
+      "destination": "_archive/20261214/render_checks/work/ppt_overview/original",
+      "files": 8,
+      "bytes": 820747
+    },
+    {
+      "source": "work/ppt_overview/original_contact.png",
+      "destination": "_archive/20261214/render_checks/work/ppt_overview/original_contact.png",
+      "files": 1,
+      "bytes": 138783
+    },
+    {
+      "source": "work/ppt_overview/pdf_review",
+      "destination": "_archive/20261214/render_checks/work/ppt_overview/pdf_review",
+      "files": 9,
+      "bytes": 1624438
+    },
+    {
+      "source": "work/release/browser",
+      "destination": "_archive/20261214/test_copies/work/release/browser",
+      "files": 189,
+      "bytes": 16271595
+    },
+    {
+      "source": "work/release/browser-interaction",
+      "destination": "_archive/20261214/test_copies/work/release/browser-interaction",
+      "files": 1020,
+      "bytes": 101559313
+    },
+    {
+      "source": "work/release/browser-review",
+      "destination": "_archive/20261214/test_copies/work/release/browser-review",
+      "files": 253,
+      "bytes": 11547748
+    },
+    {
+      "source": "work/release/collector_actual",
+      "destination": "_archive/20261214/test_copies/work/release/collector_actual",
+      "files": 1,
+      "bytes": 96
+    },
+    {
+      "source": "work/release/collector_smoke",
+      "destination": "_archive/20261214/test_copies/work/release/collector_smoke",
+      "files": 0,
+      "bytes": 0
+    },
+    {
+      "source": "tools/__pycache__",
+      "destination": "_archive/20261214/bytecode_cache/tools/__pycache__",
+      "files": 82,
+      "bytes": 1742033
+    }
+  ]
+}

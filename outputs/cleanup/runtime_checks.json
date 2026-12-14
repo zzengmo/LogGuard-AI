@@ -1,0 +1,18 @@
+{
+  "model_loading": {
+    "command": ".venv/Scripts/python.exe tools/monitor_preflight.py",
+    "exit_code": 0,
+    "ready": true,
+    "model": "v2",
+    "device": "cpu",
+    "live_collection_started": false
+  },
+  "function_tests": {
+    "command": "python -m unittest test_console.ConsoleTests test_monitor.CollectorTests test_monitor.PresentationTests test_monitor.ProductTests",
+    "exit_code": 0,
+    "tests": 23,
+    "failures": 0,
+    "errors": 0
+  },
+  "source": "Captured tool execution results for this cleanup; no model forward pass or native collection."
+}

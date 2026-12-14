@@ -1,6 +1,7 @@
 .venv/
 .uv-cache/
 .gpu-packages/
+/_archive/
 /dist/
 work/
 *.zip
